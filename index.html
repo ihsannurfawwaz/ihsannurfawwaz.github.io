@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Optimasi Judul & Deskripsi untuk Pencarian Google -->
+  <title>Ihsan Nur Fawwaz — Elektronika, Otomasi & Web Design</title>
+  <meta name="description" content="Portofolio resmi Ihsan Nur Fawwaz. Mahasiswa D4 Teknologi Rekayasa Otomasi UNJ dengan keahlian elektronika, desain PCB, mikrokontroler, web design, dan vibe coding proyek otomasi.">
+  <meta name="keywords" content="Ihsan Nur Fawwaz, Elektronika, Teknologi Rekayasa Otomasi, Web Design, Vibe Coding, Mikrokontroler, ESP8266, Desain PCB, UNJ">
+  <meta name="author" content="Ihsan Nur Fawwaz">
+
+  <!-- Open Graph (Tampilan saat link dibagikan ke WhatsApp / IG / LinkedIn) -->
+  <meta property="og:title" content="Ihsan Nur Fawwaz — Elektronika, Otomasi & Web Design">
+  <meta property="og:description" content="Portofolio Ihsan Nur Fawwaz: Elektronika, Desain PCB, Mikrokontroler, Web Design, dan Vibe Coding Automation.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.io">
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --border: #334155;
+      --wa: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* Header / Profil */
+    header {
+      text-align: center;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      margin-bottom: 1rem;
+      background-color: var(--card);
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+
+    .subtitle {
+      color: var(--accent);
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .edu-badge {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-wa {
+      display: inline-block;
+      background-color: var(--wa);
+      color: #052e16;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.65rem 1.4rem;
+      border-radius: 9999px;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-wa:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    /* Section */
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    p {
+      color: #cbd5e1;
+      margin-bottom: 1rem;
+    }
+
+    /* Card Item */
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.2rem;
+    }
+
+    .card-meta {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 0.2rem 0.6rem;
+      border-radius: 0.35rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 0.3rem;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    /* Keahlian Tags */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .skill-tag {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      padding: 0.45rem 0.9rem;
+      border-radius: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <!-- Ganti src di bawah dengan nama file fotomu (misal: foto.jpg) jika ikut di-upload ke GitHub -->
+      <img src="https://ui-avatars.com" alt="Foto Ihsan Nur Fawwaz" class="avatar">
+      <h1>Ihsan Nur Fawwaz</h1>
+      <div class="subtitle">Elektronika · Otomasi · Web Design &amp; Vibe Coding</div>
+      <div class="edu-badge">Mahasiswa Teknologi Rekayasa Otomasi · Universitas Negeri Jakarta</div>
+      <a href="https://wa.me" target="_blank" rel="noopener" class="btn-wa">Chat WhatsApp</a>
+    </header>
+
+    <!-- TENTANG SAYA -->
+    <section id="tentang">
+      <h2>Tentang Saya</h2>
+      <p>
+        Saya <strong>Ihsan Nur Fawwaz</strong>, mahasiswa D4 Teknologi Rekayasa Otomasi di Universitas Negeri Jakarta dengan latar belakang Teknik Elektronika dari SMK Negeri 5 Jakarta. Saya menekuni bidang elektronika, desain skematik &amp; PCB, pemrograman mikrokontroler, serta pengembangan <em>web design</em> dan <em>vibe coding</em> untuk membangun proyek otomasi yang fungsional.
+      </p>
+    </section>
+
+    <!-- PROYEK -->
+    <section id="proyek">
+      <h2>Proyek</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="card-meta">ESP8266 · IoT</span>
+          <h3>Smart Jam INUAZ</h3>
+          <p>Jam digital berbasis ESP8266 dengan tampilan dot matrix dan modul audio DFPlayer, dilengkapi sensor cahaya serta kontrol lampu otomatis.</p>
+        </div>
+        <div class="card">
+          <span class="card-meta">Proyek Kuliah · Otomasi</span>
+          <h3>Dispenser Air Sensor Kapasitif</h3>
+          <p>Prototipe dispenser kendali sentuh tanpa kontak fisik berbasis mikrokontroler ESP8266, modul relay, dan pompa DC.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KEAHLIAN -->
+    <section id="keahlian">
+      <h2>Keahlian</h2>
+      <div class="skills">
+        <span class="skill-tag">Desain Skematik &amp; PCB</span>
+        <span class="skill-tag">Pemrograman Mikrokontroler</span>
+        <span class="skill-tag">Vibe Coding Proyek Otomasi</span>
+        <span class="skill-tag">Web Design &amp; Frontend</span>
+        <span class="skill-tag">Merakit Rangkaian Elektronik</span>
+        <span class="skill-tag">Troubleshooting &amp; Perbaikan</span>
+        <span class="skill-tag">Pengukuran Elektronik</span>
+        <span class="skill-tag">Penyolderan Uap &amp; Konvensional</span>
+        <span class="skill-tag">Bahasa Inggris (Menengah)</span>
+      </div>
+    </section>
+
+    <!-- PRESTASI -->
+    <section id="prestasi">
+      <h2>Prestasi</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="card-meta">2025</span>
+          <h3>Nilai Ijazah Tertinggi</h3>
+          <p>Program Keahlian Teknik Elektronika, SMK Negeri 5 Jakarta.</p>
+        </div>
+        <div class="card">
+          <span class="card-meta">2024</span>
+          <h3>Juara 2 LKS SMK Tingkat Provinsi DKI Jakarta</h3>
+          <p>Bidang lomba Elektronika (Electronics).</p>
+        </div>
+        <div class="card">
+          <span class="card-meta">2022–2025</span>
+          <h3>Peringkat 1 Semester 1–6</h3>
+          <p>Konsisten meraih peringkat pertama selama menempuh pendidikan di SMK.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERTIFIKASI -->
+    <section id="sertifikasi">
+      <h2>Sertifikasi</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="card-meta">2025</span>
+          <h3>Sertifikat Kompetensi BNSP</h3>
+          <p>Klaster Perakit Peralatan Elektronik. Berlaku 3 tahun sejak Maret 2025.</p>
+        </div>
+        <div class="card">
+          <span class="card-meta">2025</span>
+          <h3>UKBI: Sangat Unggul (Skor 663)</h3>
+          <p>Badan Pengembangan dan Pembinaan Bahasa. Berlaku sampai Juli 2027.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PENGALAMAN -->
+    <section id="pengalaman">
+      <h2>Pengalaman</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="card-meta">Jan–Jun 2024</span>
+          <h3>PKL Teknisi Elektronik &amp; Produk — PT Smoot Motor Indonesia</h3>
+          <p>Perbaikan dan pemeliharaan komponen elektronik motor listrik, pengujian kualitas produk, serta pemeriksaan firmware baru.</p>
+        </div>
+        <div class="card">
+          <span class="card-meta">2022–2024</span>
+          <h3>Pengurus OSIS SMK Negeri 5 Jakarta</h3>
+          <p>Aktif terlibat dalam perencanaan kegiatan dan kepengurusan organisasi siswa.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PENDIDIKAN -->
+    <section id="pendidikan">
+      <h2>Pendidikan</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="card-meta">2025–Sekarang</span>
+          <h3>Universitas Negeri Jakarta</h3>
+          <p>D4 Teknologi Rekayasa Otomasi.</p>
+        </div>
+        <div class="card">
+          <span class="card-meta">2022–2025</span>
+          <h3>SMK Negeri 5 Jakarta</h3>
+          <p>Teknik Elektronika (Audio Video).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      &copy; 2026 Ihsan Nur Fawwaz &middot; <a href="https://wa.me" target="_blank" rel="noopener">WhatsApp 0851-3951-3310</a>
+    </footer>
+  </div>
+
+</body>
+</html>
