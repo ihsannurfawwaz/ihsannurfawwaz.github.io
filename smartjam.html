@@ -1,0 +1,1483 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<script>
+const F=[6, 2, 0, 0, 0, 0, 0, 1, 95, 0, 0, 0, 0, 3, 3, 0, 3, 0, 0, 5, 20, 62, 20, 62, 20, 4, 36, 106, 43, 18, 0, 5, 99, 19, 8, 100, 99, 5, 54, 73, 86, 32, 80, 1, 3, 0, 0, 0, 0, 3, 28, 34, 65, 0, 0, 3, 65, 34, 28, 0, 0, 5, 40, 24, 14, 24, 40, 5, 8, 8, 62, 8, 8, 2, 176, 112, 0, 0, 0, 4, 8, 8, 8, 8, 0, 1, 64, 0, 0, 0, 0, 3, 96, 28, 3, 0, 0, 4, 62, 65, 65, 62, 0, 3, 66, 127, 64, 0, 0, 4, 98, 81, 73, 70, 0, 4, 34, 65, 73, 54, 0, 4, 24, 20, 18, 127, 0, 4, 39, 69, 69, 57, 0, 4, 62, 73, 73, 50, 0, 4, 97, 17, 9, 7, 0, 4, 54, 73, 73, 54, 0, 4, 38, 73, 73, 62, 0, 1, 68, 0, 0, 0, 0, 2, 128, 80, 0, 0, 0, 3, 16, 40, 68, 0, 0, 3, 20, 20, 20, 0, 0, 3, 68, 40, 16, 0, 0, 4, 2, 89, 9, 6, 0, 5, 62, 73, 85, 93, 14, 4, 126, 17, 17, 126, 0, 4, 127, 73, 73, 54, 0, 4, 62, 65, 65, 34, 0, 4, 127, 65, 65, 62, 0, 4, 127, 73, 73, 65, 0, 4, 127, 9, 9, 1, 0, 4, 62, 65, 73, 122, 0, 4, 127, 8, 8, 127, 0, 3, 65, 127, 65, 0, 0, 4, 48, 64, 65, 63, 0, 4, 127, 8, 20, 99, 0, 4, 127, 64, 64, 64, 0, 5, 127, 2, 12, 2, 127, 5, 127, 4, 8, 16, 127, 4, 62, 65, 65, 62, 0, 4, 127, 9, 9, 6, 0, 4, 62, 65, 65, 190, 0, 4, 127, 9, 9, 118, 0, 4, 38, 73, 73, 50, 0, 5, 1, 1, 127, 1, 1, 4, 63, 64, 64, 63, 0, 5, 15, 48, 64, 48, 15, 5, 63, 64, 56, 64, 63, 5, 99, 20, 8, 20, 99, 5, 7, 8, 112, 8, 7, 4, 97, 81, 73, 71, 0, 2, 127, 65, 0, 0, 0, 4, 1, 6, 24, 96, 0, 2, 65, 127, 0, 0, 0, 3, 2, 1, 2, 0, 0, 4, 64, 64, 64, 64, 0, 2, 1, 2, 0, 0, 0, 4, 32, 84, 84, 120, 0, 4, 127, 68, 68, 56, 0, 4, 56, 68, 68, 40, 0, 4, 56, 68, 68, 127, 0, 4, 56, 84, 84, 24, 0, 3, 4, 126, 5, 0, 0, 4, 152, 164, 164, 120, 0, 4, 127, 4, 4, 120, 0, 3, 68, 125, 64, 0, 0, 4, 64, 128, 132, 125, 0, 4, 127, 16, 40, 68, 0, 3, 65, 127, 64, 0, 0, 5, 124, 4, 124, 4, 120, 4, 124, 4, 4, 120, 0, 4, 56, 68, 68, 56, 0, 4, 252, 36, 36, 24, 0, 4, 24, 36, 36, 252, 0, 4, 124, 8, 4, 4, 0, 4, 72, 84, 84, 36, 0, 3, 4, 63, 68, 0, 0, 4, 60, 64, 64, 124, 0, 5, 28, 32, 64, 32, 28, 5, 60, 64, 60, 64, 60, 5, 68, 40, 16, 40, 68, 4, 156, 160, 160, 124, 0, 3, 100, 84, 76, 0, 0, 3, 8, 54, 65, 0, 0, 1, 127, 0, 0, 0, 0, 3, 65, 54, 8, 0, 0, 4, 8, 4, 8, 4, 0, 5, 32, 84, 84, 248, 128, 4, 56, 68, 70, 41, 0, 4, 56, 84, 212, 152, 0, 3, 81, 127, 68, 0, 0, 4, 124, 4, 6, 121, 0, 4, 56, 68, 70, 57, 0, 4, 72, 84, 86, 37, 0, 3, 100, 86, 77, 0, 0, 3, 100, 85, 76, 0, 0, 5, 126, 17, 17, 254, 128, 4, 60, 66, 67, 37, 0, 5, 127, 73, 73, 193, 128, 4, 127, 72, 68, 64, 0, 5, 126, 4, 10, 17, 126, 4, 60, 70, 67, 60, 0, 4, 36, 74, 75, 48, 0, 4, 98, 86, 75, 70, 0, 4, 105, 89, 77, 75, 0, 5, 62, 85, 97, 85, 62, 5, 62, 101, 81, 101, 62, 5, 62, 69, 81, 69, 62, 5, 6, 31, 126, 31, 6, 5, 4, 2, 127, 2, 4, 5, 16, 32, 127, 32, 16, 3, 2, 5, 2, 0, 0],D=[7, 6, 126, 255, 129, 129, 255, 126, 6, 0, 130, 255, 255, 128, 0, 6, 194, 227, 177, 153, 143, 134, 6, 66, 195, 137, 137, 255, 118, 6, 56, 60, 38, 35, 255, 255, 6, 79, 207, 137, 137, 249, 113, 6, 126, 255, 137, 137, 251, 114, 6, 1, 1, 241, 249, 15, 7, 6, 118, 255, 137, 137, 255, 118, 6, 78, 223, 145, 145, 255, 126, 6, 0, 0, 0, 0, 0, 0],HARI=["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"],BULAN=["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],QUOTE=["Sesudah kesulitan pasti ada kemudahan. Tetap semangat!", "Berbuat baiklah, karena kebaikan akan selalu kembali padamu.", "Jangan bersedih, selalu ada jalan keluar bagi yang mau berusaha.", "Setiap usahamu tidak akan sia-sia, bersabarlah sejenak.", "Kamu tidak akan diuji di luar batas kemampuanmu. Kamu pasti bisa!", "Syukuri apa yang ada hari ini, dan kebahagiaanmu akan bertambah.", "Ucapkanlah hal-hal yang baik, karena ucapan yang baik menenangkan hati.", "Memaafkan dan berlapang dada adalah kunci kedamaian pikiran.", "Balaslah keburukan dengan kebaikan, niscaya musuh bisa menjadi teman.", "Teruslah melangkah, karena niat yang baik akan selalu menemukan jalannya."];
+const PMS=5000,FLIP=0,SPEED=60;
+// porting dari firmware: tiap angka = satu kolom 8 piksel
+const kosong=()=>Array(32).fill(0);
+const glyph=c=>{const i=c.charCodeAt(0)-32;if(i<0||1+i*F[0]>=F.length)return null;const o=1+i*F[0];return F.slice(o+1,o+1+F[o])};
+const teksKol=t=>[...t].flatMap(c=>{const g=glyph(c);return g?[...g,0]:[]}).slice(0,-1);
+const jendela=(k,off)=>Array.from({length:32},(_,x)=>k[x+off]||0);
+const tengah=t=>{const k=teksKol(t);return jendela(k,-Math.max(0,(32-k.length)>>1))};
+const jamBuf=(h,m,dots)=>{const b=kosong();[h/10|0,h%10,m/10|0,m%10].forEach((d,n)=>{const o=1+d*D[0];for(let i=0;i<D[o];i++)b[[1,8,17,25][n]+i]=D[o+1+i]});b[15]=dots?0x24:0;return b};
+const amplop=p=>{let l,v=1;if(p<.4)l=p/.4;else if(p<.55)l=1;else{l=1-(p-.55)/.45;v=-1}return[l*l*(3-2*l),v]};
+let pT=0,dX=1,dY=1,tX=1,tY=1,pF=0;
+const acak=()=>(.6+Math.random()*.8)*(Math.random()<.5?1:-1);
+const plasma=(buf,level,vdir,varian)=>{const thr=4.9-level*9.8;
+  if(++pF>=120){pF=0;tX=acak();tY=acak()}dX+=(tX-dX)*.02;dY+=(tY-dY)*.02;
+  return buf.map((c,x)=>{let mask=0;for(let y=0;y<8;y++){const fx=x/31-.5,fy=y/7-.5,d=Math.sqrt(fx*fx*3.2+fy*fy*3.6)/1.3;
+    let q=[fy,-fy,-fx,fx,.5-d,d-.5,(fx*.75+fy*.5)*.8,fy*.5+.45*Math.sin(x*.45+pT*2)][varian];q=Math.max(-.5,Math.min(.5,q));
+    if(Math.sin(x*.15*dX+pT)+Math.sin(y*.3*dY+pT*1.3)+Math.sin((x+y)*.08+pT*.7)+vdir*q*2.8>thr)mask|=1<<(FLIP?y:7-y)}
+    return c^mask})};
+const plasmaMix=(A,B,p,v)=>{const[l,d]=amplop(p);return plasma(p<.47?A:B,l,d,v)};
+const transisi=(mode,A,B,p)=>{
+  if(mode<6)return plasmaMix(A,B,p,[0,2,4][mode-3]);
+  return A.map((a,x)=>{const b=B[x];
+    if(mode===6){const t=Math.max(0,Math.min(1,p*1.6-x/31*.6)),s=Math.round(t*8);return((s>=8?0:a<<s)|(s<=0?0:b>>(8-s)))&255}
+    if(mode===7){let o=0;for(let i=0;i<8;i++){const n=x*8+i+(p<.5?0:97),r=(Math.imul(n,2654435761)>>>24);if(p<.5?(a>>i&1)&&r>=p*512:(b>>i&1)&&r<(p-.5)*512)o|=1<<i}return o}
+    if(mode===8){const c=(p*38|0)-3;return x<c-1?b:x===c-1?0x7E:x===c?0xFF:x===c+1?0x18:a}
+    const k=Math.max(0,Math.min(4,p<.5?4-(p*9.98|0):((p-.5)*9.98|0)));return(p<.5?a:b)&(((1<<2*k)-1)<<(4-k))});
+};
+// sekuens: jam > hari > tanggal > tahun > kalimat > jam
+function* sekuens(J){
+  const d=new Date(),h=d.getHours();
+  const F4=[jamBuf(h,d.getMinutes(),1),tengah(HARI[d.getDay()]||''),tengah(d.getDate()+' '+(BULAN[d.getMonth()]||'')),tengah(String(d.getFullYear())),kosong()];
+  const salt=Math.random()*26|0;
+  const trans=function*(A,B,dur,v){const t0=Date.now();let e;while((e=Date.now()-t0)<dur){pT+=.07;yield plasmaMix(A,B,e/dur,v)}};
+  const tahan=function*(f,ms){const t0=Date.now();while(Date.now()-t0<ms)yield f};
+  for(let s=0;s<3;s++){yield* trans(F4[s],F4[s+1],2000,(salt+s*3)%8);yield* tahan(F4[s+1],s<2?1800:2000)}
+  yield* trans(F4[3],F4[4],2000,(salt+9)%8);
+  const now=String(h).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  const next=J.find(x=>x[1]>now)||J[0];
+  const sapa=h>=5&&h<10?'Selamat Pagi! Awali hari dengan senyuman terbaikmu.':h>=10&&h<15?'Selamat Siang. Tetap fokus dan semangat beraktivitas ya.':h>=15&&h<18?'Selamat Sore. Terima kasih atas kerja keras hebatmu hari ini.':'Selamat Malam. Waktunya istirahat, besok kita kejar cuan lagi!';
+  for(const kal of ['Menuju '+next.join(' '),sapa,QUOTE[Math.random()*QUOTE.length|0]].filter(Boolean)){
+    const k=teksKol(kal),t0=Date.now();let off;
+    while((off=-31+((Date.now()-t0)/SPEED|0))<=k.length+1)yield jendela(k,off);
+    yield* tahan(kosong(),450);
+  }
+  yield* trans(F4[4],jamBuf(new Date().getHours(),new Date().getMinutes(),1),3000,(salt+12)%8);
+}
+const ER=[102, 255, 255, 255, 126, 60, 24, 0, 24, 24, 255, 126, 60, 36, 66, 0, 60, 66, 165, 129, 165, 153, 66, 60, 60, 66, 165, 129, 153, 165, 66, 60, 153, 66, 60, 189, 189, 60, 66, 153, 60, 112, 240, 240, 240, 112, 60, 0, 0, 56, 124, 255, 255, 126, 0, 0, 16, 16, 56, 124, 124, 124, 56, 0, 195, 231, 126, 60, 24, 24, 24, 60, 16, 48, 58, 126, 126, 126, 60, 0, 30, 18, 18, 18, 119, 247, 102, 0, 0, 1, 3, 134, 204, 120, 48, 0, 195, 231, 126, 60, 60, 126, 231, 195, 24, 60, 60, 126, 126, 255, 0, 24, 60, 126, 126, 126, 60, 60, 24, 24, 60, 90, 153, 157, 129, 129, 66, 60, 8, 24, 24, 124, 126, 126, 126, 60, 40, 80, 0, 252, 251, 250, 123, 56, 60, 90, 189, 129, 165, 153, 66, 60, 60, 66, 255, 189, 129, 165, 90, 60, 10, 68, 37, 16, 48, 120, 252, 0, 14, 28, 56, 126, 28, 48, 96, 64, 24, 60, 126, 126, 189, 165, 165, 255, 24, 60, 60, 60, 126, 126, 60, 24, 60, 66, 167, 129, 165, 153, 66, 60],EM={"10084": 0, "128150": 0, "128149": 0, "128151": 0, "129505": 0, "128155": 0, "128154": 0, "128153": 0, "128156": 0, "11088": 1, "127775": 1, "10024": 1, "128512": 2, "128515": 2, "128516": 2, "128522": 2, "128578": 2, "128513": 2, "9786": 2, "128546": 3, "128557": 3, "128577": 3, "9785": 3, "9728": 4, "127774": 4, "127769": 5, "127771": 5, "127772": 5, "9729": 6, "9925": 6, "128167": 7, "127783": 7, "9748": 7, "127793": 8, "127807": 8, "129716": 8, "128293": 9, "127925": 10, "127926": 10, "9989": 11, "10004": 11, "10060": 12, "10006": 12, "128276": 13, "128161": 14, "9200": 15, "9201": 15, "128077": 16, "9749": 17, "128525": 18, "129392": 18, "128526": 19, "127881": 20, "127882": 20, "9889": 21, "128332": 22, "128591": 23, "129330": 23, "128521": 24},EN=["heart", "star", "smile", "sad", "sun", "moon", "cloud", "drop", "plant", "fire", "note", "ok", "no", "bell", "bulb", "clock", "like", "coffee", "love", "cool", "party", "bolt", "masjid", "doa", "wink"],MSG={"SOIL_DRY": ["Pohon|haus!|Tanah|kering", "Daun|lemas...|Siram|dong!", "Glek glek|Pohon|minta|air"], "SOIL_WET": ["Tanah|lembab|Pohon|senang", "Pohon|segar|bugar!", "Akar|kenyang|Aman!"], "SOIL_PUMP": ["Menyiram|Air|mengalir|Sabar ya", "Byurr!|Pohon|disiram"], "LAMP_ON": ["Hari|gelap|Lampu|NYALA!", "Fiat|lux!|Lampu|nyala", "Gelap|ya?|Ada|lampu!"], "LAMP_OFF": ["Sudah|terang|Lampu|mati", "Pagi|datang|Lampu|tidur", "Hemat|listrik|Lampu|mati"], "POUR_ON": ["Glug|glug|Air|keluar", "Air|mengalir|Segarnya!", "Byurr!|Silakan|minum"], "POUR_OFF": ["Sehat|selalu|Selamat|minum", "Air|berhenti|Sudah|cukup?"]};
+const EB=0xE000;
+const emoKol=i=>Array.from({length:8},(_,c)=>{let v=0;for(let r=0;r<8;r++)if(ER[i*8+r]&(128>>c))v|=1<<r;return v});
+const emoParse=s=>[...s.replace(/:(\w{1,10}):/g,(a,n)=>{const i=EN.indexOf(n.toLowerCase());return i<0?a:String.fromCharCode(EB+i)})].map(c=>{const u=c.codePointAt(0);if(u>=EB&&u<EB+EN.length)return c;if(u in EM)return String.fromCharCode(EB+EM[u]);return u<160?c:''}).join('');
+const huruf=c=>{const e=c.charCodeAt(0)-EB;return e>=0?emoKol(e):glyph(c)};
+const kol=t=>[...emoParse(t)].flatMap(c=>{const g=huruf(c);return g?[...g,0]:[]}).slice(0,-1);
+const pusat=t=>{const k=kol(t);return jendela(k,-Math.max(0,(32-k.length)>>1))};
+function halaman(t){const out=[];let cur='';for(let w of t.split(' ').filter(Boolean)){
+  while(kol(w).length>32){let c=w.length-1;while(c>1&&kol(w.slice(0,c)).length>32)c--;if(cur){out.push(cur);cur=''}out.push(w.slice(0,c));w=w.slice(c)}
+  const s=cur?cur+' '+w:w;if(kol(s).length<=32)cur=s;else{if(cur)out.push(cur);cur=w}}
+  if(cur)out.push(cur);return out}
+function* diamkan(f,ms){const t=Date.now();do yield f;while(Date.now()-t<ms)}
+function* trans(mode,A,B,ms){const t=Date.now();let e;while((e=Date.now()-t)<ms){pT+=.07;yield transisi(mode,A,B,e/ms)}}
+function* geser(s,speed,balik){const k=kol(s),t=Date.now();let o;while((o=(Date.now()-t)/speed|0)<=k.length+32)yield jendela(k,balik?k.length-o:o-32)}
+function* pesan(teks,mode){let A=kosong();for(const bagian of teks.split('|'))for(const h of halaman(bagian)){const B=pusat(h);yield* trans(mode,A,B,1000);yield* diamkan(B,800+h.length*50);A=B}yield* trans(mode,A,kosong(),1000)}
+function* custom(t,mode){for(;;){
+  if(mode===2)yield pusat(t);
+  else if(mode<2){yield* geser(t,SPEED,mode===1)}
+  else for(const h of halaman(t)){const B=pusat(h);yield* trans(mode,kosong(),B,1200);yield* diamkan(B,1400+h.length*60);yield* trans(mode,B,kosong(),1200);yield* diamkan(kosong(),250)}}}
+function* adzan(nama){for(;;){yield* geser('WAKTUNYA SHOLAT '+nama,45);for(let i=0;i<3;i++){yield* diamkan(pusat(nama),600);yield* diamkan(kosong(),400)}}}
+const acakInt=(a,b)=>a+(Math.random()*(b-a)|0), pilih=a=>a[acakInt(0,a.length)];
+let vz={mode:0,bpm:120,auto:false,t0:Date.now(),at:Date.now(),beat:-1,fase:0,A:Array(32).fill(0),B:Array(32).fill(0),H:Array(32).fill(0),rip:[]};
+const vzReset=()=>{vz.A.fill(0);vz.B.fill(0);vz.H.fill(0);vz.rip=[]};
+function viz(){const now=Date.now();if(vz.auto&&now-vz.at>15000){vz.at=now;vz.mode=(vz.mode+1)%6;vzReset()}
+  const ms=60000/vz.bpm,el=now-vz.t0,pulse=Math.exp(-(el%ms)/ms*4),n=el/ms|0,ketuk=n!==vz.beat;vz.beat=n;
+  const s=kosong(),pix=(x,y)=>{if(x>=0&&x<32&&y>=0&&y<8)s[x]|=1<<y},{A,B,H}=vz;
+  if(vz.mode===0)for(let i=0;i<10;i++){let t=acakInt(25,100)/100*(1-i*.06)*(.45+.75*pulse);if(ketuk&&i<4)t=.85+Math.random()*.15;const g=Math.min(8,t*8);if(Math.random()<.55&&g>A[i])A[i]=g;A[i]=Math.max(0,A[i]-.5);if(A[i]>=B[i]){B[i]=A[i];H[i]=5}else if(H[i]>0)H[i]--;else B[i]=Math.max(0,B[i]-.3);const x=1+i*3,pk=B[i]+.5|0;for(let k=0;k<(A[i]+.5|0);k++){pix(x,7-k);pix(x+1,7-k)}if(pk){pix(x,8-pk);pix(x+1,8-pk)}}
+  else if(vz.mode===1){for(let x=0;x<32;x++){const r=Math.random();A[x]=A[x]*.5+Math.min(1,r*r*(.5+1.1*pulse))*3.45}for(let x=0;x<32;x++){const v=(A[x?x-1:0]+4*A[x]+A[x<31?x+1:x])/6,h=Math.max(1,Math.min(4,v+.7|0));for(let y=4-h;y<=3+h;y++)pix(x,y)}}
+  else if(vz.mode===2){vz.fase+=.3+.25*pulse;const a=1.2+2.3*pulse;let prev=-1;for(let x=0;x<32;x++){const y=Math.max(0,Math.min(7,3.5+a*Math.sin(x*.42+vz.fase)+.35*a*Math.sin(x*.95-vz.fase*1.4)+.5|0));pix(x,y);if(prev>=0)for(let k=Math.min(prev,y);k<=Math.max(prev,y);k++)pix(x,k);prev=y}}
+  else if(vz.mode===3)for(let x=0;x<32;x++){if(B[x]>0){A[x]+=B[x];if(A[x]>10)B[x]=0}else if(acakInt(0,100)<1+(pulse*8|0)||(ketuk&&Math.random()<.25)){A[x]=0;B[x]=.5+Math.random()*.6}if(B[x]>0){const h=A[x]|0;pix(x,h);pix(x,h-1);pix(x,h-2)}}
+  else if(vz.mode===4){if(ketuk&&vz.rip.length<3)vz.rip.push(0);for(const r of vz.rip){const t=Math.max(1,8-(r*.45|0)),y0=(8-t)>>1;for(let y=y0;y<y0+t;y++){pix(15-(r|0),y);pix(16+(r|0),y)}}vz.rip=vz.rip.map(r=>r+1).filter(r=>r<=17);if(pulse>.35&&EN.indexOf('note')>=0)emoKol(EN.indexOf('note')).forEach((v,c)=>s[12+c]|=v)}
+  else for(let x=0;x<32;x++){const h=acakInt(1,9);for(let j=0;j<h;j++)pix(x,7-j)}
+  return s}
+// Pengganti ESP8266: semua permintaan halaman asli dijawab di sini
+(()=>{
+  // font 5x7, satu byte per kolom
+  const huruf='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const data=('3E5149453E 00427F4000 4261514946 2141454B31 1814127F10 2745454539 3C4A494930 0171090503 3649494936 064949291E '+
+   '7E1111117E 7F49494936 3E41414122 7F4141221C 7F49494941 7F09090901 3E4149497A 7F0808087F 00417F4100 2040413F01 7F08142241 7F40404040 7F020C027F 7F0408107F 3E4141413E '+
+   '7F09090906 3E4151215E 7F09192946 4649494931 01017F0101 3F4040403F 1F2040201F 3F4038403F 6314081463 0708700807 6151494543').split(' ');
+  const lain={'-':[8,8,8,0],'.':[0x60,0x60,0],'/':[0x20,0x10,8,4,2,0],':':[0x36,0x36,0],' ':[0,0,0]};
+  const kolom=t=>[...t.toUpperCase()].flatMap(c=>{const i=huruf.indexOf(c);return i<0?(lain[c]||[0,0,0]):[...data[i].match(/../g).map(h=>parseInt(h,16)),0];});
+
+let S={matrix:1,play:0,sm:1,sman:0,lm:1,lman:0,tm:1,pour:0,cnt:0,text:'',run:0,base:0,at:0,laps:[],alarm:''};
+try{Object.assign(S,JSON.parse(sessionStorage.getItem('jam')))}catch(e){}
+S.play=0;
+const simpan=()=>{try{sessionStorage.setItem('jam',JSON.stringify(S))}catch(e){}};
+let a0=600, lagu, ac, nada;
+const stop=()=>{if(lagu)lagu.pause();clearInterval(nada);S.play=0};
+const putar=n=>{stop();S.play=1;
+  lagu=new Audio('mp3/'+String(n).padStart(4,'0')+'.mp3');
+  lagu.onended=()=>S.play=0;
+  lagu.play().catch(()=>{ // file lagu belum diunggah: nada pengganti
+    if(!S.play)return; let i=0;
+    nada=setInterval(()=>{try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();g.gain.value=.05;o.type='square';o.frequency.value=[523,659,784,659][i++%4];o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.12)}catch(e){}},250);setTimeout(stop,15000);
+  });
+};
+const ms=()=>S.base+(S.run?Date.now()-S.at:0);
+const gelap=()=>a0<400, kering=()=>a0>600;
+const lampu=()=>S.lm==1?gelap():!!S.lman, pompa=()=>S.sm==1?kering():!!S.sman, tuang=()=>Date.now()<S.pour;
+const hist=[];
+setInterval(()=>{hist.push(a0);if(hist.length>40)hist.shift()},1000);
+const asli=window.fetch.bind(window);
+const J=[['Subuh','04:17'],['Dzuhur','11:55'],['Ashar','15:22'],['Maghrib','18:09'],['Isya','19:25']];
+const isiSholat=()=>['tSubuh','tDzuhur','tAshar','tMaghrib','tIsya'].forEach((id,i)=>{const e=document.getElementById(id);if(e)e.value=J[i][1]});
+const ambilSholat=()=>asli('https://api.aladhan.com/v1/timingsByCity?city=Bekasi&country=Indonesia&method=20').then(r=>r.json()).then(r=>{['Fajr','Dhuhr','Asr','Maghrib','Isha'].forEach((n,i)=>J[i][1]=r.data.timings[n].slice(0,5));isiSholat()}).catch(()=>{});
+window.fetch=(url,opt)=>{
+  const u=new URL(url,'http://jam/'), p=u.pathname.slice(1), q=u.searchParams;
+  if(u.host!=='jam') return asli(url,opt);
+  let d='OK';
+  if(p==='on')S.matrix=1; if(p==='off')S.matrix=0;
+  if(p==='stopAll')stop();
+  if(p==='playMusic'||p==='setViz'||p==='setDisplayMode'){if(q.has('vmode')){vz.mode=+q.get('vmode');vzReset()}if(q.has('bpm'))vz.bpm=+q.get('bpm');if(q.has('vauto'))vz.auto=q.get('vauto')==='true';if(q.has('viz'))S.viz=q.get('viz')!=='false'&&q.get('viz')!=='0'}
+  if(p==='wxShow')S.wx=1;
+  if(p==='stopAll'){S.ring=0;S.adzan=0}
+  if(p==='setSholat'){[['s',0],['d',1],['a',2],['m',3],['i',4]].forEach(([a,i])=>{if(q.get(a))J[i][1]=q.get(a)})}
+  if(p==='resetSholat')return ambilSholat().then(()=>new Response('OK'));
+  if(p==='playMusic')putar(q.get('track'));
+  if(p==='setVolume'&&lagu)lagu.volume=Math.min(1,q.get('val')/30);
+  if(p==='setCustomText'){S.text=q.get('text');S.mode=q.get('mode')} if(p==='clearCustomText')S.text='';
+  if(p==='setAlarm')S.alarm=q.get('time')||'';
+  if(p==='soilCfg'){if(q.has('mode'))S.sm=+q.get('mode');if(q.has('pump'))S.sman=+q.get('pump')}
+  if(p==='lightCfg'){if(q.has('mode'))S.lm=+q.get('mode');if(q.has('toggle'))S.lman^=1}
+  if(p==='touchCfg'){if(q.has('mode'))S.tm=+q.get('mode');if(q.has('toggle'))S.pour=tuang()?0:Date.now()+3000}
+  if(p==='status')d={matrix:S.matrix?'MENYALA':'MATI',player:S.play?'PLAYING':'STOPPED',soil:'ON',pump:pompa()?'ON':'OFF',moist:kering()?'DRY':'WET',sok:1,srest:0,pinv:1,smode:S.sm,smanual:S.sman,lmode:S.lm,lamp:+lampu(),ldark:+gelap(),lwant:+lampu(),lpend:0,lok:1,tmode:S.tm,tadc:1,tdet:0,tpour:+tuang(),tcnt:S.cnt,mid:0,mk:0,mm:0,mt:''};
+  if(p==='soilData')d={adc:1,inv:0,pinv:1,smode:S.sm,smanual:S.sman,raw:a0,avg:a0,d5:0,dry:+kering(),cal:1,cd:800,cw:300,hist};
+  if(p==='lightData')d={mode:S.lm,adc:1,uadc:1,prof:0,jlo:400,jhi:600,jinv:0,man:S.lman,inv:0,sched:0,on:3,off:3,raw:a0,avg:a0,d5:0,dark:+gelap(),cal:1,cd:100,cb:900,pct:Math.round(a0/10.23),lamp:+lampu(),want:+lampu(),pend:0,hist};
+  if(p==='touchData')d={mode:S.tm,adc:1,inv:0,max:10,sig:a0,thh:600,thl:400,low:0,cal:1,ci:100,ct:900,cio:100,cto:900,det:0,pump:+tuang(),cnt:S.cnt,last:3,tot:S.cnt*3,hs:'',hv:[]};
+  if(p==='sw'){const c=q.get('cmd');
+    if(c==='toggle'){if(S.run)S.base=ms();else S.at=Date.now();S.run^=1}
+    if(c==='lap'&&ms()){S.laps.push(ms());S.lapUntil=Date.now()+3000}
+    if(c==='reset'){S.run=0;S.base=0;S.laps=[]}
+    d={run:S.run,ms:ms(),show:1,n:S.laps.length,laps:S.laps};}
+  if(p==='wxData')d={ok:1,mode:1,src:'Contoh',lat:-6.2,lon:106.8,geo:'Jakarta',via:'',seq:1,adm4:'',err:'',age:60,loc:'Jakarta',desc:'Berawan',t:30,hu:70,ws:8,tp:0,code:3,at:'12:00',nd:'Berawan',nt:29,nat:'15:00',heap:20000};
+  if(p==='log')d='';
+  simpan();
+  return Promise.resolve(new Response(typeof d==='string'?d:JSON.stringify(d)));
+};
+addEventListener('DOMContentLoaded',()=>{
+  document.body.insertAdjacentHTML('beforeend','<div id="alat"><canvas width="320" height="80"></canvas><label>Sensor A0 <input type="range" max="1023" value="600"></label><button type="button">Sentuh</button><a href="index.html#proyek">Kembali</a></div>');
+  const el=document.getElementById('alat'), ctx=el.querySelector('canvas').getContext('2d');
+  el.querySelector('input').oninput=e=>a0=+e.target.value;
+  el.querySelector('button').onclick=()=>{S.pour=Date.now()+3000;S.cnt++;simpan()};
+  ambilSholat();
+  let aksi=null, jenis='', seq=null, diam=Date.now(), menit=-1, ganti=0, cekTanah=Date.now(), lama=[lampu(),pompa(),false], adzanAt='';
+  const antre=[];
+  setInterval(()=>{
+    const n=new Date(), h=n.getHours(), m=n.getMinutes(), jam=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0'), now=Date.now();
+    if(S.alarm===jam){S.alarm='';S.ring=1;putar(1)}
+    const sh=J.find(x=>x[1]===jam);
+    if(sh&&adzanAt!==jam){adzanAt=jam;S.adzan=sh[0].toUpperCase();putar(8)}
+    if(!sh)S.adzan=0;
+    const baru=[lampu(),pompa(),tuang()];
+    if(baru[0]!==lama[0])antre.push([pilih(baru[0]?MSG.LAMP_ON:MSG.LAMP_OFF),baru[0]?8:9]);
+    if(baru[1]!==lama[1])antre.push([pilih(baru[1]?MSG.SOIL_PUMP:MSG.SOIL_WET),baru[1]?4:5]);
+    if(baru[2]!==lama[2])antre.push([pilih(baru[2]?MSG.POUR_ON:MSG.POUR_OFF),baru[2]?4:7]);
+    lama=baru;
+    if(now-cekTanah>30000){cekTanah=now;antre.push([pilih(kering()?MSG.SOIL_DRY:MSG.SOIL_WET),kering()?3:5])}
+    if(S.wx){S.wx=0;antre.push(['Jakarta|30 C|Berawan',acakInt(3,10)])}
+    const mau=!S.matrix?'mati':S.adzan?'adzan'+S.adzan:S.ring?'alarm':jenis==='pesan'&&aksi?'pesan':antre.length?'pesan':S.text?'teks'+S.mode+S.text:(S.run||ms())?'sw':(S.play&&S.viz!==false)?'viz':'jam';
+    if(mau!==jenis){jenis=mau;seq=null;diam=now;
+      aksi=S.adzan&&S.matrix?adzan(S.adzan):mau==='alarm'?custom('   BANGUNNN!!!   ',0):mau==='pesan'?pesan(...antre.shift()):mau.startsWith('teks')?custom(S.text,+S.mode||0):null}
+    let k;
+    if(mau==='mati')k=kosong();
+    else if(aksi){const r=aksi.next();if(r.done){aksi=null;jenis='';return}k=r.value}
+    else if(mau==='sw'){const x=ms(),d=v=>String(v|0).padStart(2,'0'),s=x/1000;
+      k=pusat(s<60?d(s)+'.'+(x/100%10|0):s<3600?d(s/60)+':'+d(s%60):d(s/3600)+':'+d(s/60%60));
+      if(S.lapUntil>now){const l=S.laps.at(-1)-(S.laps.at(-2)||0);k=now/150%2<1?pusat((l/1000).toFixed(1)):kosong()}
+      else if(!S.run&&now/600%2>=1)k=kosong()}
+    else if(mau==='viz')k=viz();
+    else{
+      if(!seq&&now-diam>20000)seq=sekuens(J);
+      if(seq){const r=seq.next();if(r.done){seq=null;diam=now}else k=r.value}
+      if(!k){
+        if(menit!==m){if(menit>=0)ganti=now;menit=m}
+        k=jamBuf(h,m,(now/500|0)%2);
+        const q=(now-ganti)/PMS;if(ganti&&q<1){const[l,v]=amplop(q);pT+=.07;k=plasma(k,l,v,m%8)}
+      }
+    }
+    ctx.fillStyle='#050505';ctx.fillRect(0,0,320,80);
+    for(let c=0;c<32;c++)for(let r=0;r<8;r++){ctx.fillStyle=((k[c]||0)>>r)&1?'#ff3b30':'#2a0d0b';ctx.beginPath();ctx.arc(c*10+5,r*10+5,4,0,7);ctx.fill()}
+  },90);
+});
+})();
+</script>
+<style>body{padding-bottom:170px!important}#alat{position:fixed;bottom:0;left:0;right:0;z-index:99;background:#111;color:#fff;padding:8px;text-align:center;font:600 13px sans-serif}#alat canvas{display:block;width:min(360px,100%);margin:0 auto 6px}#alat input{width:110px;vertical-align:middle}#alat button,#alat a{margin-left:10px;color:#ffc805;background:none;border:1px solid #ffc805;padding:4px 10px;font:inherit;text-decoration:none}</style>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Jam INUAZ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#FFC20E">
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; margin: 0; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; background: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1920&auto=format&fit=crop') no-repeat center center fixed; background-size: cover; padding: 20px 0; box-sizing: border-box;}
+    .card { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); padding: 30px 20px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); text-align: center; width: 350px; border: 1px solid rgba(255, 255, 255, 0.5);}
+    h1 { color: #2c3e50; margin-bottom: 5px; font-size: 26px; font-weight: 800;}
+    p { color: #555; margin-bottom: 20px; font-weight: 500;}
+    .status-box { font-size: 16px; font-weight: bold; padding: 12px; border-radius: 10px; margin-bottom: 10px; background-color: rgba(240,242,245,0.8); color: #555; transition: 0.3s; }
+    .player-status { background-color: rgba(255,243,205,0.9); color: #856404; margin-bottom: 20px;}
+    .panel-box { background-color: rgba(248,249,250,0.8); padding: 15px; border-radius: 15px; margin-bottom: 20px; border: 1px solid #e9ecef; text-align: left;}
+    .dugem-box { background-color: rgba(45, 52, 54, 0.85); color: white; padding: 15px; border-radius: 15px; margin-bottom: 20px; text-align: left;}
+    .panel-box h3, .dugem-box h3 { margin-top: 0; text-align: center; border-bottom: 2px solid rgba(255,255,255,0.2); padding-bottom: 10px;}
+    .panel-box h3 { color: #333; border-bottom: 2px solid #ddd; }
+    .dugem-box h3 { color: #00cec9; }
+    .input-group { margin-bottom: 15px; }
+    .input-group label { display: block; font-size: 14px; margin-bottom: 5px; font-weight: 700;}
+    .panel-box label { color: #333; } .dugem-box label { color: #dfe6e9; }
+    input[type="time"], input[type="date"], input[type="text"], input[type="number"], select, input[type="range"] { padding: 10px; font-size: 15px; border-radius: 8px; border: 1px solid #ccc; width: 100%; box-sizing: border-box; background: rgba(255,255,255,0.9); font-family: inherit;}
+    input[type="range"] { padding: 0; height: 8px; border: none; background: #ddd; outline: none; border-radius: 5px; -webkit-appearance: none;}
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #0984e3; cursor: pointer; }
+    .radio-group { display: flex; gap: 10px; color: white; font-size: 14px; align-items: center;}
+    .radio-group input { width: auto; margin-right: 5px; transform: scale(1.2); cursor: pointer;}
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn { display: block; width: 100%; padding: 12px; font-size: 15px; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; margin-bottom: 10px; color: white; transition: all 0.3s ease;}
+    .btn-on { background-color: rgba(0, 184, 148, 0.9); } .btn-on:hover { background-color: #009e7e; }
+    .btn-off { background-color: rgba(214, 48, 49, 0.9); } .btn-off:hover { background-color: #b7292a; }
+    .btn-blue { background-color: rgba(9, 132, 227, 0.9); margin-top: 5px;} .btn-blue:hover { background-color: #076bba; }
+    .btn-dugem { background-color: #e84393; } .btn-dugem:hover { background-color: #d63031; }
+    .btn-stop-anim { background-color: rgba(243, 156, 18, 0.9); margin-top:10px; animation: blinker 1s linear infinite;}
+    .song-list { max-height: 200px; overflow-y: auto; background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; font-size: 12px; font-family: monospace; border: 1px solid rgba(255,255,255,0.2); }
+    .song-list ol { margin: 0; padding-left: 20px; color: #dfe6e9;}
+    .indicator { display:flex; align-items:center; justify-content:center; gap:10px; font-weight:bold; font-size:14px; margin:8px 0; color:#333; }
+    .dot { width:16px; height:16px; border-radius:50%; background:#d35400; box-shadow:0 0 4px rgba(0,0,0,0.3); transition:0.3s; }
+    .dot.on { background:#27ae60; box-shadow:0 0 12px #27ae60; }
+    @keyframes blinker { 50% { opacity: 0.8; transform: scale(0.98); } }
+    .term { background:#0b0f10; color:#7CFC9A; font-family:monospace; font-size:11px; height:200px; overflow-y:auto; padding:8px; border-radius:8px; text-align:left; line-height:1.4; border:1px solid #1f2a2c; }
+    .term div { white-space:pre-wrap; word-break:break-all; }
+    .term .w { color:#f1c40f; } .term .e { color:#ff7675; } .term .p { color:#74b9ff; } .term .s { color:#fd79a8; }
+    #soilChart, #lightChart { width:100%; height:130px; background:#0b0f10; border-radius:8px; display:block; }
+    .btn-sm { padding:8px; font-size:13px; margin-bottom:6px; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .chk { font-size:13px; color:#333; display:block; margin:8px 0; font-weight:600; }
+    .chk input[type="checkbox"] { margin-right:6px; transform:scale(1.15); }
+    .chart-info { font-size:11px; color:#555; margin:5px 0 8px 0; text-align:center; }
+    /* ===== v6: kartu sensor (tanah / cahaya / sentuh) ===== */
+    .sens-chips { display:flex; gap:6px; margin-bottom:10px; }
+    .chip { flex:1; font-size:12px; font-weight:700; padding:6px 4px; border-radius:999px; background:rgba(0,0,0,.07); color:#636e72; text-align:center; transition:.3s; white-space:nowrap; }
+    .chip.on { color:#fff; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+    .chip.soil.on { background:#00b894; } .chip.light.on { background:#f39c12; } .chip.touch.on { background:#0984e3; }
+    .sens-note { font-size:12px; color:#555; background:rgba(255,255,255,.65); border-radius:10px; padding:8px 10px; margin-bottom:10px; line-height:1.45; }
+    .scard { --ac:#00b894; border-radius:16px; margin-bottom:20px; background:rgba(248,249,250,.88); border:1px solid #e9ecef; overflow:hidden; text-align:left; transition:box-shadow .3s, border-color .3s; }
+    .scard.soil { --ac:#00b894; } .scard.light { --ac:#f39c12; } .scard.touch { --ac:#0984e3; }
+    .scard.active { border-color:var(--ac); box-shadow:0 0 0 2px var(--ac), 0 8px 22px rgba(0,0,0,.2); }
+    .shead { display:flex; align-items:center; gap:10px; padding:12px 14px; cursor:pointer; user-select:none; }
+    .shead .ico { font-size:26px; line-height:1; }
+    .shead .ttl { flex:1; font-weight:800; color:#2c3e50; font-size:15px; line-height:1.25; }
+    .shead .ttl small { display:block; font-weight:700; font-size:11px; color:#888; margin-top:1px; }
+    .scard.active .ttl small { color:var(--ac); }
+    .chev { color:#888; transition:transform .3s; font-size:16px; }
+    .scard.open .chev { transform:rotate(180deg); }
+    .tgl { position:relative; width:52px; height:30px; flex:none; margin:0; }
+    .tgl input { position:absolute; opacity:0; width:0; height:0; }
+    .tgl span { position:absolute; top:0; left:0; right:0; bottom:0; background:#b2bec3; border-radius:30px; transition:.3s; cursor:pointer; }
+    .tgl span:before { content:""; position:absolute; left:3px; top:3px; width:24px; height:24px; border-radius:50%; background:#fff; transition:.3s; box-shadow:0 1px 4px rgba(0,0,0,.35); }
+    .tgl input:checked + span { background:var(--ac); }
+    .tgl input:checked + span:before { transform:translateX(22px); }
+    .sbody { display:none; padding:0 14px 14px; }
+    .scard.open .sbody { display:block; animation:bodyIn .35s ease; }
+    @keyframes bodyIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
+    .seg { display:flex; gap:6px; margin:8px 0; }
+    .seg button { flex:1; padding:9px 4px; font-size:13px; font-weight:800; border:2px solid var(--ac); background:transparent; color:var(--ac); border-radius:10px; cursor:pointer; transition:.25s; }
+    .seg button.sel { background:var(--ac); color:#fff; box-shadow:0 3px 10px rgba(0,0,0,.25); }
+    .stats3 { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:6px 0 10px; text-align:center; }
+    .stats3 div { background:rgba(9,132,227,.1); border-radius:10px; padding:6px 2px; }
+    .stats3 b { display:block; font-size:15px; color:#0984e3; }
+    .stats3 span { font-size:10px; color:#666; font-weight:700; }
+    .pinsel { margin:8px 0; }
+    .pinrow { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 10px; margin:6px 0; border-radius:10px; background:rgba(9,132,227,.1); font-weight:800; font-size:14px; color:#333; text-align:left; }
+    .pinrow small { display:block; font-weight:600; font-size:11px; color:#666; }
+    #touchChart { width:100%; height:150px; background:#0b0f10; border-radius:8px; display:block; }
+
+    /* panggung animasi per sensor */
+    .stage { position:relative; height:130px; border-radius:12px; overflow:hidden; margin:2px 0 8px; display:flex; align-items:center; justify-content:center; background:linear-gradient(#dfe6e9,#b2bec3); transition:background .6s; }
+    .stage .big { font-size:62px; line-height:1; transform-origin:50% 100%; transition:filter .6s; z-index:2; }
+    .stage[data-s="off"] .big { filter:grayscale(1); opacity:.45; }
+    /* tanah */
+    #soil-stage[data-s="dry"], #soil-stage[data-s="nocal"] { background:linear-gradient(#f6d365,#fda085); }
+    #soil-stage[data-s="wet"] { background:linear-gradient(#a1ffce,#faffd1); }
+    #soil-stage[data-s="pump"] { background:linear-gradient(#74b9ff,#a29bfe); }
+    #soil-stage[data-s="dry"] .big, #soil-stage[data-s="nocal"] .big { animation:droop 3s ease-in-out infinite; }
+    #soil-stage[data-s="wet"] .big { animation:sway 3.2s ease-in-out infinite; }
+    #soil-stage[data-s="pump"] .big { animation:happy .7s ease-in-out infinite; }
+    @keyframes droop { 0%,100% { transform:rotate(10deg) translateY(2px); } 50% { transform:rotate(16deg) translateY(5px); } }
+    @keyframes sway { 0%,100% { transform:rotate(-5deg); } 50% { transform:rotate(5deg); } }
+    @keyframes happy { 0%,100% { transform:scale(1) rotate(-3deg); } 50% { transform:scale(1.1) rotate(3deg); } }
+    .drops { position:absolute; inset:0; display:none; }
+    .drops i { position:absolute; top:-24px; font-style:normal; font-size:20px; opacity:0; animation:fall 1.1s linear infinite; }
+    .drops i:nth-child(1) { left:22%; } .drops i:nth-child(2) { left:42%; animation-delay:.3s; } .drops i:nth-child(3) { left:62%; animation-delay:.6s; } .drops i:nth-child(4) { left:80%; animation-delay:.15s; }
+    #soil-stage[data-s="pump"] .drops { display:block; }
+    @keyframes fall { 0% { transform:translateY(0); opacity:0; } 20% { opacity:1; } 100% { transform:translateY(150px); opacity:0; } }
+    /* cahaya */
+    #light-stage[data-s="dark"] { background:linear-gradient(#0f2027,#2c5364); }
+    #light-stage[data-s="bright"] { background:linear-gradient(#89f7fe,#66a6ff); }
+    #light-stage[data-s="dark"]:before { content:""; position:absolute; top:0; left:0; right:0; bottom:0; background-image:radial-gradient(2px 2px at 12% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 38% 12%,#fff,transparent),radial-gradient(2px 2px at 70% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 88% 14%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 40%,#fff,transparent); animation:twinkle 2.4s ease-in-out infinite; }
+    @keyframes twinkle { 0%,100% { opacity:.35; } 50% { opacity:1; } }
+    .amb { position:absolute; top:10px; right:14px; font-size:28px; z-index:1; animation:float 4s ease-in-out infinite; }
+    @keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-5px); } }
+    #light-stage[data-lamp="1"] .big { filter:drop-shadow(0 0 12px #ffd32a) drop-shadow(0 0 28px #ffa801); animation:glow 1.6s ease-in-out infinite; }
+    #light-stage[data-lamp="0"]:not([data-s="off"]) .big { filter:grayscale(1) brightness(.75); }
+    @keyframes glow { 0%,100% { transform:scale(1); } 50% { transform:scale(1.08); } }
+    /* sentuh / dispenser */
+    #touch-stage[data-s="idle"] { background:linear-gradient(#e0f7ff,#a5d8ff); }
+    #touch-stage[data-s="pour"] { background:linear-gradient(#a5d8ff,#4dabf7); }
+    .spout { position:absolute; top:4px; left:50%; transform:translateX(-50%); font-size:28px; z-index:3; }
+    .stream { position:absolute; top:34px; left:50%; width:7px; margin-left:-3px; height:0; border-radius:4px; background:repeating-linear-gradient(#74b9ff 0 8px,#0984e3 8px 16px); background-size:100% 16px; z-index:2; transition:height .25s; }
+    #touch-stage[data-s="pour"] .stream { height:50px; animation:flow .35s linear infinite; }
+    @keyframes flow { to { background-position:0 16px; } }
+    .glass { position:absolute; bottom:6px; left:50%; margin-left:-24px; width:48px; height:58px; border:3px solid rgba(255,255,255,.95); border-top:none; border-radius:0 0 12px 12px; background:rgba(255,255,255,.25); overflow:hidden; z-index:1; }
+    .glass i { position:absolute; left:0; right:0; bottom:0; height:0; background:linear-gradient(#74b9ff,#0984e3); }
+    #touch-stage[data-s="pour"] .glass i { animation:fillup 8s linear forwards; }
+    @keyframes fillup { to { height:92%; } }
+    .hand { position:absolute; right:18%; bottom:14px; font-size:34px; z-index:3; transition:transform .2s; }
+    #touch-stage[data-s="idle"] .hand { animation:tap 1.4s ease-in-out infinite; }
+    #touch-stage[data-t="1"] .hand { animation:none; transform:translateY(8px) scale(.9); }
+    #touch-stage[data-s="off"] .hand, #touch-stage[data-s="off"] .spout { filter:grayscale(1); opacity:.45; }
+    @keyframes tap { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
+    .ripple { position:absolute; right:calc(18% - 8px); bottom:8px; width:50px; height:50px; border-radius:50%; border:3px solid #0984e3; opacity:0; z-index:1; }
+    #touch-stage[data-t="1"] .ripple { animation:ripple .9s ease-out infinite; }
+    @keyframes ripple { 0% { transform:scale(.3); opacity:.9; } 100% { transform:scale(1.5); opacity:0; } }
+
+    /* pratinjau dot matrix (cermin pesan jam) */
+    .led { background:#0b0f10; border-radius:10px; padding:11px 8px; min-height:22px; text-align:center; border:1px solid #1f2a2c; overflow:hidden; box-shadow:inset 0 0 14px rgba(0,0,0,.85); margin-bottom:8px; }
+    .ledt { display:inline-block; font:700 14px/1.25 'Courier New',monospace; letter-spacing:2px; text-transform:uppercase; color:#ff9f43; text-shadow:0 0 6px rgba(255,159,67,.85); }
+    .ledt.t0 { animation:ledIn .5s both; }
+    .ledt.t3 { animation:ledPlasma 1s both; }
+    .ledt.t4, .ledt.t8 { animation:ledSweep .8s both; }
+    .ledt.t5 { animation:ledBurst .8s both; }
+    .ledt.t6 { animation:ledRoll .7s both; }
+    .ledt.t7 { animation:ledDissolve .9s both; }
+    .ledt.t9 { animation:ledCurtain .7s both; }
+    @keyframes ledIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+    @keyframes ledPlasma { 0% { opacity:0; filter:blur(7px) hue-rotate(90deg); transform:translateY(12px); } 55% { opacity:1; filter:blur(2px) hue-rotate(-30deg); } 100% { opacity:1; filter:none; transform:none; } }
+    @keyframes ledSweep { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } }
+    @keyframes ledBurst { from { opacity:0; transform:scale(.2); filter:blur(6px); } to { opacity:1; transform:none; filter:none; } }
+    @keyframes ledRoll { from { transform:translateY(130%); opacity:0; } to { transform:none; opacity:1; } }
+    @keyframes ledDissolve { from { opacity:0; filter:blur(8px); letter-spacing:12px; } to { opacity:1; filter:none; letter-spacing:2px; } }
+    @keyframes ledCurtain { from { transform:scaleY(0); } to { transform:scaleY(1); } }
+
+    /* ===== v16 CYBER HUD: tema futuristik kuning-hitam (panel berpotongan, chevron, jejak sirkuit) ===== */
+    :root { --y:#FFC20E; --y2:#FFD84A; --yd:#8A6D00; --k:#0A0A0A; --k2:#141414; --k3:#1E1E1E; --ink:#F6F0DA; --mut:#B39A3E; --ok:#9BE000; --bad:#FF4B2B; --org:#FF8A1F; --cy:#3FD0FF; --c:12px;
+      --hd:'Orbitron','Eurostile','Segoe UI',sans-serif; --bd:'Rajdhani','Segoe UI',system-ui,sans-serif; --mo:'Share Tech Mono',ui-monospace,'Courier New',monospace; color-scheme:dark; }
+    ::selection { background:var(--y); color:#000; }
+    ::-webkit-scrollbar { width:8px; height:8px; } ::-webkit-scrollbar-track { background:#000; } ::-webkit-scrollbar-thumb { background:var(--yd); }
+    body { font-family:var(--bd); font-size:17px; font-weight:500; color:var(--ink); padding:14px 0 28px; background-color:var(--y);
+      background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NDAiIGhlaWdodD0iNTYwIiB2aWV3Qm94PSIwIDAgNDQwIDU2MCI+PGRlZnM+PHBhdHRlcm4gaWQ9ImEiIHdpZHRoPSI3IiBoZWlnaHQ9IjciIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSgtMjgpIj48cmVjdCB3aWR0aD0iNyIgaGVpZ2h0PSIzIiBmaWxsPSIjMEEwQTBBIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iNDQwIiBoZWlnaHQ9IjU2MCIgZmlsbD0iI0ZGQzIwRSIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBBMEEwQSIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNMTIgMFYxMjBMMjggMTM2VjMzMEwxMiAzNDZWNTYwIi8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMEEwQTBBIiBzdHJva2Utd2lkdGg9IjIiIGQ9Ik0zNCAwVjYwTDIyIDcyVjIxMCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBBMEEwQSIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNDAgMzMwVjQyMEwyOCA0MzJWNTYwIi8+PGNpcmNsZSBjeD0iMjIiIGN5PSIyMTIiIHI9IjMiIGZpbGw9IiMwQTBBMEEiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyMCIgcj0iMyIgZmlsbD0iIzBBMEEwQSIvPjxjaXJjbGUgY3g9IjI4IiBjeT0iMTM2IiByPSIzIiBmaWxsPSIjMEEwQTBBIi8+PGNpcmNsZSBjeD0iMTIiIGN5PSIzNDYiIHI9IjMiIGZpbGw9IiMwQTBBMEEiLz48Y2lyY2xlIGN4PSI0MCIgY3k9IjMzMCIgcj0iMyIgZmlsbD0iIzBBMEEwQSIvPjxyZWN0IHg9IjMiIHk9IjE3MCIgd2lkdGg9IjE4IiBoZWlnaHQ9IjkwIiBmaWxsPSJ1cmwoI2EpIi8+PHBhdGggZmlsbD0iIzBBMEEwQSIgZD0iTTIgNDUwTDEwIDQ0MEwxOCA0NTBWNDU1TDEwIDQ0NUwyIDQ1NVoiLz48cGF0aCBmaWxsPSIjMEEwQTBBIiBkPSJNMiA0NjJMMTAgNDUyTDE4IDQ2MlY0NjdMMTAgNDU3TDIgNDY3WiIvPjxwYXRoIGZpbGw9IiMwQTBBMEEiIGQ9Ik0yIDQ3NEwxMCA0NjRMMTggNDc0VjQ3OUwxMCA0NjlMMiA0NzlaIi8+PHBhdGggZmlsbD0iIzBBMEEwQSIgZD0iTTAgMjBMOCAyOFY3MEwwIDYyWiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ0MCAwKSBzY2FsZSgtMSAxKSI+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMEEwQTBBIiBzdHJva2Utd2lkdGg9IjIiIGQ9Ik0xMiAwVjEyMEwyOCAxMzZWMzMwTDEyIDM0NlY1NjAiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwQTBBMEEiIHN0cm9rZS13aWR0aD0iMiIgZD0iTTM0IDBWNjBMMjIgNzJWMjEwIi8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMEEwQTBBIiBzdHJva2Utd2lkdGg9IjIiIGQ9Ik00MCAzMzBWNDIwTDI4IDQzMlY1NjAiLz48Y2lyY2xlIGN4PSIyMiIgY3k9IjIxMiIgcj0iMyIgZmlsbD0iIzBBMEEwQSIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIwIiByPSIzIiBmaWxsPSIjMEEwQTBBIi8+PGNpcmNsZSBjeD0iMjgiIGN5PSIxMzYiIHI9IjMiIGZpbGw9IiMwQTBBMEEiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjM0NiIgcj0iMyIgZmlsbD0iIzBBMEEwQSIvPjxjaXJjbGUgY3g9IjQwIiBjeT0iMzMwIiByPSIzIiBmaWxsPSIjMEEwQTBBIi8+PHJlY3QgeD0iMyIgeT0iMTcwIiB3aWR0aD0iMTgiIGhlaWdodD0iOTAiIGZpbGw9InVybCgjYSkiLz48cGF0aCBmaWxsPSIjMEEwQTBBIiBkPSJNMiA0NTBMMTAgNDQwTDE4IDQ1MFY0NTVMMTAgNDQ1TDIgNDU1WiIvPjxwYXRoIGZpbGw9IiMwQTBBMEEiIGQ9Ik0yIDQ2MkwxMCA0NTJMMTggNDYyVjQ2N0wxMCA0NTdMMiA0NjdaIi8+PHBhdGggZmlsbD0iIzBBMEEwQSIgZD0iTTIgNDc0TDEwIDQ2NEwxOCA0NzRWNDc5TDEwIDQ2OUwyIDQ3OVoiLz48cGF0aCBmaWxsPSIjMEEwQTBBIiBkPSJNMCAyMEw4IDI4VjcwTDAgNjJaIi8+PC9nPjwvc3ZnPg==), repeating-linear-gradient(135deg,#FFC20E 0 14px,#F7BA00 14px 28px); background-repeat:repeat-y,repeat; background-position:center top,0 0; background-size:440px auto,auto; background-attachment:scroll; }
+    .card { background:transparent; backdrop-filter:none; -webkit-backdrop-filter:none; border:0; border-radius:0; box-shadow:none; width:min(94vw,440px); padding:0 0 16px; text-align:center; color:var(--ink); }
+    p { color:var(--mut); font-weight:500; }
+
+    /* ---- header HUD ---- */
+    .scene { position:relative; margin:0 0 18px; line-height:0; border-bottom:6px solid #000; overflow:hidden; background:var(--y); }
+    .scene svg { display:block; width:100%; height:auto; }
+    .scene:after { content:""; position:absolute; top:0; bottom:0; left:-40%; width:30%; background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent); animation:scan 5s linear infinite; pointer-events:none; }
+    @keyframes scan { from { left:-40%; } to { left:120%; } }
+    .stitle { position:absolute; left:7%; right:7%; bottom:12px; padding:9px 8px 8px; line-height:1; background:#000; border:2px solid var(--y); clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px)); }
+    .stitle .sub { font:600 12px/1 var(--bd); letter-spacing:3px; text-transform:uppercase; color:var(--mut); margin:0 0 6px; }
+    .stitle h1 { font:900 clamp(15px,5.4vw,23px)/1.1 var(--hd); letter-spacing:2px; text-transform:uppercase; color:var(--y); margin:0; animation:flick 6s infinite; }
+    @keyframes flick { 0%,94%,100% { opacity:1; } 95% { opacity:.45; } 96% { opacity:1; } 97% { opacity:.6; } }
+
+    /* ---- ticker hazard ---- */
+    .ticker { overflow:hidden; background:#000; margin:0 0 16px; padding:8px 0; line-height:1; border-style:solid; border-width:6px 0; border-image:repeating-linear-gradient(135deg,#000 0 8px,var(--y) 8px 16px) 6 / 6px 0 stretch; box-shadow:0 0 0 0 #000; }
+    .tk { display:inline-flex; align-items:center; white-space:nowrap; font:700 11px var(--hd); letter-spacing:2px; color:var(--y); animation:tick 26s linear infinite; }
+    .tk span { display:inline-flex; align-items:center; gap:10px; padding-right:12px; }
+    .tk .pi { width:10px; height:10px; }
+    @keyframes tick { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+
+    /* ---- panel potong-sudut ---- */
+    .status-box, .panel-box, .dugem-box, .scard { --bc:var(--y); position:relative; background:var(--k2); color:var(--ink); border:2px solid var(--bc); border-radius:0; box-shadow:none; clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c))); }
+    .status-box:before, .panel-box:before, .dugem-box:before, .scard:before, .status-box:after, .panel-box:after, .dugem-box:after, .scard:after { content:""; position:absolute; width:var(--c); height:var(--c); pointer-events:none; z-index:6; }
+    .status-box:before, .panel-box:before, .dugem-box:before, .scard:before { top:-2px; right:-2px; background:linear-gradient(to top right,transparent calc(50% - 3px),var(--bc) calc(50% - 3px) 50%,transparent 50%); }
+    .status-box:after, .panel-box:after, .dugem-box:after, .scard:after { left:-2px; bottom:-2px; background:linear-gradient(to bottom left,transparent calc(50% - 3px),var(--bc) calc(50% - 3px) 50%,transparent 50%); }
+    .status-box { font:700 13px/1.4 var(--hd); letter-spacing:1px; padding:12px 10px 12px 14px; margin-bottom:12px; border-left:8px solid var(--y); color:var(--y); transition:none; }
+    .player-status { background:#1a1a1a; color:var(--mut); margin-bottom:18px; }
+    .panel-box { padding:14px; margin-bottom:20px; text-align:left; }
+    .dugem-box { padding:14px; margin-bottom:20px; text-align:left; background:var(--k) repeating-linear-gradient(135deg,rgba(255,194,14,.06) 0 2px,transparent 2px 9px); border-width:3px; }
+    .panel-box h3, .dugem-box h3 { margin:-14px -14px 14px; padding:9px 14px; text-align:left; font:900 13px/1.3 var(--hd); letter-spacing:1.5px; text-transform:uppercase; color:#000; border:0;
+      background:linear-gradient(90deg,var(--y) 0 calc(100% - 70px),transparent 0), repeating-linear-gradient(135deg,var(--y) 0 5px,#000 5px 10px); display:flex; align-items:center; gap:9px; }
+    .panel-box h3 .pi, .dugem-box h3 .pi { width:20px; height:20px; flex:none; }
+    .sens-note { font:500 14px/1.35 var(--bd); color:var(--mut); background:#000; border-left:4px solid var(--y); border-radius:0; padding:9px 11px; margin-bottom:10px; }
+    .input-group { margin-bottom:14px; }
+    .input-group label, .panel-box label, .dugem-box label { display:block; font:700 12px var(--hd); letter-spacing:1px; text-transform:uppercase; color:var(--y); margin-bottom:6px; }
+    .chk { display:block; margin:9px 0; font:600 14px/1.25 var(--bd); color:var(--ink); text-transform:none; letter-spacing:0; }
+    .panel-box label.chk, .dugem-box label.chk { font:600 14px/1.25 var(--bd); text-transform:none; letter-spacing:0; color:var(--ink); }
+    label[style*="display:inline"] { color:var(--ink) !important; font:600 14px var(--bd) !important; text-transform:none !important; letter-spacing:0 !important; }
+    .chart-info { font:500 13px/1.3 var(--bd); color:var(--mut); margin:6px 0 9px; text-align:center; }
+    div[style*="color:#888"], div[style*="color:#b9b2ee"], p[style*="color:#b9b2ee"] { color:var(--mut) !important; }
+    #light-state { color:var(--mut) !important; }
+    .indicator { color:var(--ink); font:700 14px var(--hd); letter-spacing:1px; }
+    #currentAlarm, #volText { color:var(--y) !important; }
+
+    /* ---- input & tombol ---- */
+    input[type="time"], input[type="date"], input[type="text"], input[type="number"], select { font:600 17px var(--bd); color:var(--y); background:#000; border:2px solid var(--yd); border-radius:0; padding:9px 10px; outline:none; transition:border-color .15s, box-shadow .15s; }
+    input:focus, select:focus { border-color:var(--y); box-shadow:0 0 0 2px rgba(255,194,14,.28); }
+    input::placeholder { color:#6f5d1d; } option { background:#000; color:var(--y); }
+    input[type="number"][style*="color:black"] { color:var(--y) !important; }
+    input[type="range"] { height:16px; padding:0; border:2px solid var(--yd); border-radius:0; background:repeating-linear-gradient(90deg,#3a2f00 0 3px,#000 3px 8px); }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; width:14px; height:26px; border-radius:0; background:var(--y); border:2px solid #000; box-shadow:0 0 0 2px var(--y); }
+    input[type="checkbox"], input[type="radio"] { accent-color:var(--y); }
+    .radio-group { color:var(--ink); font:600 14px var(--bd); }
+    .btn { position:relative; display:block; width:100%; font:700 12px/1.3 var(--hd); letter-spacing:1px; text-transform:uppercase; border:2px solid var(--y); border-radius:0; padding:12px 10px; margin-bottom:10px; box-shadow:none; transition:filter .15s, background .15s; clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px)); }
+    .btn:active { transform:translateY(2px); filter:brightness(.8); } .btn:hover { filter:brightness(1.1); }
+    .btn-sm { padding:9px 6px; font-size:10px; margin-bottom:8px; }
+    .btn-on { background:var(--y); color:#000; border-color:#000; box-shadow:inset 0 0 0 3px #000; }
+    .btn-off { background:var(--bad); border-color:var(--bad); color:#fff; }
+    .btn-blue { background:#000; color:var(--y); margin-top:5px; }
+    .btn-dugem { background:#000 repeating-linear-gradient(135deg,var(--y) 0 6px,#000 6px 12px) top/100% 5px no-repeat; color:var(--y); padding-top:15px; }
+    .btn-stop-anim { background:var(--bad); border-color:var(--bad); color:#fff; animation:blinker 1s linear infinite; }
+    .btn[style*="636e72"] { background:#1a1a1a !important; color:var(--y) !important; border-color:var(--yd) !important; }
+    .btn[style*="438a45"] { background:var(--ok) !important; color:#000 !important; border-color:var(--ok) !important; }
+    .btn[style*="e17055"] { background:var(--org) !important; color:#000 !important; border-color:var(--org) !important; }
+    .btn[style*="0984e3"] { background:#000 !important; color:var(--y) !important; }
+    .btn[style*="background-color:#5dff8a"] { background:var(--ok) !important; color:#000 !important; border-color:var(--ok) !important; }
+    span[style*="e74c3c"] { color:var(--bad) !important; } span[style*="27ae60"] { color:var(--ok) !important; } span[style*="f39c12"] { color:var(--org) !important; }
+
+    /* ---- teks, daftar, terminal, grafik ---- */
+    .song-list { background:#000; border:1px dashed var(--yd); border-radius:0; font:400 13px/1.35 var(--mo); color:var(--ink); }
+    .song-list ol { color:var(--ink); }
+    .term { background:#000; color:var(--y); font:400 12px/1.4 var(--mo); border:2px solid var(--yd); border-radius:0; }
+    .term .w { color:var(--org); } .term .e { color:var(--bad); } .term .p { color:#FFE27A; } .term .s { color:#C9B458; }
+    #soilChart, #lightChart, #touchChart { background:#000; border:2px solid var(--yd); border-radius:0; }
+    .dot { width:13px; height:13px; border-radius:0; background:var(--bad); transform:rotate(45deg); box-shadow:none; }
+    .dot.on { background:var(--ok); box-shadow:0 0 10px var(--ok); }
+    .led { background:#000; border:2px solid var(--yd); border-radius:0; box-shadow:inset 0 0 18px rgba(255,194,14,.12); padding:11px 8px; margin-bottom:8px; }
+    .ledt { font:400 22px/1.15 var(--mo); letter-spacing:2px; color:var(--y); text-shadow:0 0 8px rgba(255,194,14,.8); }
+    .emo-pick { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
+    .emo-pick button { font-size:18px; padding:2px 6px; border-radius:0; border:1px solid var(--yd); background:#000; cursor:pointer; line-height:1.3; }
+    .emo-pick button:hover { border-color:var(--y); background:#1c1700; }
+
+    /* ---- ikon ---- */
+    .pi { width:1em; height:1em; display:inline-block; vertical-align:-.15em; flex:none; }
+    .shead .ico { display:flex; color:var(--ac); } .shead .ico .pi { width:30px; height:30px; }
+    .chip .pi { width:13px; height:13px; margin-right:4px; vertical-align:-2px; }
+    label .pi, .player-status .pi { width:17px; height:17px; vertical-align:-3px; margin-right:4px; }
+    .chev { color:var(--y); transition:transform .3s; } .chev .pi { width:20px; height:20px; vertical-align:middle; }
+
+    /* ---- kartu sensor ---- */
+    .sens-chips { display:flex; gap:6px; margin-bottom:12px; }
+    .chip { flex:1; font:700 10px var(--hd); letter-spacing:1px; text-transform:uppercase; padding:8px 2px; border:2px solid var(--yd); border-radius:0; background:#000; color:var(--mut); box-shadow:none; transition:.2s; text-align:center; white-space:nowrap; }
+    .chip.on { color:#000; animation:chipb 1.4s infinite; }
+    .chip.soil.on { background:var(--ok); border-color:var(--ok); } .chip.light.on { background:var(--y); border-color:var(--y); } .chip.touch.on { background:var(--org); border-color:var(--org); }
+    @keyframes chipb { 0%,49% { transform:translateY(0); } 50%,100% { transform:translateY(-2px); } }
+    .scard { padding:0; margin-bottom:20px; text-align:left; overflow:hidden; --bc:#6b5500; transition:none; }
+    .scard.soil { --ac:var(--ok); } .scard.light { --ac:var(--y); } .scard.touch { --ac:var(--org); }
+    .scard.active { --bc:var(--ac); border-color:var(--ac); box-shadow:none; }
+    .shead { background:#000; padding:12px 14px; border-bottom:2px solid var(--yd); gap:12px; }
+    .scard.active .shead { background-image:linear-gradient(100deg,transparent 40%,rgba(255,194,14,.16) 50%,transparent 60%); background-size:250% 100%; animation:sweep 3.2s linear infinite; }
+    @keyframes sweep { from { background-position:150% 0; } to { background-position:-50% 0; } }
+    .shead .ttl { color:var(--ink); font:800 13px/1.3 var(--hd); letter-spacing:1px; text-transform:uppercase; }
+    .shead .ttl small { display:block; font:700 12px var(--bd); letter-spacing:1px; color:var(--mut); margin-top:3px; text-transform:none; }
+    .scard.active .ttl small { color:var(--ac); }
+    .tgl { width:54px; height:28px; }
+    .tgl span { background:#1a1a1a; border:2px solid var(--yd); border-radius:0; box-shadow:none; }
+    .tgl span:before { left:2px; top:2px; width:20px; height:20px; border-radius:0; background:var(--yd); box-shadow:none; }
+    .tgl input:checked + span { background:var(--ac); border-color:var(--ac); }
+    .tgl input:checked + span:before { background:#000; transform:translateX(26px); }
+    .sbody { padding:12px 14px 14px; }
+    .seg { gap:0; margin:8px 0; border:2px solid var(--yd); background:#000; border-radius:0; }
+    .seg button { flex:1; padding:10px 4px; font:800 10px/1.3 var(--hd); letter-spacing:1px; text-transform:uppercase; border:0; border-right:2px solid var(--yd); border-radius:0; background:transparent; color:var(--mut); box-shadow:none; }
+    .seg button:last-child { border-right:0; }
+    .seg button.sel { background:var(--ac); color:#000; box-shadow:none; }
+    .stats3 { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:6px 0 10px; text-align:center; }
+    .stats3 div { background:#000; border:1px solid var(--yd); border-radius:0; padding:7px 2px; }
+    .stats3 b { display:block; font:800 15px var(--hd); color:var(--y); }
+    .stats3 span { font:600 11px var(--bd); letter-spacing:1px; text-transform:uppercase; color:var(--mut); }
+    .pinrow { background:#000; border:1px solid var(--yd); border-left:4px solid var(--y); border-radius:0; color:var(--ink); font:700 15px var(--bd); }
+    .pinrow small { color:var(--mut); font:500 12px var(--bd); }
+
+    /* ---- panggung animasi ---- */
+    .stage { --hud:linear-gradient(var(--y),var(--y)) 6px 6px/16px 2px no-repeat,linear-gradient(var(--y),var(--y)) 6px 6px/2px 16px no-repeat,linear-gradient(var(--y),var(--y)) calc(100% - 6px) 6px/16px 2px no-repeat,linear-gradient(var(--y),var(--y)) calc(100% - 6px) 6px/2px 16px no-repeat,linear-gradient(var(--y),var(--y)) 6px calc(100% - 6px)/16px 2px no-repeat,linear-gradient(var(--y),var(--y)) 6px calc(100% - 6px)/2px 16px no-repeat,linear-gradient(var(--y),var(--y)) calc(100% - 6px) calc(100% - 6px)/16px 2px no-repeat,linear-gradient(var(--y),var(--y)) calc(100% - 6px) calc(100% - 6px)/2px 16px no-repeat,linear-gradient(rgba(255,194,14,.08) 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,rgba(255,194,14,.08) 1px,transparent 1px) 0 0/16px 16px; }
+    .stage, #soil-stage[data-s], #light-stage[data-s], #touch-stage[data-s] { background-color:var(--sbg,#0b0b0b); background-image:var(--hud); border:2px solid var(--yd); border-radius:0; }
+    #soil-stage[data-s="dry"], #soil-stage[data-s="nocal"] { --sbg:#2a1500; } #soil-stage[data-s="wet"] { --sbg:#142200; } #soil-stage[data-s="pump"] { --sbg:#00222c; }
+    #light-stage[data-s="dark"] { --sbg:#050505; } #light-stage[data-s="bright"] { --sbg:#FFC20E; }
+    #touch-stage[data-s="idle"] { --sbg:#0b0b0b; } #touch-stage[data-s="pour"] { --sbg:#00222c; }
+    .stage:after { content:""; position:absolute; inset:0; z-index:5; pointer-events:none; background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px); }
+    .stage .big { display:flex; color:var(--y); z-index:2; } .stage .big .pi { width:72px; height:72px; stroke-width:1.6; }
+    #soil-stage[data-s="dry"] .big, #soil-stage[data-s="nocal"] .big { color:var(--org); } #soil-stage[data-s="wet"] .big { color:var(--ok); } #soil-stage[data-s="pump"] .big { color:var(--cy); }
+    #light-stage[data-s="bright"] .big { color:#000; }
+    .amb { color:var(--y2); } .amb .pi { width:28px; height:28px; } #light-stage[data-s="bright"] .amb { color:#000; }
+    .drops i { line-height:0; color:var(--cy); } .drops i .pi { width:18px; height:18px; }
+    .spout { color:#ddd; } .spout .pi { width:36px; height:36px; }
+    .hand { color:var(--y); } .hand .pi { width:36px; height:36px; }
+    .stream { border-radius:0; background:repeating-linear-gradient(var(--cy) 0 8px,#0a7fa8 8px 16px); background-size:100% 16px; }
+    .glass { border-radius:0; border-color:#ddd; background:rgba(255,255,255,.1); } .glass i { background:linear-gradient(var(--cy),#0a7fa8); }
+    .ripple { border-radius:0; border-color:var(--y); transform:rotate(45deg); }
+    #touch-stage[data-t="1"] .ripple { animation:rippleD .9s ease-out infinite; }
+    @keyframes rippleD { 0% { transform:rotate(45deg) scale(.3); opacity:.9; } 100% { transform:rotate(45deg) scale(1.4); opacity:0; } }
+    #light-stage[data-lamp="1"] .big { filter:drop-shadow(0 0 10px #FFC20E) drop-shadow(0 0 22px #FF8A1F); }
+
+    /* ---- footer ---- */
+    .foot { margin:6px 0 0; background:#000; border:2px solid var(--y); clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px)); }
+    .foot:before { content:""; display:block; height:10px; background:repeating-linear-gradient(135deg,var(--y) 0 8px,#000 8px 16px); }
+    .foot div { text-align:center; font:700 9px var(--hd); letter-spacing:2px; color:var(--y); padding:11px 6px; }
+    @media (max-width:380px) { .stitle h1 { letter-spacing:1px; } .btn { font-size:11px; } }
+    @media (prefers-reduced-motion:reduce) { .scene:after, .tk, .chip.on, .scard.active .shead, .stitle h1 { animation:none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-sprout" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"><path d="M12 22V11"/><path d="M12 14H6L4 12V6H10L12 8"/><path d="M12 11H18L20 9V3H14L12 5"/><path d="M6 22H18"/></g></symbol><symbol id="i-plant" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"><path d="M12 22V6"/><path d="M12 15H5L3 13V8H9L12 11"/><path d="M12 12H19L21 10V5H15L12 8"/><path d="M12 6V2"/><path d="M6 22H18"/></g></symbol><symbol id="i-wilted" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"><path d="M12 22V15L16 10H21L19 15L16 18"/><path d="M12 15L7 12L6 8"/><path d="M5 22H19"/><path d="M3 20L6 18"/></g></symbol><symbol id="i-tree" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"><path d="M12 2L19 9H15L21 16H3L9 9H5Z"/><path d="M12 16V22"/></g></symbol><symbol id="i-drop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"><path d="M12 2L18 10V15L15 20H9L6 15V10Z"/><path d="M10 14V16"/></g></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"><path d="M12 2L18 6V12L15 15V18H9V15L6 12V6Z"/><path d="M10 21H14"/><path d="M12 6V10"/></g></symbol><symbol id="i-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"><path d="M20 14A8 8 0 1 1 10 4A6 6 0 0 0 20 14Z"/></g></symbol><symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"><path d="M12 7L17 12L12 17L7 12Z"/><path d="M12 1V4M12 20V23M1 12H4M20 12H23M4 4L6 6M18 18L20 20M20 4L18 6M4 20L6 18"/></g></symbol><symbol id="i-zzz" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"><path d="M4 4H10L4 11H10"/><path d="M13 12H19L13 19H19"/></g></symbol><symbol id="i-hand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"><path d="M5 3L20 11L13 13L10 20Z"/><path d="M14 14L19 20"/></g></symbol><symbol id="i-faucet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"><path d="M2 6H14V10H2Z"/><path d="M9 10H15V14H9Z"/><path d="M12 6V2M8 2H16"/><path d="M2 4V12"/></g></symbol><symbol id="i-mixer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"><path d="M6 3V21M12 3V21M18 3V21"/><path d="M3 8H9V12H3Z"/><path d="M9 14H15V18H9Z"/><path d="M15 5H21V9H15Z"/></g></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"><path d="M3 4H21V16H3Z"/><path d="M8 20H16M12 16V20"/><path d="M6 7L9 10L6 13M11 13H15"/></g></symbol><symbol id="i-note" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"><path d="M9 17V5L19 3V15"/><path d="M5 14H9V18H5Z"/><path d="M15 12H19V16H15Z"/></g></symbol><symbol id="i-mute" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"><path d="M3 9H7L12 5V19L7 15H3Z"/><path d="M16 9L22 15M22 9L16 15"/></g></symbol><symbol id="i-speaker" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"><path d="M3 9H7L12 5V19L7 15H3Z"/><path d="M16 8L18 12L16 16M19 5L22 12L19 19"/></g></symbol><symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"><path d="M8 3H16L21 8V16L16 21H8L3 16V8Z"/><path d="M12 7V12L16 14"/></g></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"><path d="M4 20L5 15L16 4L20 8L9 19Z"/><path d="M14 6L18 10M4 20L9 19"/></g></symbol><symbol id="i-mosque" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"><path d="M3 21V13H17V21"/><path d="M3 13L5 9L9 6L13 9L15 13"/><path d="M9 6V3"/><path d="M20 21V8L21.5 5L23 8V21"/><path d="M1 21H24"/></g></symbol><symbol id="i-alarm" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"><path d="M6 18V10L9 5H15L18 10V18L20 20H4Z"/><path d="M10 22H14"/></g></symbol><symbol id="i-chev" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"><path d="M5 9L12 16L19 9"/></g></symbol><symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"><path d="M4 12L10 18L20 6"/></g></symbol><symbol id="i-cross" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"><path d="M5 5L19 19M19 5L5 19"/></g></symbol><symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2L22 12L12 22L2 12Z"/></symbol></defs></svg>
+  <div class="card">
+    <div class="scene"><svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="hdh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)"><rect width="7" height="3" fill="#0A0A0A"/></pattern><g id="hdL"><path fill="#0A0A0A" d="M112 0H180V180H112L100 168V12Z"/><path fill="#0A0A0A" d="M0 14L12 26V74L0 62Z"/><path fill="#0A0A0A" d="M0 148H38L50 136H92V160L82 170H0Z"/><path fill="#FFC20E" d="M8 156H34L44 146H84V152L78 158H8Z"/><path fill="none" stroke="#0A0A0A" stroke-width="2" d="M10 0V34L26 50V92"/><path fill="none" stroke="#0A0A0A" stroke-width="2" d="M42 0V22L54 34H82L92 44V118L84 126"/><path fill="none" stroke="#0A0A0A" stroke-width="2" d="M60 150H78"/><circle cx="10" cy="36" r="3" fill="#0A0A0A"/><circle cx="26" cy="94" r="3" fill="#0A0A0A"/><circle cx="42" cy="24" r="3" fill="#0A0A0A"/><circle cx="84" cy="128" r="3" fill="#0A0A0A"/><circle cx="60" cy="150" r="3" fill="#0A0A0A"/><circle cx="78" cy="150" r="3" fill="#0A0A0A"/><rect x="22" y="58" width="34" height="62" fill="url(#hdh)" stroke="#0A0A0A" stroke-width="1.5"/><path fill="#0A0A0A" d="M64 104L78 92L92 104V111L78 99L64 111Z"/><path fill="#0A0A0A" d="M64 115L78 103L92 115V122L78 110L64 122Z"/><path fill="#0A0A0A" d="M64 126L78 114L92 126V133L78 121L64 133Z"/><path fill="#0A0A0A" d="M64 137L78 125L92 137V144L78 132L64 144Z"/><path fill="none" stroke="#FFC20E" stroke-width="3" d="M116 28L160 16"/><path fill="none" stroke="#FFC20E" stroke-width="3" d="M116 35L160 23"/><path fill="none" stroke="#FFC20E" stroke-width="3" d="M116 42L160 30"/><path fill="none" stroke="#FFC20E" stroke-width="3" d="M116 49L160 37"/><path fill="none" stroke="#FFC20E" stroke-width="3" d="M116 56L160 44"/><path fill="none" stroke="#FFC20E" stroke-width="3" d="M116 63L160 51"/><path fill="none" stroke="#FFC20E" stroke-width="3" d="M116 70L160 58"/><path fill="none" stroke="#FFC20E" stroke-width="3" d="M116 77L160 65"/><path fill="none" stroke="#FFC20E" stroke-width="3" d="M116 84L160 72"/><path fill="none" stroke="#FFC20E" stroke-width="1.6" d="M122 96L142 108L162 96"/><path fill="none" stroke="#FFC20E" stroke-width="1.6" d="M122 108L142 120L162 108"/><path fill="none" stroke="#FFC20E" stroke-width="1.6" d="M122 120L142 132L162 120"/><path fill="none" stroke="#FFC20E" stroke-width="1.6" d="M122 132L142 144L162 132"/><path fill="none" stroke="#FFC20E" stroke-width="1.6" d="M122 144L142 156L162 144"/><path fill="none" stroke="#FFC20E" stroke-width="2" d="M108 20V150M118 160H170"/></g></defs><rect width="360" height="180" fill="#FFC20E"/><use href="#hdL"/><use href="#hdL" transform="translate(360 0) scale(-1 1)"/></svg><div class="stitle"><p class="sub">Pengaturan Sistem & Hiburan</p><h1>Smart Jam INUAZ</h1></div></div>
+    <div class="ticker"><div class="tk"><span>SMART JAM <svg class="pi"><use href="#i-star"/></svg></span><span>SENSOR TANAH <svg class="pi"><use href="#i-star"/></svg></span><span>SENSOR CAHAYA <svg class="pi"><use href="#i-star"/></svg></span><span>SENSOR SENTUH <svg class="pi"><use href="#i-star"/></svg></span><span>STOPWATCH <svg class="pi"><use href="#i-star"/></svg></span><span>CUACA BMKG <svg class="pi"><use href="#i-star"/></svg></span><span>JADWAL SHOLAT <svg class="pi"><use href="#i-star"/></svg></span><span>PEMUTAR MUSIK <svg class="pi"><use href="#i-star"/></svg></span><span>SMART JAM <svg class="pi"><use href="#i-star"/></svg></span><span>SENSOR TANAH <svg class="pi"><use href="#i-star"/></svg></span><span>SENSOR CAHAYA <svg class="pi"><use href="#i-star"/></svg></span><span>SENSOR SENTUH <svg class="pi"><use href="#i-star"/></svg></span><span>STOPWATCH <svg class="pi"><use href="#i-star"/></svg></span><span>CUACA BMKG <svg class="pi"><use href="#i-star"/></svg></span><span>JADWAL SHOLAT <svg class="pi"><use href="#i-star"/></svg></span><span>PEMUTAR MUSIK <svg class="pi"><use href="#i-star"/></svg></span></div></div>
+    <div class="status-box" id="led-status">MENYALA</div>
+    <div class="status-box player-status" id="player-status">Audio: Memeriksa...</div>
+    <button class="btn btn-off btn-stop-anim" id="btn-stop-all" style="display:none;" onclick="stopAll()">MATIKAN AUDIO / ALARM</button>
+    <div class="panel-box" id="sensor-hub">
+      <h3><svg class="pi"><use href="#i-mixer"/></svg> Pusat Sensor</h3>
+      <div class="sens-chips">
+        <div class="chip soil" id="chip-soil"><svg class="pi"><use href="#i-sprout"/></svg> Tanah</div>
+        <div class="chip light" id="chip-light"><svg class="pi"><use href="#i-bulb"/></svg> Cahaya</div>
+        <div class="chip touch" id="chip-touch"><svg class="pi"><use href="#i-hand"/></svg> Sentuh</div>
+      </div>
+      <div class="sens-note">Aktifkan sensor dengan tombol geser di tiap kartu. Ketiga sensor memakai pin yang sama (D5 sinyal, D0 relay, A0 analog), jadi hanya <b>satu</b> yang aktif sekaligus: mengaktifkan satu otomatis menonaktifkan yang lain.</div>
+      <label class="chk" style="margin-bottom:0;"><input type="checkbox" id="pumpInv" onchange="pumpCfg()">Output D0 aktif LOW (berlaku untuk pompa, lampu, dan dispenser)</label>
+    </div>
+
+    <div class="scard soil" id="card-soil">
+      <div class="shead" onclick="cardOpen('soil')">
+        <div class="ico"><svg class="pi"><use href="#i-sprout"/></svg></div>
+        <div class="ttl">Sensor Tanah<small id="soil-sub">Nonaktif</small></div>
+        <label class="tgl" onclick="event.stopPropagation()"><input type="checkbox" id="tg-soil" onchange="toggleSoil(this.checked)"><span></span></label>
+        <div class="chev"><svg class="pi"><use href="#i-chev"/></svg></div>
+      </div>
+      <div class="sbody">
+        <div class="stage" id="soil-stage" data-s="off">
+          <div class="drops"><i><svg class="pi"><use href="#i-drop"/></svg></i><i><svg class="pi"><use href="#i-drop"/></svg></i><i><svg class="pi"><use href="#i-drop"/></svg></i><i><svg class="pi"><use href="#i-drop"/></svg></i></div>
+          <div class="big" id="soil-big"><svg class="pi"><use href="#i-sprout"/></svg></div>
+        </div>
+        <div class="led"><span class="ledt" id="led-soil">Sensor tanah tidur</span></div>
+        <div class="indicator"><span class="dot" id="pump-dot"></span><span id="pump-status" style="color:#ff8a4c;">Pompa: MATI</span></div>
+        <div class="seg soil-seg">
+          <button id="sm1" onclick="soilSetMode(1)">AUTO · SENSOR</button>
+          <button id="sm2" onclick="soilSetMode(2)">MANUAL</button>
+        </div>
+        <button class="btn btn-sm" id="btn-soil-pump" style="background:#438a45;display:none;" onclick="soilPumpToggle()">NYALAKAN POMPA</button>
+        <p class="chart-info" id="soil-mode-info">AUTO: pompa mengikuti kondisi tanah.</p>
+        <div class="chart-info" id="soil-raw">Pembacaan: -</div>
+        <canvas id="soilChart" width="320" height="130"></canvas>
+        <div class="chart-info" id="soil-cal-info">-</div>
+        <label class="chk">Sumber sensor:
+          <select id="soilSrc" onchange="soilCfg()"><option value="0">Digital D5 (HIGH / LOW)</option><option value="1">Analog A0 (grafik + kalibrasi)</option></select>
+        </label>
+        <label class="chk"><input type="checkbox" id="soilInv" onchange="soilCfg()">Balik logika sensor D5 (kering &harr; lembab)</label>
+        <div class="row2">
+          <button class="btn btn-blue btn-sm" onclick="soilCal('dry')">Catat: KERING</button>
+          <button class="btn btn-blue btn-sm" onclick="soilCal('wet')">Catat: LEMBAB</button>
+        </div>
+        <button class="btn btn-sm" style="background:#636e72;" onclick="fetch('/pumpTest').then(()=>pollLog())">TES POMPA D0 (3 detik)</button>
+      </div>
+    </div>
+
+    <div class="scard light" id="card-light">
+      <div class="shead" onclick="cardOpen('light')">
+        <div class="ico"><svg class="pi"><use href="#i-bulb"/></svg></div>
+        <div class="ttl">Sensor Cahaya &amp; Lampu<small id="light-sub">Nonaktif</small></div>
+        <label class="tgl" onclick="event.stopPropagation()"><input type="checkbox" id="tg-light" onchange="toggleLight(this.checked)"><span></span></label>
+        <div class="chev"><svg class="pi"><use href="#i-chev"/></svg></div>
+      </div>
+      <div class="sbody">
+        <div class="stage" id="light-stage" data-s="off" data-lamp="0">
+          <div class="amb" id="light-amb"><svg class="pi"><use href="#i-zzz"/></svg></div>
+          <div class="big" id="light-big"><svg class="pi"><use href="#i-bulb"/></svg></div>
+        </div>
+        <div class="led"><span class="ledt" id="led-light">Sensor cahaya tidur</span></div>
+        <div class="indicator"><span class="dot" id="lamp-dot"></span><span id="lamp-status" style="color:#ff8a4c;">Lampu: MATI</span></div>
+        <div class="seg">
+          <button id="lm1" onclick="lightSetMode(1)">AUTO</button>
+          <button id="lm2" onclick="lightSetMode(2)">MANUAL</button>
+        </div>
+        <button class="btn btn-sm" id="btn-lamp-toggle" style="background:#e17055; display:none;" onclick="lightToggle()">NYALAKAN / MATIKAN LAMPU (MANUAL)</button>
+        <p id="light-state" style="font-size:12px; text-align:center; color:#b9b2ee; margin:0 0 10px 0;">Kondisi: -</p>
+        <label class="chk">Profil sensor:
+          <select id="lightProf" onchange="lightCfg()">
+            <option value="0">Biasa (kalibrasi + penundaan)</option>
+            <option value="1">JB6 (hysteresis 2 ambang)</option>
+          </select>
+        </label>
+        <div class="chart-info" id="light-raw">Pembacaan: -</div>
+        <canvas id="lightChart" width="320" height="130"></canvas>
+        <div class="chart-info" id="light-cal-info">-</div>
+        <label class="chk">Sumber sensor:
+          <select id="lightSrc" onchange="lightCfg()"><option value="1">Analog A0 (persen cahaya + kalibrasi)</option><option value="0">Digital D5 (DO modul)</option></select>
+        </label>
+        <label class="chk"><input type="checkbox" id="lightInv" onchange="lightCfg()">Balik logika DO D5 (gelap &harr; terang)</label>
+        <div id="boxBiasa">
+          <label class="chk"><input type="checkbox" id="lightSched" onchange="lightCfg()">Paksa nyala dari Maghrib sampai Subuh (jadwal sholat)</label>
+          <div class="row2">
+            <div class="input-group"><label>Nyala setelah gelap (detik)</label><input type="number" id="lightOn" min="0" max="3600" value="60" onchange="lightCfg()"></div>
+            <div class="input-group"><label>Mati setelah terang (detik)</label><input type="number" id="lightOff" min="0" max="7200" value="300" onchange="lightCfg()"></div>
+          </div>
+        </div>
+        <div id="boxJb6" style="display:none;">
+          <div class="row2">
+            <div class="input-group"><label>Batas bawah (BATAS_ON)</label><input type="number" id="jb6Lo" min="0" max="1023" value="400" onchange="lightCfg()"></div>
+            <div class="input-group"><label>Batas atas (BATAS_OFF)</label><input type="number" id="jb6Hi" min="0" max="1023" value="500" onchange="lightCfg()"></div>
+          </div>
+          <label class="chk"><input type="checkbox" id="jb6Inv" onchange="lightCfg()">Balik arah ADC (ADC naik saat GELAP)</label>
+          <button class="btn btn-blue btn-sm" onclick="jb6Fill()">ISI AMBANG DARI KALIBRASI</button>
+          <div class="chart-info">Sumber Analog A0: ADC di bawah batas bawah = GELAP (lampu NYALA), di atas batas atas = TERANG (lampu MATI), di antaranya status dipertahankan. Sumber Digital D5: ambang diatur potensiometer di modul, batas bawah/atas tidak dipakai; AUTO/MANUAL dan tombol tetap berlaku.</div>
+        </div>
+        <div class="row2">
+          <button class="btn btn-blue btn-sm" onclick="lightCal('dark')">Catat: GELAP</button>
+          <button class="btn btn-blue btn-sm" onclick="lightCal('bright')">Catat: TERANG</button>
+        </div>
+        <div class="chart-info">Tombol di jam (D3): tekan singkat = toggle lampu (mode MANUAL), tahan 1 detik = pindah AUTO / MANUAL. Saat audio berbunyi, tombol ini menghentikan audio.</div>
+      </div>
+    </div>
+
+    <div class="scard touch" id="card-touch">
+      <div class="shead" onclick="cardOpen('touch')">
+        <div class="ico"><svg class="pi"><use href="#i-hand"/></svg></div>
+        <div class="ttl">Sensor Sentuh Kapasitif<small id="touch-sub">Nonaktif</small></div>
+        <label class="tgl" onclick="event.stopPropagation()"><input type="checkbox" id="tg-touch" onchange="toggleTouch(this.checked)"><span></span></label>
+        <div class="chev"><svg class="pi"><use href="#i-chev"/></svg></div>
+      </div>
+      <div class="sbody">
+        <div class="stage" id="touch-stage" data-s="off" data-t="0">
+          <div class="spout"><svg class="pi"><use href="#i-faucet"/></svg></div>
+          <div class="stream"></div>
+          <div class="ripple"></div>
+          <div class="hand"><svg class="pi"><use href="#i-hand"/></svg></div>
+          <div class="glass"><i></i></div>
+        </div>
+        <div class="led"><span class="ledt" id="led-touch">Sensor sentuh tidur</span></div>
+        <div class="indicator"><span class="dot" id="disp-dot"></span><span id="disp-status" style="color:#ff8a4c;">Air: BERHENTI</span></div>
+        <div class="seg">
+          <button id="tm1" onclick="touchSetMode(1)">AUTO (sentuh)</button>
+          <button id="tm2" onclick="touchSetMode(2)">MANUAL</button>
+        </div>
+        <button class="btn btn-sm" id="btn-pour" style="background:#0984e3; display:none;" onclick="touchPour()">TUANG AIR</button>
+        <div class="pinsel">
+          <div class="pinrow"><span>Pin D5<small>digital, OUT TTP223</small></span><label class="tgl"><input type="checkbox" id="tg-pin-d5" onchange="touchPin(0, this.checked)"><span></span></label></div>
+          <div class="pinrow"><span>Pin A0<small>analog, dibaca HIGH / LOW</small></span><label class="tgl"><input type="checkbox" id="tg-pin-a0" onchange="touchPin(1, this.checked)"><span></span></label></div>
+        </div>
+        <div class="chart-info" id="touch-sig">Sinyal: -</div>
+        <canvas id="touchChart" width="320" height="150"></canvas>
+        <div id="touch-cal-box" style="display:none;">
+          <div class="chart-info" id="touch-cal-info">-</div>
+          <div class="row2">
+            <button class="btn btn-blue btn-sm" onclick="touchCal('idle')">Catat: TIDAK DISENTUH</button>
+            <button class="btn btn-blue btn-sm" onclick="touchCal('touch')">Catat: DISENTUH</button>
+          </div>
+          <button class="btn btn-sm" style="background:#636e72;" onclick="touchCal('clear')">HAPUS KALIBRASI A0</button>
+        </div>
+        <div class="chart-info">Grafik 30 detik terakhir: garis atas = sinyal pin, bar bawah = status sentuh (biru = DISENTUH).</div>
+        <div class="stats3">
+          <div><b id="touch-cnt">0</b><span>tuangan</span></div>
+          <div><b id="touch-last">0 dtk</b><span>terakhir</span></div>
+          <div><b id="touch-tot">0 dtk</b><span>total</span></div>
+        </div>
+        <label class="chk"><input type="checkbox" id="touchInv" onchange="touchCfg()">Balik logika sinyal (sensor aktif LOW)</label>
+        <div class="input-group"><label>Batas maksimal sekali tuang (detik)</label><input type="number" id="touchMax" min="3" max="300" value="30" onchange="touchCfg()"></div>
+        <button class="btn btn-sm" style="background:#636e72;" onclick="touchReset()">RESET HITUNGAN TUANGAN</button>
+        <div class="chart-info"><b>AUTO:</b> sentuh = air keluar, lepas = air berhenti (aman: otomatis berhenti di batas maksimal, lepas dulu untuk menuang lagi). <b>MANUAL:</b> tombol di web atau tombol D3 di jam (tekan singkat = nyala/mati, tahan 1 detik = pindah AUTO / MANUAL). Pilih pin sinyal di atas: aktifkan D5 atau A0 (hanya satu, mengaktifkan yang satu otomatis mematikan yang lain). Kabel: OUT TTP223 ke D5 atau A0 (sesuai pin yang dipilih), VCC ke 3V3 (jangan 5V ke A0), GND ke GND; relay pompa tetap di D0. Pada A0 sebaiknya dikalibrasi dulu (tombol Catat) supaya batas sentuh pas dengan nilai sensor.</div>
+      </div>
+    </div>
+    <div class="panel-box">
+      <h3><svg class="pi"><use href="#i-monitor"/></svg> Serial Monitor</h3>
+      <div class="term" id="term"><div>Menunggu data dari ESP...</div></div>
+      <div class="row2" style="margin-top:8px;">
+        <button class="btn btn-blue btn-sm" onclick="termClear()">Bersihkan</button>
+        <button class="btn btn-sm" id="btn-term-pause" style="background:#636e72;" onclick="termPause()">Jeda</button>
+      </div>
+    </div>
+    <div class="dugem-box">
+      <h3><svg class="pi"><use href="#i-note"/></svg> Pemutar Musik</h3>
+     
+      <div class="input-group">
+        <label>Daftar Lagu (1 - 248):</label>
+        <div class="song-list">
+          <ol>
+            <li>1.mp3</li><li>2.mp3</li><li>3.mp3</li><li>4.mp3</li><li>5.mp3</li>
+            <li>AFTERSHOCK STADIUM BREAKBEAT.mp3</li>
+            <li>Akon - Be With You (Lyrics) and no one knows...</li>
+            <li>Alan Walkder.mp3</li>
+            <li>Alan Walker - Lily ft. K-391 & Emelie Hollow (Official...)</li>
+            <li>Alan Walker, Sabrina Carpenter & Farruko - On...</li>
+            <li>Alok & Alan Walker - Headlights (feat. KIDDO)...</li>
+            <li>Amor Na Praia (SLOWED REVERB) [Best Part L...</li>
+            <li>ANDROMEDA - MONTAGEM COMA (OFFICIAL...)</li>
+            <li>ANDROMEDA - MONTAGEM COMA.mp3</li>
+            <li>Arash feat. Helena - Broken Angel (Official Video...)</li>
+            <li>Ava Max - So Am I [Official Music Video].mp3</li>
+            <li>Ava Max - Sweet but Psycho [Official Music Video]...</li>
+            <li>AVANGARD (Slowed).mp3</li>
+            <li>avicii - Waiting For Love.mp3</li>
+            <li>BATIDAO FUNK (homage funk no batidao).mp3</li>
+            <li>Be With You.mp3</li>
+            <li>BLACK HOLE STADIUM BREAKBEAT.mp3</li>
+            <li>Bounce pa tanpa alay part.mp3</li>
+            <li>Breaking the Habit (Official Music Video) [HD...]</li>
+            <li>BROKEN ANGEL (BREAKBEAT) NOSTALGIA YUK...</li>
+            <li>Bulan Sutena - I Love Mama Mantu Remix Jeda...</li>
+            <li>Burn It Down (Official Music Video) [4K Upgrade]...</li>
+            <li>bxkq - LUZ ROJA - Super Slowed (Official Audio)...</li>
+            <li>Christina Perri - A Thousand Years [Official Music Video]...</li>
+            <li>Clash of Clans Theme Song 1 Hour.mp3</li>
+            <li>Clean Bandit - Rockabye (feat. Sean Paul & Anne...)</li>
+            <li>Clean Bandit - Symphony (feat. Zara Larsson) [...]</li>
+            <li>Clear Day - Bensound [No Copyright Music]...</li>
+            <li>Coldplay - A Sky Full Of Stars (Official Video)...</li>
+            <li>COMMANDO MAPOPO SYALALA Mavokali...</li>
+            <li>culik Aku Dong.mp3</li>
+            <li>d'Bagindas - Empat Mata VC Trinity.mp3</li>
+            <li>Damon Empero ft. Veronica - Vacation Tropical...</li>
+            <li>David Guetta - Titanium ft. Sia (Official Video)...</li>
+            <li>Dewa 19 - Separuh Nafas (Official Audio).mp3</li>
+            <li>DIA DELICIA.mp3</li>
+            <li>Dia turun dia naik (No Batidao bahasa Indonesia...)</li>
+            <li>DJ AKIMILAKU MASIH GANTENG VIRAL TIKTOK...</li>
+            <li>DJ aku meriang tanpa alay part.mp3</li>
+            <li>DJ AKU MERIANG X BETE X BERONDONG BREAKBEAT...</li>
+            <li>DJ AKU SUGES (Slowed Reverb).mp3</li>
+            <li>DJ ALL I NEED GC [BREAKBEAT KOTA] BABANG...</li>
+            <li>DJ ALL NIGHT ENA ENA (Rizky Ayuba Remix) [...]</li>
+            <li>DJ ALONE X DIAMOND IN THE SKY BY DJ DAN...</li>
+            <li>DJ AN ANGEL'S LOVE GC [BREAKBEAT KOTA] BABANG...</li>
+            <li>DJ APT ROSE & Bruno Mars Breakbeat.mp3</li>
+            <li>DJ ATLANTIS GC [BREAKBEAT KOTA] BABANG...</li>
+            <li>DJ AVANGARD X NEVADA BREAKBEAT (Slowed...)</li>
+            <li>DJ AYO SAYANG CULIK AKU DONG VIRAL TIKTOK...</li>
+            <li>DJ Bara Bere Breakbeat.mp3</li>
+            <li>DJ BLOODLINE DAAP FX TERBARU DJ DJ BLOO...</li>
+            <li>DJ CALON MANTU IDAMAN SLOW VIRAL TIKTOK...</li>
+            <li>DJ CARELESS WHISPERS GC [BREAKBEAT KOTA]...</li>
+            <li>DJ CIS CIS FAJA SKALI X DOLA DOLA KITA SAL...</li>
+            <li>DJ COBA COBA MAIMUNAH x MASIH GANTE...</li>
+            <li>DJ DALINDA OLD 2019.mp3</li>
+            <li>DJ DAMON VACATION (NEW VERSION) MAS...</li>
+            <li>DJ DANZA KUDURO X JOANNA BREAKBEAT TE...</li>
+            <li>DJ DI DUNIA INI TENANG AJA x TAPI TAK MU...</li>
+            <li>DJ DIRIKU INI HANYA INSAN BIASA NEW REM...</li>
+            <li>DJ Dora Dora Breakbeat.mp3</li>
+            <li>DJ EENIE MEENIE X MELODI GREG BREAKBEAT...</li>
+            <li>DJ GAK PAKE LAMA VIRAL TIK TOK Slowed rev...</li>
+            <li>DJ Geisha Pergi Saja Breakbeat.mp3</li>
+            <li>DJ GOYANG DAYUNG MASHUP FULL SONG M...</li>
+            <li>DJ GOYANG DUMANG X NINIX TITANIC DJ M...</li>
+            <li>DJ GUE TAU AKIMILAKU NEW REMIX 2018 OFFICIAL...</li>
+            <li>DJ GUE TAU AKIMILAKU NEW REMIX 2018 OFFICIAL...</li>
+            <li>DJ GUO HUO GC [BREAKBEAT KOTA] BABANG...</li>
+            <li>DJ IMUT IMUT ALL NIGHT FULL BASS TIK TOK...</li>
+            <li>DJ JANGAN SALAH PASANGAN X BONFIRE SO...</li>
+            <li>DJ Jar Of Heart Slow Tik Tok Remix Terbaru 2025...</li>
+            <li>DJ JOMBLO HAPPY X HOW DO YOU DO SLO...</li>
+            <li>DJ KALOKA X BARA BERE JEDAG JEDUG REVER...</li>
+            <li>DJ KARENA KAMU FULL SONG MAMAN FVND...</li>
+            <li>DJ KARENA SU SAYANG SLOW TIKTOK FULL SONG...</li>
+            <li>DJ KASIH ABA ABA SLOW VIRAL TIKTOK FULL...</li>
+            <li>DJ KEMARIN KUCINTA KAMUNYA BERTINGKA...</li>
+            <li>DJ KUTUKAN MANTAN CWK.mp3</li>
+            <li>DJ LAGI TAMVAN X NINIX TITANIC FULL SONG...</li>
+            <li>DJ MASHUP X MELODY TANTE CULIK AKU DO...</li>
+            <li>DJ MILLION STARS [BREAKBEAT KOTA] BABANG...</li>
+            <li>DJ MIMPI YANG SEMPURNA TERBARU DJ SAD...</li>
+            <li>DJ MOU KOI NANTE SHINAI BREAKBEAT JDM...</li>
+            <li>DJ NEVER CRY AGAIN [BREAKBEAT KOTA] BABANG...</li>
+            <li>DJ NGGA DULU - JANGAN LAGI LAGI KAMU C...</li>
+            <li>DJ NOW I SEE [BREAKBEAT KOTA] BABANG GR...</li>
+            <li>DJ OLD GELENG GELENG NOFIN ASIA (Versi Slowed...)</li>
+            <li>DJ OLD GELENG GELENG NOFIN ASIA (Versi Slowed...)</li>
+            <li>DJ On My Way Breakbeat.mp3</li>
+            <li>DJ One Day Breakbeat.mp3</li>
+            <li>DJ Paku Paku Seng.mp3</li>
+            <li>DJ Papa Liat Aku Bernyanyi x Lowkey x Stronger...</li>
+            <li>DJ RINDU AKU RINDU KAMU JADI SATU SLOW...</li>
+            <li>DJ River Flows In You X BreakBeat Golden Crown...</li>
+            <li>DJ River Flows In You X BreakBeat Golden Crown...</li>
+            <li>DJ SANCTUARY GOLDEN CROWN [BREAKBEAT...]</li>
+            <li>DJ SAVE ME [BREAKBEAT] BABANG GREBBEK C...</li>
+            <li>DJ SAYANG CULIK AKU DONG NISA FAUZIA BREAKBEAT...</li>
+            <li>DJ SCREAM GOLDEN CROWN [BREAKBEAT KOTA]...</li>
+            <li>DJ Senorita Breakbeat.mp3</li>
+            <li>DJ Slow You Broke Me First Slow Beat Terbaru...</li>
+            <li>DJ SLOW!!! Mapopo Syalalala!! Rawi Beat - (Slowed...)</li>
+            <li>DJ SNAKE - Let Me Love You ft. Justin Bieber.mp3</li>
+            <li>DJ STADIUM NOW I SEE BREAKBEAT.mp3</li>
+            <li>DJ STEREO LOVE X DALINDA X SUNSHINE LOVE...</li>
+            <li>DJ STILL THE SAME GOLDEN CROWN [BREAKBEAT...]</li>
+            <li>DJ SU JAUH SA TANAM HATI TAPI TRA HASIL...</li>
+            <li>DJ SUDAH TERBIASA TERJADI TANTE TEMAN...</li>
+            <li>DJ TABOLA BALE X CALON MANTU IDAMAN S...</li>
+            <li>DJ THE RIVER ALONE X MELODY YANG LAGI VI...</li>
+            <li>DJ TIA MONIKA X CLBK X WUTWUT X LAMPU...</li>
+            <li>DJ TITANIC GOLDEN CROWN [BREAKBEAT CR...]</li>
+            <li>DJ UNITY TIK TOK VIRAL TERBARU 2021.mp3</li>
+            <li>DJ UNTUNGNYA, HIDUP HARUS TETAP BERJALAN BREA...</li>
+            <li>DJ VAASTE REMIX BY PIONIR ALBREW.mp3</li>
+            <li>DJ VIRAL BABY DON'T GO JEDAG JEDUG FULL BASS...</li>
+            <li>DJ VIRAL TIK TOK DUSK TILL DAWN TERBARU...</li>
+            <li>DJ WE CAN'T BE FRIENDS BREAKBEAT.mp3</li>
+            <li>DJ YA ODNA X THE DRUM BREAKBEAT FULL B...</li>
+            <li>DJ YOU'RE MY ANGEL GC [BREAKBEAT KOTA]...</li>
+            <li>DOLA - ANGGA DERMAWAN (Official Music Video...)</li>
+            <li>Don Omar - Danza Kuduro ft. Lucenzo.mp3</li>
+            <li>Ed Sheeran - Shape of You (Official Music Video)...</li>
+            <li>Eiffel 65 - Blue (Da Ba Dee) [Gabry Ponte Ice Pop Mix]...</li>
+            <li>Emin feat. JONY - KAMVIH.mp3</li>
+            <li>Enak Banget DJ TEMOLA Slow DJ Santuy.mp3</li>
+            <li>Enak Di Dengar!!! - DJ Joanna X Bahagia - Remix...</li>
+            <li>Eternxlkz - Montagem Nada Tropical (Official Audio...)</li>
+            <li>Faint (Official Music Video) [4K UPGRADE] - Linkin Park...</li>
+            <li>FAJA SKALI - ANGGA DERMAWAN.mp3</li>
+            <li>Farel Prayoga feat. Vania Latifa - SATU MIMPI...</li>
+            <li>Five Minutes - Semakin Ku Kejar Semakin Kau Jauh...</li>
+            <li>Ghea Youbi - Gak Ada Waktu Beib (Official Music...)</li>
+            <li>Guns N' Roses - Don't Cry.mp3</li>
+            <li>HEARTS2HEARTS - Rude! MV.mp3</li>
+            <li>HEAVENLY JUMPSTYLE (Ultra Slowed).mp3</li>
+            <li>House Music Jadul Slebor - Child 2005.mp3</li>
+            <li>Humood - Kun Anta (Official...)</li>
+            <li>Imagine Dragons - Demons (Official Music Video)...</li>
+            <li>In The End [Official HD Music Video] - Linkin Park...</li>
+            <li>Infinix NOTE 12 5G - Waltz Alarm Tones. (1).mp3</li>
+            <li>Janji - Heroes Tonight (feat. Johnning). Progressive...</li>
+            <li>Kangen Band - Kehilanganmu Berat Bagiku (Video...)</li>
+            <li>KICAU MANIA - NDARBOY GENK x BANDITOZ...</li>
+            <li>Klaas & Mister Ruiz - Already Gone.mp3</li>
+            <li>Lady Gaga Bruno Mars - Die With A Smile (Official...)</li>
+            <li>Lady Gaga, Bruno Mars - Die With A Smile (Official...)</li>
+            <li>Lewis Capaldi - Someone You Loved.mp3</li>
+            <li>LONOWN - AVANGARD (SLOWED Version) [Official...]</li>
+            <li>Lost Sky - Where We Started (feat. Jex) Melodic...</li>
+            <li>LOUCURA LETAL (Slowed).mp3</li>
+            <li>LUA NA PRACA (Ultra Slowed).mp3</li>
+            <li>Luis Fonsi - Despacito ft. Daddy Yankee.mp3</li>
+            <li>Magic System - Magic In The Air Feat. Chawki...</li>
+            <li>Maher Zain - Sepanjang Hidup (Bahasa Version...)</li>
+            <li>Maher Zain Feat Fadly Padi - Insya Allah.mp3</li>
+            <li>MANIS MANJA GROUP - BETE [OFFICIAL MUSIC...]</li>
+            <li>Maroon 5 - Animals (Lyric Video).mp3</li>
+            <li>Maroon 5 - Memories (Official Video).mp3</li>
+            <li>Maroon 5 - One More Night (Official Music Video)...</li>
+            <li>MATADORA (Super Slowed).mp3</li>
+            <li>Melinda - Cinta Satu Malam (Official Music Video...)</li>
+            <li>Millenium Disco Club Vol. 1.mp3</li>
+            <li>Minecraft FULL SOUNDTRACK [...]</li>
+            <li>MONTAGEM ALQUIMIA.mp3</li>
+            <li>MONTAGEM HIKARI [EXTENDED] (1).mp3</li>
+            <li>MONTAGEM HIKARI [EXTENDED].mp3</li>
+            <li>MONTAGEM SUPersonic.mp3</li>
+            <li>MONTAGEM UNKNOWN.mp3</li>
+            <li>MONTAGEM XONADA.mp3</li>
+            <li>Montagem xonda-momoi#song #bluearchive...</li>
+            <li>NAN KO PAHAM SLOWBASS.mp3</li>
+            <li>NCTs - NEXT! (Super Slowed).mp3</li>
+            <li>NEFFEX - Cold [Copyright Free] No.60.mp3</li>
+            <li>NEFFEX - Grateful [Copyright Free] No.54.mp3</li>
+            <li>Next!.mp3</li>
+            <li>NO BATIDAO (SLOWED) - ZXKAI (mp3cut.net)...</li>
+            <li>NO BATIDAO (SLOWED) - ZXKAI.mp3</li>
+            <li>NO BATIDAO (SLOWED).mp3</li>
+            <li>No Comment Tuti Wibowo Tik Tok Viral Bund...</li>
+            <li>NOAH - Bintang di Surga (Official Music Video)...</li>
+            <li>NOAH - Separuh Aku (Official Music Video).mp3</li>
+            <li>Numb (Official Music Video) [4K UPGRADE] - Linkin Park...</li>
+            <li>Nyoman Paul - Tunggu Apa Lagi (Official Music Video...)</li>
+            <li>O-Zone - Dragostea Din Tei [Official Video].mp3</li>
+            <li>One Step Closer [Official HD Music Video] - Linkin Park...</li>
+            <li>OneRepublic - Counting Stars.mp3</li>
+            <li>Pegasus Fantasy - Saint Seiya - original japanese...</li>
+            <li>penjaga hati remix (1).mp3</li>
+            <li>penjaga hati remix.mp3</li>
+            <li>Peterpan - Menghapus Jejakmu (Official Music Video...)</li>
+            <li>Peterpan - Mimpi Yang Sempurna (Official Music Video...)</li>
+            <li>Peterpan - Mungkin Nanti (Official Music Video...)</li>
+            <li>Podcast Upbeat Corporate by Infraction (No Copyright...)</li>
+            <li>Project Pop - Bukan Superstar (Official Music Video...)</li>
+            <li>Rahmat Tahalu - MANTAN JADI MAMA MUDA...</li>
+            <li>RAIVA NO BRASIL - (Slowed - Reverb) - ilysa...</li>
+            <li>REO Speedwagon - Can't Fight This Feeling (Official...)</li>
+            <li>Resident Evil 4 - Jack Krauser Characters Voice...</li>
+            <li>Resident Evil 4 Remake - Leon meets Ashley fo...</li>
+            <li>RPH & DJ Donall - Lagi Tamvan (Feat. Siti Badri...)</li>
+            <li>Ruth B. - Dandelions (Audio).mp3</li>
+            <li>Setia Band - Istana Bintang Official Music Video...</li>
+            <li>Sia - Unstoppable (Official Video - Live from the...)</li>
+            <li>SINTA AND JOJO KEONG RACUN.flv.mp3</li>
+            <li>SpongeBob Production Music Gator.mp3</li>
+            <li>SpongeBob Production Music Hawaiian Happi...</li>
+            <li>SpongeBob SquarePants Production Music - A...</li>
+            <li>SpongeBob SquarePants Production Music - Data...</li>
+            <li>SpongeBob SquarePants Production Music - Data 2...</li>
+            <li>SpongeBob SquarePants Production Music - Hawaiian...</li>
+            <li>ST12 - Cari Pacar Lagi VC Trinity.mp3</li>
+            <li>ST12 - P.U.S.P.A VC Trinity.mp3</li>
+            <li>ST12 - Putri Iklan Official Music Video.mp3</li>
+            <li>ST12 - Saat Terakhir Official Music Video.mp3</li>
+            <li>Sunny KODOMOI (No Copyright Music).mp3</li>
+            <li>Tabola Bale - Silet Open Up (feat. Jacson Zeran...)</li>
+            <li>Tek Tung Jembuten Tak Tung Jembuten....mp3</li>
+            <li>The Best of Minecraft Soundtracks! (Part I).mp3</li>
+            <li>The Chainsmokers & Coldplay - Something Just Like This...</li>
+            <li>The End [Official HD Music Video] - Linkin Park...</li>
+            <li>TIA MONIKA - DEK AROEL (Official Music Video...)</li>
+            <li>Tom Odell - Another Love (Official Video).mp3</li>
+            <li>TOTON CARIBO - NGAPAIN REPOT BEAT: WIZZ...</li>
+            <li>Troye Sivan - Angel Baby (Lyrics).mp3</li>
+            <li>Uma Musume Jet Set Radio AMV Edit.mp3</li>
+            <li>Unknown Brain - Why Do I (feat. Bri Tolani)...</li>
+            <li>Upin & Ipin - Pengembala Dan Erti Erti - www...</li>
+            <li>Upin & Ipin - Tanam Tanam Ubi - www[1].xlagu...</li>
+            <li>VIRAL TIKTOK: DI BILA DIA MENYUKAIKU - KU...</li>
+            <li>Vita Alvia feat. RapX - Goyang Dayung [OFFICIAL...]</li>
+            <li>VOCE NA MIRA (SLOWED).mp3</li>
+            <li>Wali - Abatasa (CD Riph).mp3</li>
+            <li>Wali - Harga Diriku.mp3</li>
+            <li>Wali - Nenekku Pahlawanku.mp3</li>
+            <li>Wali - Puaskah.mp3</li>
+            <li>Wali Band - Yank (Official Music Video NAGAS...)</li>
+            <li>Weezer - You Might Think (From Disney/Pixar's...)</li>
+            <li>What I've Done (Official Music Video) [4K Upgrade]...</li>
+            <li>Yamada and the Seven Witches Opening.mp3</li>
+            <li>Yel-Yel PKKMB FT 2025 [...].mp3</li>
+            <li>yyy.mp3</li>
+          </ol>
+        </div>
+      </div>
+      <div class="input-group">
+        <label>Nomor Lagu (1-248):</label>
+        <input type="number" id="playTrack" min="1" max="248" value="7" style="color:black;">
+      </div>
+      <div class="input-group">
+        <label>Tampilan Layar:</label>
+        <div class="radio-group">
+          <label><input type="radio" name="displayMode" value="viz" checked onchange="changeDisplayMode()"> <svg class="pi"><use href="#i-mixer"/></svg> Visualizer</label>
+          <label><input type="radio" name="displayMode" value="clock" onchange="changeDisplayMode()"> <svg class="pi"><use href="#i-clock"/></svg> Jam Normal</label>
+        </div>
+      </div>
+      <div class="input-group">
+        <label>Gaya Visualizer (simulasi mengikuti tempo, bukan spektrum audio asli):</label>
+        <select id="vizMode" onchange="sendViz()">
+          <option value="0">1. Equalizer (bar + titik puncak)</option>
+          <option value="1">2. VU Cermin (simetris dari tengah)</option>
+          <option value="2">3. Gelombang (scope sinus)</option>
+          <option value="3">4. Hujan Piksel</option>
+          <option value="4">5. Cincin Beat + ikon nada</option>
+          <option value="5">6. Klasik (bar acak versi lama)</option>
+        </select>
+        <label class="chk"><input type="checkbox" id="vizAuto" onchange="sendViz()"> Ganti gaya otomatis tiap 15 detik</label>
+        <label>Tempo (BPM): <span id="bpmVal">120</span></label>
+        <input type="range" id="vizBpm" min="60" max="180" value="120" oninput="document.getElementById('bpmVal').innerText=this.value" onchange="sendViz()">
+      </div>
+      <button class="btn btn-dugem" id="btn-play-music" onclick="playMusicMode()">PLAY MUSIK SEKARANG</button>
+    </div>
+    <div class="panel-box" id="card-sw">
+      <h3><svg class="pi"><use href="#i-clock"/></svg> Stopwatch</h3>
+      <div class="led"><span class="ledt" id="sw-disp" style="font-size:36px;letter-spacing:3px;">00:00.0</span></div>
+      <div class="row2">
+        <button class="btn btn-on btn-sm" id="sw-go" onclick="swCmd('toggle')">MULAI</button>
+        <button class="btn btn-blue btn-sm" onclick="swCmd('lap')">LAP</button>
+      </div>
+      <div class="row2">
+        <button class="btn btn-off btn-sm" onclick="swCmd('reset')">RESET</button>
+        <button class="btn btn-sm" id="sw-show" style="background:#636e72;" onclick="swCmd('show')">TAMPIL DI JAM</button>
+      </div>
+      <div class="chart-info" id="sw-info">Stopwatch otomatis tampil di dot matrix saat dimulai (menggantikan jam / visualizer). Lap menampilkan selisih waktu 3 detik di jam.</div>
+      <div class="song-list" id="sw-laps" style="max-height:130px;">Belum ada lap</div>
+    </div>
+    <div class="panel-box" id="card-wx">
+      <h3><svg class="pi"><use href="#i-sun"/></svg> Cuaca BMKG</h3>
+      <div class="led"><span class="ledt" id="wx-led">Memuat...</span></div>
+      <div class="chart-info" id="wx-detail">-</div>
+      <div class="chart-info" id="wx-status">Status: -</div>
+      <div class="row2">
+        <button class="btn btn-on btn-sm" onclick="wxSync()">SINKRON SEKARANG</button>
+        <button class="btn btn-dugem btn-sm" onclick="wxShow()">TAMPILKAN DI JAM</button>
+      </div>
+      <div class="input-group"><label>Sumber lokasi &amp; data cuaca:</label>
+        <select id="wxMode" onchange="wxSave()">
+          <option value="0">BMKG, pakai kode wilayah (adm4)</option>
+          <option value="1">Otomatis: deteksi lokasi dari IP + Open-Meteo</option>
+          <option value="2">Koordinat manual + Open-Meteo</option>
+        </select></div>
+      <div id="wxBoxBmkg"><div class="input-group"><label>Kode wilayah (adm4) kelurahan / desa:</label>
+        <input type="text" id="wxAdm4" maxlength="15" placeholder="31.71.01.1001"></div></div>
+      <div id="wxBoxAuto" style="display:none;">
+        <div class="chart-info" id="wx-geo">Lokasi terdeteksi: -</div>
+        <button class="btn btn-blue btn-sm" onclick="wxGeo()">DETEKSI ULANG LOKASI</button></div>
+      <div id="wxBoxMan" style="display:none;"><div class="row2">
+        <div class="input-group"><label>Lintang (lat):</label><input type="text" id="wxLatI" placeholder="-6.2000"></div>
+        <div class="input-group"><label>Bujur (lon):</label><input type="text" id="wxLonI" placeholder="106.8167"></div></div></div>
+      <label class="chk"><input type="checkbox" id="wxSeq" onchange="wxSave()">Sisipkan cuaca di rangkaian teks jam (tanggal &amp; kalimat)</label>
+      <button class="btn btn-blue btn-sm" onclick="wxSave()">SIMPAN PENGATURAN CUACA</button>
+      <div class="chart-info">Disinkron tiap 30 menit. BMKG (api.bmkg.go.id): prakiraan per 3 jam, kode adm4 dicari di data.bmkg.go.id. Mode otomatis memakai alamat IP, bukan menara sinyal: lewat hotspot HP yang terbaca bisa lokasi gerbang operator (bisa kota lain). Cek koordinat di peta, kalau meleset pakai Koordinat manual (salin dari Google Maps) atau BMKG. Data Open-Meteo: model cuaca global, bukan BMKG.</div>
+    </div>
+    <div class="panel-box">
+      <h3><svg class="pi"><use href="#i-pencil"/></svg> Teks Custom & Mode</h3>
+      <div class="input-group">
+        <label>Masukkan Teks Custom:</label>
+        <input type="text" id="customText" placeholder="Ketik pesan disini..." maxlength="50">
+        <div id="emoPick" class="emo-pick"></div>
+        <div style="font-size:11px;color:#888;margin-top:4px">Emoji tampil sebagai sprite pixel 8x8. Bisa juga ketik :heart: :star: :smile: :sun: :moon: :drop: :plant: :fire: :note: :ok: :masjid:</div>
+      </div>
+      <div class="input-group">
+        <label>Mode Gerak Teks:</label>
+        <select id="customTextMode">
+          <option value="0">Geser Kiri (Normal)</option>
+          <option value="1">Geser Kanan (Terbalik)</option>
+          <option value="2">Diam di Tengah (Static)</option>
+          <option value="3">Plasma Naik (halaman per halaman)</option>
+          <option value="4">Plasma Menyapu (kiri ke kanan)</option>
+          <option value="5">Plasma Ledakan (dari tengah)</option>
+          <option value="6">Roll Vertikal (papan bandara)</option>
+          <option value="7">Dissolve (piksel berhamburan)</option>
+          <option value="8">Wipe Garis Cahaya</option>
+          <option value="9">Tirai Tengah</option>
+        </select>
+      </div>
+      <button class="btn btn-blue" id="btn-send-text" onclick="sendCustomText()">TAMPILKAN TEKS</button>
+      <button class="btn btn-off" id="btn-clear-text" style="margin-top:5px;" onclick="clearCustomText()">HAPUS TEKS</button>
+    </div>
+    <div class="panel-box">
+      <h3><svg class="pi"><use href="#i-mosque"/></svg> Jadwal Sholat</h3>
+      <p style="font-size:12px; text-align:center; margin-top:-5px; margin-bottom:15px; color:#b9b2ee;">
+        Status API: <strong>Simulasi web</strong><br>
+        <span style="font-size:10px; color:#8f89d8;">Ubah jam untuk testing. Reset otomatis 1 menit setelah Adzan.</span>
+      </p>
+      <div class="grid-2">
+        <div class="input-group"><label>Subuh:</label><input type="time" id="tSubuh" value="04:17"></div>
+        <div class="input-group"><label>Dzuhur:</label><input type="time" id="tDzuhur" value="11:55"></div>
+        <div class="input-group"><label>Ashar:</label><input type="time" id="tAshar" value="15:22"></div>
+        <div class="input-group"><label>Maghrib:</label><input type="time" id="tMaghrib" value="18:09"></div>
+      </div>
+      <div class="input-group" style="width:48%; margin: 0 auto;"><label>Isya:</label><input type="time" id="tIsya" value="19:25"></div>
+      <button class="btn btn-blue" onclick="setSholatManual()">SIMPAN JADWAL (TESTING)</button>
+      <button class="btn btn-on" onclick="fetch('/resetSholat').then(r=>location.reload())" style="margin-top:5px; background-color:#5dff8a;">PAKSA SINKRON SERVER API</button>
+    </div>
+    <div class="panel-box">
+      <h3><svg class="pi"><use href="#i-alarm"/></svg> Pengaturan Alarm</h3>
+      <div class="input-group"><input type="time" id="alarmTime" required></div>
+      <div style="margin-bottom:15px;"><input type="checkbox" id="alarmEveryday" checked onchange="document.getElementById('dateGroup').style.display = this.checked ? 'none' : 'block';"> <label style="display:inline; color:#333; font-size:14px; font-weight:600;">Bunyi Tiap Hari</label></div>
+      <div class="input-group" id="dateGroup" style="display:none;"><input type="date" id="alarmDate"></div>
+      <div class="input-group">
+        <label>Nomor Lagu Alarm (1-248):</label>
+        <input type="number" id="alarmTrack" min="1" max="248" value="7">
+      </div>
+      <button class="btn btn-blue" onclick="setAlarm()">SET ALARM</button>
+      <p style="font-size:13px; text-align:center; margin-top:10px;">Status: <br><strong id="currentAlarm" style="color:#FFC20E;">Belum diatur</strong></p>
+    </div>
+    <div class="panel-box" style="margin-bottom: 20px;">
+      <h3><svg class="pi"><use href="#i-speaker"/></svg> Kontrol Volume</h3>
+      <div class="input-group"><label>Volume: <span id="volText" style="color:#FFC20E;">20</span></label>
+      <input type="range" id="alarmVolume" min="0" max="30" value="20" oninput="document.getElementById('volText').innerText=this.value" onchange="fetch('/setVolume?val=' + this.value)"></div>
+    </div>
+    <button class="btn btn-on" onclick="fetch('/on').then(r=>location.reload())">NYALAKAN LAYAR</button>
+    <button class="btn btn-off" onclick="fetch('/off').then(r=>location.reload())">MATIKAN LAYAR</button>
+    <div class="foot"><div>SMART JAM INUAZ // SISTEM ONLINE</div></div>
+  </div>
+  <script>
+    const $ = id => document.getElementById(id);
+    const ICO = n => '<svg class="pi"><use href="#i-' + n + '"/></svg>';
+    function setVal(id, v) { const e = $(id); if (e && document.activeElement !== e) e.value = v; }
+    function setChk(id, v) { const e = $(id); if (e && document.activeElement !== e) e.checked = !!v; }
+    function setSholatManual() { let s = document.getElementById('tSubuh').value; let d = document.getElementById('tDzuhur').value; let a = document.getElementById('tAshar').value; let m = document.getElementById('tMaghrib').value; let i = document.getElementById('tIsya').value; fetch(`/setSholat?s=${s}&d=${d}&a=${a}&m=${m}&i=${i}`).then(r => location.reload()); }
+    const EMO_PICK = [0x2764,0x2B50,0x1F600,0x1F622,0x2600,0x1F319,0x2601,0x1F4A7,0x1F331,0x1F525,0x1F3B5,0x2705,0x274C,0x1F514,0x1F4A1,0x23F0,0x1F44D,0x2615,0x1F60D,0x1F60E,0x1F389,0x26A1,0x1F54C,0x1F64F,0x1F609];
+    window.addEventListener('load', function () { const box = document.getElementById('emoPick'); if (!box) return; EMO_PICK.forEach(function (cp) { const b = document.createElement('button'); b.type = 'button'; const s = String.fromCodePoint(cp); b.textContent = s; b.onclick = function () { insertEmo(s); }; box.appendChild(b); }); });
+    function insertEmo(s) { const el = document.getElementById('customText'); const a = (el.selectionStart != null) ? el.selectionStart : el.value.length; const b = (el.selectionEnd != null) ? el.selectionEnd : a; el.value = el.value.slice(0, a) + s + el.value.slice(b); el.focus(); el.setSelectionRange(a + s.length, a + s.length); }
+    function vizArgs() { return 'vmode=' + document.getElementById('vizMode').value + '&bpm=' + document.getElementById('vizBpm').value + '&vauto=' + document.getElementById('vizAuto').checked; }
+    function sendViz() { fetch('/setViz?' + vizArgs()); }
+    function sendCustomText() {
+      const txt = document.getElementById('customText').value;
+      const mode = document.getElementById('customTextMode').value;
+      if(!txt) return;
+      fetch(`/setCustomText?text=${encodeURIComponent(txt)}&mode=${mode}`);
+    }
+    function clearCustomText() { fetch('/clearCustomText'); document.getElementById('customText').value = ""; }
+    function changeDisplayMode() { const isViz = document.querySelector('input[name="displayMode"]:checked').value === 'viz'; fetch('/setDisplayMode?viz=' + isViz); }
+    function playMusicMode() { const tr = document.getElementById('playTrack').value; const mode = document.querySelector('input[name="displayMode"]:checked').value; const vz = (mode === 'viz'); fetch(`/playMusic?track=${tr}&viz=${vz}&${vizArgs()}`); }
+    function setAlarm() { const t = document.getElementById('alarmTime').value; const d = document.getElementById('alarmDate').value; const ev = document.getElementById('alarmEveryday').checked; const tr = document.getElementById('alarmTrack').value; if(!t) return; fetch(`/setAlarm?time=${t}&date=${d}&everyday=${ev}&track=${tr}`).then(r => location.reload()); }
+    function stopAll() { fetch('/stopAll').then(r => document.getElementById('btn-stop-all').style.display = "none"); }
+
+    // ---------- Kartu sensor: tanah / cahaya / sentuh (aktif - nonaktif) ----------
+    const KEYS = ['soil', 'light', 'touch'];
+    const ACT = { soil: false, light: false, touch: false };
+    const hold = { soil: 0, light: 0, touch: 0 };
+    const MODE_TXT = ['', 'AUTO', 'MANUAL'];
+    let lastLightMode = 1, lastTouchMode = 1, lastMid = -1;
+    function isOpen(k) { return $('card-' + k).classList.contains('open'); }
+    function cardOpen(k) { $('card-' + k).classList.toggle('open'); pollDetail(k); }
+    function setActive(k, on, sub) {
+      const c = $('card-' + k), was = ACT[k];
+      ACT[k] = on;
+      c.classList.toggle('active', on);
+      if (on && !was) c.classList.add('open');
+      const t = $('tg-' + k); if (t && Date.now() >= hold[k]) t.checked = on;
+      $('chip-' + k).classList.toggle('on', on);
+      $(k + '-sub').innerText = sub;
+      if (on !== was) pollDetail(k);
+    }
+    function act(k, url) {
+      hold[k] = Date.now() + 3000;
+      return fetch(url).catch(() => {}).then(() => { hold.soil = hold.light = hold.touch = 0; refreshAll(); });
+    }
+    function toggleSoil(on) { act('soil', '/toggleSoil?state=' + (on ? 1 : 0)); }
+    function toggleLight(on) { act('light', '/lightCfg?mode=' + (on ? lastLightMode : 0)); }
+    function toggleTouch(on) { act('touch', '/touchCfg?mode=' + (on ? lastTouchMode : 0)); }
+    function lightSetMode(v) { act('light', '/lightCfg?mode=' + v); }
+    function touchSetMode(v) { act('touch', '/touchCfg?mode=' + v); }
+    function pumpCfg() { fetch('/soilCfg?pinv=' + ($('pumpInv').checked ? 1 : 0)).then(() => { pollLog(); }); }
+    function soilSetMode(v) {
+      fetch('/soilCfg?mode=' + v).then(() => { pollStatus(); pollLog(); });
+    }
+    function soilPumpToggle() {
+      const on = $('pump-status').innerText.indexOf('MENYALA') < 0;
+      fetch('/soilCfg?pump=' + (on ? 1 : 0)).then(() => { pollStatus(); pollLog(); });
+    }
+
+    // Pratinjau dot matrix: teks caption tetap + cermin pesan animasi yang sedang tampil di jam
+    const LEDS = { soil: { tok: 0, cap: null, busy: false }, light: { tok: 0, cap: null, busy: false }, touch: { tok: 0, cap: null, busy: false } };
+    function ledSet(k, text, mode) { const e = $('led-' + k); e.className = 'ledt'; void e.offsetWidth; e.textContent = text; e.classList.add('t' + mode); }
+    function ledCaption(k, text) { const L = LEDS[k]; if (L.cap === text) return; L.cap = text; if (!L.busy) ledSet(k, text, 0); }
+    function ledPlay(k, raw, mode) {
+      const L = LEDS[k], tok = ++L.tok, pages = raw.split('|').filter(x => x.trim());
+      L.busy = true; let i = 0;
+      (function next() {
+        if (tok !== L.tok) return;
+        if (i >= pages.length) { L.busy = false; ledSet(k, L.cap || '', 0); return; }
+        ledSet(k, pages[i++], mode); setTimeout(next, 1700);
+      })();
+    }
+
+    let soilPrev = 'off', soilWatered = false;
+    function soilUI(d) {
+      const on = d.soil === 'ON';
+      let s = 'off';
+      if (on) s = !d.sok ? 'nocal' : (d.pump === 'ON' ? 'pump' : (d.moist === 'DRY' ? 'dry' : 'wet'));
+      if (s === 'wet' && (soilPrev === 'dry' || soilPrev === 'pump')) soilWatered = true; else if (s !== 'wet') soilWatered = false;
+      soilPrev = s;
+      const V = {
+        off:   ['sprout', 'off', 'Sensor tanah tidur', 'Nonaktif'],
+        nocal: ['sprout', 'nocal', 'Belum dikalibrasi, buka pengaturan', 'AKTIF · perlu kalibrasi'],
+        pump:  ['plant', 'pump', 'Byurr! Pohon sedang disiram', 'AKTIF · menyiram'],
+        dry:   ['wilted', 'dry', d.srest ? 'Pompa rehat. Pohon masih kehausan' : 'Pohon kehausan! Tanah kering', 'AKTIF · tanah kering'],
+        wet:   ['tree', 'wet', soilWatered ? 'Sudah tersiram! Pohon segar' : 'Tanah lembab. Pohon senang', 'AKTIF · tanah lembab']
+      }[s];
+      $('soil-big').innerHTML = ICO(V[0]); $('soil-stage').dataset.s = V[1];
+      ledCaption('soil', V[2]); setActive('soil', on, V[3]);
+      const pump = d.pump === 'ON';
+      $('pump-dot').className = pump ? 'dot on' : 'dot';
+      $('pump-status').innerText = pump ? 'Pompa: MENYALA (menyiram...)' : (d.srest ? 'Pompa: ISTIRAHAT' : 'Pompa: MATI');
+      $('pump-status').style.color = pump ? '#5dff8a' : '#ff8a4c';
+      const sm = d.smode || 1;
+      $('sm1').classList.toggle('sel', sm === 1); $('sm2').classList.toggle('sel', sm === 2);
+      $('btn-soil-pump').style.display = (on && sm === 2) ? 'block' : 'none';
+      $('btn-soil-pump').innerText = pump ? 'MATIKAN POMPA' : 'NYALAKAN POMPA';
+      $('soil-mode-info').innerText = sm === 1
+        ? 'AUTO: pompa menyala saat tanah kering dan berhenti saat lembap.'
+        : 'MANUAL: pompa dikendalikan tombol. Sensor tetap menampilkan kondisi tanah.';
+
+    }
+    function lightUI(d) {
+      const mode = d.lmode, on = mode !== 0;
+      if (on) lastLightMode = mode;
+      let s = 'off', cap = 'Sensor cahaya tidur', sub = 'Nonaktif';
+      if (on) {
+        s = d.ldark ? 'dark' : 'bright';
+        sub = 'AKTIF · ' + MODE_TXT[mode] + (d.lamp ? ' · lampu nyala' : '');
+        if (mode === 2) cap = d.lamp ? 'Lampu aktif! (manual)' : 'Lampu mati (manual)';
+        else if (!d.lok) cap = 'Belum dikalibrasi, lampu belum otomatis';
+        else if (d.lpend > 0) cap = 'Lampu akan ' + (d.lwant ? 'menyala' : 'mati') + ' dalam ' + d.lpend + ' dtk';
+        else cap = d.lamp ? 'Gelap... Lampu aktif!' : 'Terang. Lampu mati';
+      }
+      const st = $('light-stage'); st.dataset.s = s; st.dataset.lamp = (d.lamp ? '1' : '0');
+      $('light-amb').innerHTML = ICO(s === 'off' ? 'zzz' : (s === 'dark' ? 'moon' : 'sun'));
+      ledCaption('light', cap); setActive('light', on, sub);
+      $('lm1').classList.toggle('sel', mode === 1); $('lm2').classList.toggle('sel', mode === 2);
+      $('btn-lamp-toggle').style.display = (mode === 2) ? 'block' : 'none';
+      const ls = $('lamp-status');
+      let t = d.lamp ? 'Lampu: MENYALA' : 'Lampu: MATI';
+      if (d.lpend > 0) t += ' (akan ' + (d.lwant ? 'nyala' : 'mati') + ' dalam ' + d.lpend + ' dtk)';
+      ls.innerText = t; ls.style.color = d.lamp ? '#5dff8a' : '#ff8a4c';
+      $('lamp-dot').className = d.lamp ? 'dot on' : 'dot';
+    }
+    function touchUI(d) {
+      const mode = d.tmode, on = mode !== 0, pour = !!d.tpour;
+      if (on) lastTouchMode = mode;
+      let s = 'off', cap = 'Sensor sentuh tidur', sub = 'Nonaktif';
+      if (on) {
+        s = pour ? 'pour' : 'idle';
+        sub = 'AKTIF · ' + MODE_TXT[mode] + (pour ? ' · air mengalir' : '');
+        if (mode === 1) cap = pour ? 'Air mengalir... glug glug!' : 'Sentuh sensor untuk minum';
+        else cap = pour ? 'Air mengalir (manual)' : 'Manual: tekan tombol untuk menuang';
+      }
+      const st = $('touch-stage'); st.dataset.s = s; st.dataset.t = (on && mode === 1 && d.tdet) ? '1' : '0';
+      ledCaption('touch', cap); setActive('touch', on, sub);
+      $('tm1').classList.toggle('sel', mode === 1); $('tm2').classList.toggle('sel', mode === 2);
+      const bp = $('btn-pour'); bp.style.display = (mode === 2) ? 'block' : 'none'; bp.innerText = pour ? 'HENTIKAN AIR' : 'TUANG AIR';
+      $('disp-dot').className = pour ? 'dot on' : 'dot';
+      $('disp-status').innerText = pour ? 'Air: MENGALIR' : 'Air: BERHENTI';
+      $('disp-status').style.color = pour ? '#5dff8a' : '#ff8a4c';
+      if (Date.now() >= hold.touch) { $('tg-pin-d5').checked = on && !d.tadc; $('tg-pin-a0').checked = on && !!d.tadc; }
+    }
+    function pollStatus() {
+      fetch('/status').then(r => r.json()).then(d => {
+        const pb = $('player-status');
+        if (d.player === "PLAYING") { pb.innerHTML = ICO("note") + " Audio: Sedang Berjalan"; pb.style.backgroundColor = "#FFC20E"; pb.style.color = "#000000"; $('btn-stop-all').style.display = "block"; }
+        else { pb.innerHTML = ICO("mute") + " Audio: Berhenti"; pb.style.backgroundColor = "#1a1a1a"; pb.style.color = "#B39A3E"; $('btn-stop-all').style.display = "none"; }
+        if (typeof d.lmode === "undefined") return;
+        soilUI(d); lightUI(d); touchUI(d);
+        setChk('pumpInv', d.pinv);
+        if (typeof d.mid !== "undefined") {
+          if (lastMid < 0) lastMid = d.mid;
+          else if (d.mid !== lastMid) { lastMid = d.mid; ledPlay(KEYS[d.mk] || 'soil', d.mt, d.mm); }
+        }
+      }).catch(e => {});
+    }
+    function pollDetail(k) { if (!isOpen(k)) return; if (k === 'soil') pollSoil(); else if (k === 'light') pollLight(); else pollTouch(); }
+    function refreshAll() { pollStatus(); pollLog(); KEYS.forEach(pollDetail); }
+
+    // ---------- Sensor tanah: konfigurasi, kalibrasi, grafik ----------
+    function soilCfg() {
+      const s = $('soilSrc').value;
+      const i = $('soilInv').checked ? 1 : 0;
+      fetch(`/soilCfg?adc=${s}&inv=${i}`).then(() => { pollSoil(); pollLog(); });
+    }
+    function soilCal(t) { fetch('/soilCal?type=' + t).then(() => { pollSoil(); pollLog(); }); }
+    function drawChart(d, cvId) {
+      const cv = document.getElementById(cvId || 'soilChart'); if (!cv) return;
+      const ctx = cv.getContext('2d'); const W = cv.width, H = cv.height;
+      ctx.fillStyle = '#000000'; ctx.fillRect(0, 0, W, H);
+      const hist = d.hist || [];
+      let lo = 0, hi = 1023;
+      if (d.adc && hist.length) {
+        let mn = Math.min.apply(null, hist), mx = Math.max.apply(null, hist);
+        if (d.cal) { mn = Math.min(mn, d.cd, d.cw); mx = Math.max(mx, d.cd, d.cw); }
+        if (d.lines) d.lines.forEach(l => { mn = Math.min(mn, l[0]); mx = Math.max(mx, l[0]); });
+        const pad = Math.max(10, (mx - mn) * 0.25);
+        lo = Math.max(0, mn - pad); hi = Math.min(1023, mx + pad);
+        if (hi - lo < 30) { const c = (hi + lo) / 2; lo = Math.max(0, c - 15); hi = Math.min(1023, c + 15); }
+      }
+      const yy = v => H - 8 - (v - lo) / (hi - lo) * (H - 16);
+      ctx.strokeStyle = '#2a2200'; ctx.lineWidth = 1;
+      for (let i = 1; i < 4; i++) { ctx.beginPath(); ctx.moveTo(0, H * i / 4); ctx.lineTo(W, H * i / 4); ctx.stroke(); }
+      ctx.font = '10px monospace';
+      if (d.adc && d.cal) {
+        const thr = (d.cd + d.cw) / 2;
+        ctx.setLineDash([4, 4]); ctx.strokeStyle = '#FF8A1F';
+        ctx.beginPath(); ctx.moveTo(0, yy(thr)); ctx.lineTo(W, yy(thr)); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#FF8A1F'; ctx.fillText('ambang ' + Math.round(thr), 4, yy(thr) - 3);
+      }
+      if (d.adc && d.lines) {
+        d.lines.forEach(l => {
+          ctx.setLineDash([4, 4]); ctx.strokeStyle = '#FF8A1F';
+          ctx.beginPath(); ctx.moveTo(0, yy(l[0])); ctx.lineTo(W, yy(l[0])); ctx.stroke();
+          ctx.setLineDash([]); ctx.fillStyle = '#FF8A1F'; ctx.fillText(l[1] + ' ' + l[0], 4, yy(l[0]) - 3);
+        });
+      }
+      ctx.strokeStyle = '#FFC20E'; ctx.lineWidth = 2; ctx.beginPath();
+      const n = hist.length;
+      hist.forEach((v, i) => { const x = W - (n - 1 - i) * (W / 89); const y = yy(v); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+      ctx.stroke();
+      ctx.fillStyle = '#8A6D00'; ctx.fillText(Math.round(hi), 4, 11); ctx.fillText(Math.round(lo), 4, H - 3);
+    }
+    function pollSoil() {
+      fetch('/soilData').then(r => r.json()).then(d => {
+        const s = $('soilSrc'); setVal('soilSrc', d.adc); setChk('soilInv', d.inv);
+        let txt = d.adc ? ('A0 = ' + d.raw + ' (± ' + (d.raw / 1023 * 3.2).toFixed(2) + ' V) | rata-rata ' + d.avg)
+                        : ('D5 = ' + (d.d5 ? 'HIGH' : 'LOW'));
+        txt += ' | tanah: ' + ((d.cal || !d.adc) ? (d.dry ? 'KERING' : 'LEMBAB') : 'belum dikalibrasi');
+        $('soil-raw').innerText = txt;
+        $('soil-cal-info').innerText = d.adc
+          ? (d.cal ? ('Kalibrasi: KERING=' + d.cd + '  LEMBAB=' + d.cw + '  ambang=' + Math.round((d.cd + d.cw) / 2))
+                   : 'Belum dikalibrasi: letakkan sensor di tanah KERING lalu tekan "Catat: KERING", ulangi untuk LEMBAB.')
+          : 'Mode digital: sensor hanya HIGH/LOW. Pindahkan kabel sinyal ke A0 untuk grafik detail.';
+        drawChart(d);
+      }).catch(e => {});
+    }
+
+    // ---------- Serial monitor ----------
+    let logSince = 0, termPaused = false;
+    function termClear() { document.getElementById('term').innerHTML = ''; }
+    function termPause() { termPaused = !termPaused; document.getElementById('btn-term-pause').innerText = termPaused ? 'Lanjut' : 'Jeda'; }
+    function escHtml(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+    function pollLog() {
+      if (termPaused) return;
+      fetch('/log?since=' + logSince).then(r => r.text()).then(t => {
+        const L = t.split('\n'); const last = parseInt(L[0]);
+        if (isNaN(last)) return;
+        const term = document.getElementById('term');
+        if (last < logSince) logSince = 0;
+        if (logSince === 0) term.innerHTML = '';
+        for (let i = 1; i < L.length; i++) {
+          if (!L[i]) continue;
+          let c = '';
+          if (/POMPA|LAMPU|SENTUH/.test(L[i])) c = 'p'; else if (/PERINGATAN/.test(L[i])) c = 'w'; else if (/GAGAL|ERROR/.test(L[i])) c = 'e'; else if (/SENSOR|CAHAYA/.test(L[i])) c = 's';
+          term.innerHTML += '<div class="' + c + '">' + escHtml(L[i]) + '</div>';
+        }
+        logSince = last;
+        while (term.children.length > 150) term.removeChild(term.firstChild);
+        term.scrollTop = term.scrollHeight;
+      }).catch(e => {});
+    }
+    setInterval(pollLog, 1200); pollLog();
+
+    // ---------- Sensor cahaya & lampu ----------
+    function lightCfg() {
+      const q = 'prof=' + $('lightProf').value
+        + '&adc=' + $('lightSrc').value
+        + '&inv=' + ($('lightInv').checked ? 1 : 0)
+        + '&sched=' + ($('lightSched').checked ? 1 : 0)
+        + '&on=' + ($('lightOn').value || 0)
+        + '&off=' + ($('lightOff').value || 0)
+        + '&jlo=' + ($('jb6Lo').value || 0)
+        + '&jhi=' + ($('jb6Hi').value || 0)
+        + '&jinv=' + ($('jb6Inv').checked ? 1 : 0);
+      fetch('/lightCfg?' + q).then(() => { pollLight(); pollLog(); });
+    }
+    function lightCal(t) { fetch('/lightCal?type=' + t).then(() => { pollLight(); pollLog(); }); }
+    function lightToggle() { fetch('/lightCfg?toggle=1').then(() => { pollStatus(); pollLight(); pollLog(); }); }
+    function jb6Fill() { fetch('/lightCfg?fill=1').then(() => { pollLight(); pollLog(); }); }
+    function pollLight() {
+      fetch('/lightData').then(r => r.json()).then(d => {
+        setVal('lightProf', d.prof); setVal('lightSrc', d.uadc); setChk('lightInv', d.inv); setChk('lightSched', d.sched);
+        setVal('lightOn', d.on); setVal('lightOff', d.off);
+        setVal('jb6Lo', d.jlo); setVal('jb6Hi', d.jhi); setChk('jb6Inv', d.jinv);
+        $('boxBiasa').style.display = d.prof ? 'none' : 'block';
+        $('boxJb6').style.display = d.prof ? 'block' : 'none';
+        const pc = (d.pct >= 0) ? (' | cahaya ' + d.pct + '%') : '';
+        const ml = (d.mode === 0) ? ' | mode nonaktif' : (d.mode === 2 ? ' | MANUAL' : ' | AUTO');
+        $('light-state').innerText = 'Kondisi: ' + ((d.cal || !d.adc || d.prof) ? (d.dark ? 'GELAP' : 'TERANG') : 'belum dikalibrasi') + pc + ' | profil ' + (d.prof ? 'JB6' : 'Biasa') + ml;
+        $('light-raw').innerText = d.adc ? ('A0 = ' + d.raw + ' (± ' + (d.raw / 1023 * 3.2).toFixed(2) + ' V) | rata-rata ' + d.avg)
+                                         : ('D5 = ' + (d.d5 ? 'HIGH' : 'LOW'));
+        $('light-cal-info').innerText = d.prof
+          ? (d.adc ? ('JB6: batas bawah=' + d.jlo + '  batas atas=' + d.jhi + (d.jinv ? '  (arah ADC dibalik)' : '') + (d.cal ? ('  | kalibrasi GELAP=' + d.cd + ' TERANG=' + d.cb) : ''))
+                   : 'JB6 sumber Digital D5: gelap/terang ditentukan modul (potensiometer). Pakai "Balik logika DO" bila terbalik.')
+          : (d.adc
+            ? (d.cal ? ('Kalibrasi: GELAP=' + d.cd + '  TERANG=' + d.cb + '  ambang=' + Math.round((d.cd + d.cb) / 2))
+                     : 'Belum dikalibrasi: gelapkan sensor lalu tekan "Catat: GELAP", terangi lalu tekan "Catat: TERANG".')
+            : 'Mode digital: atur ambang dengan potensiometer di modul. Pakai "Balik logika DO" bila terbalik.');
+        drawChart({ adc: d.adc, cal: d.prof ? false : d.cal, cd: d.cd, cw: d.cb, hist: d.hist, lines: d.prof ? [[d.jlo, 'bawah'], [d.jhi, 'atas']] : null }, 'lightChart');
+      }).catch(e => {});
+    }
+
+    // ---------- Sensor sentuh kapasitif & dispenser ----------
+    function touchCfg() {
+      const q = 'inv=' + ($('touchInv').checked ? 1 : 0) + '&max=' + ($('touchMax').value || 30);
+      fetch('/touchCfg?' + q).then(() => { pollTouch(); pollLog(); });
+    }
+    // Pilih pin sinyal: menyalakan satu pin otomatis mematikan pin lain; mematikan pin yang sedang aktif = sensor nonaktif
+    function touchPin(adc, on) {
+      $('tg-pin-d5').checked = on && adc === 0; $('tg-pin-a0').checked = on && adc === 1;
+      if (on) act('touch', '/touchCfg?adc=' + adc + '&mode=' + lastTouchMode);
+      else act('touch', '/touchCfg?mode=0');
+    }
+    function touchCal(t) { fetch('/touchCal?type=' + t).then(() => { pollTouch(); pollLog(); }); }
+    function touchPour() { fetch('/touchCfg?toggle=1').then(() => { pollStatus(); pollTouch(); pollLog(); }); }
+    function touchReset() { fetch('/touchCfg?reset=1').then(() => { pollTouch(); pollStatus(); pollLog(); }); }
+    function drawTouchChart(d) {
+      const cv = $('touchChart'); if (!cv) return;
+      const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+      ctx.fillStyle = '#000000'; ctx.fillRect(0, 0, W, H);
+      const N = 150, top = 8, sigH = 92, stTop = 108, stH = 28, bw = W / N;
+      const hs = d.hs || '', hv = d.hv || [], n = Math.min(hs.length, hv.length);
+      const yy = v => top + sigH - (v / 1023) * sigH;
+      ctx.font = '10px monospace'; ctx.lineWidth = 1; ctx.strokeStyle = '#2a2200';
+      for (let i = 0; i <= 4; i++) { const y = top + sigH * i / 4; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      if (d.adc) {
+        [[d.thh, 'batas sentuh ' + d.thh], [d.thl, 'batas lepas ' + d.thl]].forEach(l => {
+          ctx.setLineDash([4, 4]); ctx.strokeStyle = '#FF8A1F';
+          ctx.beginPath(); ctx.moveTo(0, yy(l[0])); ctx.lineTo(W, yy(l[0])); ctx.stroke();
+          ctx.setLineDash([]); ctx.fillStyle = '#FF8A1F'; ctx.fillText(l[1], 4, yy(l[0]) - 3);
+        });
+      }
+      for (let i = 0; i < n; i++) {
+        const x = W - (n - i) * bw;
+        ctx.fillStyle = hs.charAt(i) === '1' ? '#FFC20E' : '#1a1a1a';
+        ctx.fillRect(x, stTop, bw + 0.6, stH);
+      }
+      ctx.strokeStyle = '#FFC20E'; ctx.lineWidth = 2; ctx.beginPath();
+      for (let i = 0; i < n; i++) { const x = W - (n - i - 0.5) * bw, y = yy(hv[i]); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+      ctx.stroke();
+      ctx.fillStyle = '#8A6D00'; ctx.fillText(d.adc ? '1023' : 'HIGH', W - 34, 11); ctx.fillText(d.adc ? '0' : 'LOW', W - 34, top + sigH - 2);
+      ctx.fillText('30 dtk lalu', 4, H - 3); ctx.fillText('sekarang', W - 52, H - 3);
+      if (!d.mode) { ctx.fillStyle = '#B39A3E'; ctx.font = '12px monospace'; ctx.fillText('Sensor nonaktif. Aktifkan pin D5 atau A0.', 12, 70); return; }
+      ctx.font = 'bold 11px monospace'; ctx.fillStyle = d.det ? '#FFC20E' : '#8A6D00';
+      ctx.fillText(d.det ? 'DISENTUH' : 'tidak disentuh', 4, stTop + 18);
+    }
+    function pollTouch() {
+      fetch('/touchData').then(r => r.json()).then(d => {
+        setChk('touchInv', d.inv); setVal('touchMax', d.max);
+        if (!d.mode) $('touch-sig').innerText = 'Sensor nonaktif. Aktifkan pin D5 atau A0 di atas untuk mulai membaca.';
+        else {
+          const sig = d.adc ? ('A0 = ' + d.sig + ' (± ' + (d.sig / 1023 * 3.2).toFixed(2) + ' V, ' + (d.det ? 'sentuh' : 'lepas') + ')')
+                            : ('D5 = ' + (d.sig ? 'HIGH' : 'LOW'));
+          $('touch-sig').innerText = 'Sinyal ' + sig + (d.det ? '  →  DISENTUH' : '  →  tidak disentuh');
+        }
+        $('touch-cnt').innerText = d.cnt; $('touch-last').innerText = d.last + ' dtk'; $('touch-tot').innerText = d.tot + ' dtk';
+        $('touch-cal-box').style.display = d.adc ? 'block' : 'none';
+        $('touch-cal-info').innerText = d.cal
+          ? ('Kalibrasi (relay OFF / relay ON): TIDAK DISENTUH = ' + d.ci + ' / ' + d.cio + '  |  DISENTUH = ' + d.ct + ' / ' + d.cto + '. Ambang dipakai sekarang: sentuh bila ' + (d.low ? '<= ' : '>= ') + d.thh + ', lepas bila ' + (d.low ? '>= ' : '<= ') + d.thl + '.')
+          : ('Belum dikalibrasi lengkap. 1) Lepaskan sensor, tekan "Catat: TIDAK DISENTUH". 2) Sentuh dan TAHAN sensor, tekan "Catat: DISENTUH". Tiap catatan membuat pompa berdenyut sekitar 1 detik (membaca A0 saat relay OFF dan ON). Tersimpan: ' + d.ci + '/' + d.cio + ' dan ' + d.ct + '/' + d.cto + '.');
+        drawTouchChart(d);
+      }).catch(e => {});
+    }
+
+    // ---------- v11: Stopwatch ----------
+    let SW = { run: 0, ms: 0, at: Date.now(), show: 0, laps: [], n: 0 };
+    function swFmt(ms) {
+      const h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60, s = Math.floor(ms / 1000) % 60, d = Math.floor(ms / 100) % 10;
+      const p = x => (x < 10 ? '0' : '') + x;
+      return (h > 0 ? h + ':' : '') + p(m) + ':' + p(s) + '.' + d;
+    }
+    function swNow() { return SW.run ? SW.ms + (Date.now() - SW.at) : SW.ms; }
+    function swTick() { $('sw-disp').textContent = swFmt(swNow()); }
+    function swApply(d) {
+      SW = { run: d.run, ms: d.ms, at: Date.now(), show: d.show, laps: d.laps || [], n: d.n || 0 };
+      $('sw-go').innerText = SW.run ? 'JEDA' : (SW.ms > 0 ? 'LANJUT' : 'MULAI');
+      $('sw-show').innerText = SW.show ? 'SEMBUNYIKAN DARI JAM' : 'TAMPIL DI JAM';
+      const first = SW.n - SW.laps.length + 1;
+      let html = '';
+      for (let i = SW.laps.length - 1; i >= 0; i--) {
+        const split = SW.laps[i] - (i > 0 ? SW.laps[i - 1] : 0);
+        html += '<div>Lap ' + (first + i) + ': ' + swFmt(split) + '  (total ' + swFmt(SW.laps[i]) + ')</div>';
+      }
+      $('sw-laps').innerHTML = html || 'Belum ada lap';
+      swTick();
+    }
+    function swCmd(c) { fetch('/sw?cmd=' + c).then(r => r.json()).then(swApply).catch(() => {}); }
+    function pollSw() { fetch('/sw').then(r => r.json()).then(swApply).catch(() => {}); }
+    setInterval(swTick, 50); setInterval(pollSw, 3000); pollSw();
+
+    // ---------- v11: Cuaca BMKG ----------
+    function wxSync() { fetch('/wxSync').then(() => { $('wx-status').innerText = 'Status: menyinkron...'; setTimeout(wxPoll, 4000); }); }
+    function wxShow() { fetch('/wxShow'); }
+    function wxSave() {
+      const q = 'mode=' + $('wxMode').value + '&adm4=' + encodeURIComponent($('wxAdm4').value.trim()) + '&lat=' + encodeURIComponent($('wxLatI').value.trim()) + '&lon=' + encodeURIComponent($('wxLonI').value.trim()) + '&seq=' + ($('wxSeq').checked ? 1 : 0);
+      fetch('/wxCfg?' + q).then(() => setTimeout(wxPoll, 600));
+    }
+    function wxGeo() { fetch('/wxGeo').then(() => { $('wx-status').innerText = 'Status: mendeteksi lokasi...'; setTimeout(wxPoll, 6000); }); }
+    function wxPoll() {
+      fetch('/wxData').then(r => r.json()).then(d => {
+        const led = $('wx-led');
+        if (!d.ok) led.textContent = 'Belum ada data';
+        else led.innerHTML = (d.code >= 60 ? ICO('drop') + ' ' : (d.code === 0 ? ICO('sun') + ' ' : '')) + d.desc + ' ' + d.t + 'C';
+        $('wx-detail').innerText = d.ok ? ((d.loc ? d.loc + ' | ' : '') + 'suhu ' + d.t + 'C | lembap ' + d.hu + '% | angin ' + d.ws + ' km/j | hujan ' + d.tp + ' mm | data jam ' + d.at + (d.nd ? '  >>  ' + d.nat + ': ' + d.nd + ' ' + d.nt + 'C' : '') + ' | sumber ' + d.src) : ('Belum ada data. Alasan: ' + d.err);
+        $('wx-status').innerText = 'Status: ' + d.err + (d.age >= 0 ? ' | disinkron ' + Math.floor(d.age / 60) + ' menit lalu' : '') + ' | RAM bebas ' + d.heap + ' B';
+        setVal('wxMode', d.mode); setVal('wxAdm4', d.adm4); setChk('wxSeq', d.seq);
+        if (d.mode === 2) { setVal('wxLatI', d.lat); setVal('wxLonI', d.lon); }
+        $('wxBoxBmkg').style.display = d.mode === 0 ? 'block' : 'none';
+        $('wxBoxAuto').style.display = d.mode === 1 ? 'block' : 'none';
+        $('wxBoxMan').style.display = d.mode === 2 ? 'block' : 'none';
+        if (d.mode === 1) {
+          $('wx-geo').innerHTML = (d.via ? 'Lokasi terdeteksi: <b>' + (d.geo || '?') + '</b> (' + d.lat + ', ' + d.lon + ') via ' + d.via + ' · <a href="https://maps.google.com/?q=' + d.lat + ',' + d.lon + '" target="_blank" style="color:#35c0ff">lihat di peta</a>' : 'Lokasi belum terdeteksi.');
+        }
+      }).catch(() => {});
+    }
+    setInterval(wxPoll, 5000); wxPoll();
+
+    setInterval(pollStatus, 500); pollStatus();
+    setInterval(() => KEYS.forEach(pollDetail), 1000);
+  </script>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+  const inp=document.getElementById('playTrack'); if(!inp) return;
+  const li=[...document.querySelectorAll('ol li')].filter(x=>x.parentElement.children.length>200);
+  const cari=t=>'https://www.youtube.com/results?search_query='+encodeURIComponent(t.replace(/\.mp3$/i,'').replace(/\[\.\.\.\]|\.\.\.|www\S*/gi,' ').trim());
+  const tautan=(t,isi)=>{const a=document.createElement('a');a.href=cari(t);a.target='_blank';a.rel='noopener';a.textContent=isi;a.style.color='inherit';return a};
+  li.forEach(x=>{const t=x.textContent.trim();x.textContent='';x.append(tautan(t,t))});
+  const tombol=tautan('','');tombol.style.cssText='display:block;margin:8px 0;padding:10px;text-align:center;font-weight:700;background:#111;color:#ffc805';
+  tombol.hidden=true;inp.closest('.input-group').after(tombol);
+  const asli=window.fetch;
+  window.fetch=(url,opt)=>{
+    const m=String(url).match(/\/playMusic\?track=(\d+)/), x=m&&li[m[1]-1];
+    if(x){tombol.href=cari(x.textContent);tombol.textContent='▶ Dengarkan di YouTube: '+x.textContent;tombol.hidden=false;tombol.style.display='block'}
+    return asli(url,opt);
+  };
+});
+</script>
+</body>
+</html>
