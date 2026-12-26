@@ -92,10 +92,10 @@ function viz(){const now=Date.now();if(vz.auto&&now-vz.at>15000){vz.at=now;vz.mo
   const lain={'-':[8,8,8,0],'.':[0x60,0x60,0],'/':[0x20,0x10,8,4,2,0],':':[0x36,0x36,0],' ':[0,0,0]};
   const kolom=t=>[...t.toUpperCase()].flatMap(c=>{const i=huruf.indexOf(c);return i<0?(lain[c]||[0,0,0]):[...data[i].match(/../g).map(h=>parseInt(h,16)),0];});
 
-let S={matrix:1,play:0,sm:1,sman:0,lm:1,lman:0,tm:1,pour:0,cnt:0,text:'',run:0,base:0,at:0,laps:[],alarm:''};
-try{Object.assign(S,JSON.parse(sessionStorage.getItem('jam')))}catch(e){}
+let S={matrix:1,play:0,soil:0,sm:1,sman:0,lm:0,lman:0,tm:0,pour:0,cnt:0,text:'',run:0,base:0,at:0,laps:[],alarm:''};
+try{Object.assign(S,JSON.parse(sessionStorage.getItem('jam2')))}catch(e){}
 S.play=0;
-const simpan=()=>{try{sessionStorage.setItem('jam',JSON.stringify(S))}catch(e){}};
+const simpan=()=>{try{sessionStorage.setItem('jam2',JSON.stringify(S))}catch(e){}};
 let a0=600, lagu, ac, nada;
 const stop=()=>{if(lagu)lagu.pause();clearInterval(nada);S.play=0};
 const putar=n=>{stop();S.play=1;
@@ -108,7 +108,7 @@ const putar=n=>{stop();S.play=1;
 };
 const ms=()=>S.base+(S.run?Date.now()-S.at:0);
 const gelap=()=>a0<400, kering=()=>a0>600;
-const lampu=()=>S.lm==1?gelap():!!S.lman, pompa=()=>S.sm==1?kering():!!S.sman, tuang=()=>Date.now()<S.pour;
+const lampu=()=>S.lm==1?gelap():S.lm==2&&!!S.lman, pompa=()=>!!S.soil&&(S.sm==1?kering():!!S.sman), tuang=()=>Date.now()<S.pour;
 const hist=[];
 setInterval(()=>{hist.push(a0);if(hist.length>40)hist.shift()},1000);
 const asli=window.fetch.bind(window);
@@ -133,7 +133,11 @@ window.fetch=(url,opt)=>{
   if(p==='soilCfg'){if(q.has('mode'))S.sm=+q.get('mode');if(q.has('pump'))S.sman=+q.get('pump')}
   if(p==='lightCfg'){if(q.has('mode'))S.lm=+q.get('mode');if(q.has('toggle'))S.lman^=1}
   if(p==='touchCfg'){if(q.has('mode'))S.tm=+q.get('mode');if(q.has('toggle'))S.pour=tuang()?0:Date.now()+3000}
-  if(p==='status')d={matrix:S.matrix?'MENYALA':'MATI',player:S.play?'PLAYING':'STOPPED',soil:'ON',pump:pompa()?'ON':'OFF',moist:kering()?'DRY':'WET',sok:1,srest:0,pinv:1,smode:S.sm,smanual:S.sman,lmode:S.lm,lamp:+lampu(),ldark:+gelap(),lwant:+lampu(),lpend:0,lok:1,tmode:S.tm,tadc:1,tdet:0,tpour:+tuang(),tcnt:S.cnt,mid:0,mk:0,mm:0,mt:''};
+  if(p==='toggleSoil'){S.soil=+(q.get('state')==='1');if(S.soil){S.lm=0;S.tm=0;S.pour=0}else S.sman=0}
+  if(p==='lightCfg'&&+q.get('mode')){S.soil=0;S.sman=0;S.tm=0;S.pour=0}
+  if(p==='touchCfg'&&+q.get('mode')){S.soil=0;S.sman=0;S.lm=0}
+  if(p==='touchCfg'&&q.get('mode')==='0')S.pour=0;
+  if(p==='status')d={matrix:S.matrix?'MENYALA':'MATI',player:S.play?'PLAYING':'STOPPED',soil:S.soil?'ON':'OFF',pump:pompa()?'ON':'OFF',moist:kering()?'DRY':'WET',sok:1,srest:0,pinv:1,smode:S.sm,smanual:S.sman,lmode:S.lm,lamp:+lampu(),ldark:+gelap(),lwant:+lampu(),lpend:0,lok:1,tmode:S.tm,tadc:1,tdet:0,tpour:+tuang(),tcnt:S.cnt,mid:0,mk:0,mm:0,mt:''};
   if(p==='soilData')d={adc:1,inv:0,pinv:1,smode:S.sm,smanual:S.sman,raw:a0,avg:a0,d5:0,dry:+kering(),cal:1,cd:800,cw:300,hist};
   if(p==='lightData')d={mode:S.lm,adc:1,uadc:1,prof:0,jlo:400,jhi:600,jinv:0,man:S.lman,inv:0,sched:0,on:3,off:3,raw:a0,avg:a0,d5:0,dark:+gelap(),cal:1,cd:100,cb:900,pct:Math.round(a0/10.23),lamp:+lampu(),want:+lampu(),pend:0,hist};
   if(p==='touchData')d={mode:S.tm,adc:1,inv:0,max:10,sig:a0,thh:600,thl:400,low:0,cal:1,ci:100,ct:900,cio:100,cto:900,det:0,pump:+tuang(),cnt:S.cnt,last:3,tot:S.cnt*3,hs:'',hv:[]};
@@ -151,9 +155,9 @@ addEventListener('DOMContentLoaded',()=>{
   document.body.insertAdjacentHTML('beforeend','<div id="alat"><canvas width="320" height="80"></canvas><label>Sensor A0 <input type="range" max="1023" value="600"></label><button type="button">Sentuh</button><a href="index.html#proyek">Kembali</a></div>');
   const el=document.getElementById('alat'), ctx=el.querySelector('canvas').getContext('2d');
   el.querySelector('input').oninput=e=>a0=+e.target.value;
-  el.querySelector('button').onclick=()=>{S.pour=Date.now()+3000;S.cnt++;simpan()};
+  el.querySelector('button').onclick=()=>{if(!S.tm)return;S.pour=Date.now()+3000;S.cnt++;simpan()};
   ambilSholat();
-  let aksi=null, jenis='', seq=null, diam=Date.now(), menit=-1, ganti=0, cekTanah=Date.now(), lama=[lampu(),pompa(),false], adzanAt='';
+  let aksi=null, jenis='', seq=null, diam=Date.now(), menit=-1, ganti=0, cekTanah=Date.now(), sensor=[S.soil?1:0,S.lm?1:0,S.tm?1:0], lama=[lampu(),pompa(),false], adzanAt='';
   const antre=[];
   setInterval(()=>{
     const n=new Date(), h=n.getHours(), m=n.getMinutes(), jam=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0'), now=Date.now();
@@ -166,7 +170,11 @@ addEventListener('DOMContentLoaded',()=>{
     if(baru[1]!==lama[1])antre.push([pilih(baru[1]?MSG.SOIL_PUMP:MSG.SOIL_WET),baru[1]?4:5]);
     if(baru[2]!==lama[2])antre.push([pilih(baru[2]?MSG.POUR_ON:MSG.POUR_OFF),baru[2]?4:7]);
     lama=baru;
-    if(now-cekTanah>30000){cekTanah=now;antre.push([pilih(kering()?MSG.SOIL_DRY:MSG.SOIL_WET),kering()?3:5])}
+    const aktif=[S.soil?1:0,S.lm?1:0,S.tm?1:0];
+    aktif.forEach((v,i)=>{if(v!==sensor[i])antre.push([['Sensor|tanah|','Sensor|cahaya|','Sensor|sentuh|'][i]+(v?'aktif':'tidur|Zzz...'),v?3:7])});
+    if(aktif[0]&&!sensor[0])cekTanah=now-29000;
+    sensor=aktif;
+    if(S.soil&&now-cekTanah>30000){cekTanah=now;antre.push([pilih(kering()?MSG.SOIL_DRY:MSG.SOIL_WET),kering()?3:5])}
     if(S.wx){S.wx=0;antre.push(['Jakarta|30 C|Berawan',acakInt(3,10)])}
     const mau=!S.matrix?'mati':S.adzan?'adzan'+S.adzan:S.ring?'alarm':jenis==='pesan'&&aksi?'pesan':antre.length?'pesan':S.text?'teks'+S.mode+S.text:(S.run||ms())?'sw':(S.play&&S.viz!==false)?'viz':'jam';
     if(mau!==jenis){jenis=mau;seq=null;diam=now;
@@ -180,7 +188,8 @@ addEventListener('DOMContentLoaded',()=>{
       else if(!S.run&&now/600%2>=1)k=kosong()}
     else if(mau==='viz')k=viz();
     else{
-      if(!seq&&now-diam>20000)seq=sekuens(J);
+      if(S.soil)seq=null;
+      if(!S.soil&&!seq&&now-diam>20000)seq=sekuens(J);
       if(seq){const r=seq.next();if(r.done){seq=null;diam=now}else k=r.value}
       if(!k){
         if(menit!==m){if(menit>=0)ganti=now;menit=m}
