@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ihsannurfawwaz.github.io/sitemap.xml
