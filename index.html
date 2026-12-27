@@ -482,7 +482,7 @@ section[id]{scroll-margin-top:64px}
 main>section .t{position:relative}
 .t li{position:relative;border:0;grid-template-columns:110px 1fr;padding:18px 0 18px 34px}
 .t li::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:3px;background:currentColor;opacity:.25}
-.t li::after{content:"";position:absolute;left:0;top:22px;width:11px;height:11px;border:3px solid currentColor;border-radius:50%;background:#1c1a10;transition:.4s .3s}
+.t li::after{content:"";position:absolute;left:0;top:22px;width:11px;height:11px;border:3px solid currentColor;border-radius:0;background:#1c1a10;transition:.4s .3s}
 main>section:nth-child(even) .t li::after{background:#f4be00}
 .t li.on::after{background:currentColor;box-shadow:0 0 0 5px #ffc80540}
 @media(max-width:480px){.t li{grid-template-columns:1fr}}
@@ -550,6 +550,14 @@ main>section:nth-child(even) .t li::after{background:#f4be00}
 .aksi{grid-template-columns:repeat(2,minmax(0,1fr));justify-items:stretch;gap:12px;max-width:420px}
 .aksi .btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:10px 14px 10px 10px;font-size:clamp(.82rem,3.7vw,1rem);line-height:1.2}
 .aksi .warna{justify-self:stretch}
+
+.band i{display:inline-block;width:1.2rem;height:1.9rem;font-size:0;background:currentColor;clip-path:polygon(62% 0,8% 58%,42% 58%,28% 100%,92% 38%,56% 38%,80% 0)}
+.band i,.band.rev i{filter:none}
+
+/* semua titik jadi kotak */
+input[type=range]{-webkit-appearance:none;appearance:none;height:6px;background:#8886;border-radius:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border:0;border-radius:0;background:#ffc805;cursor:pointer}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:0;background:#ffc805}
 </style>
 </head><body>
 <nav><a href="pcb.html">Dunia PCB 3D</a><a href="#tentang">Tentang</a><a href="#prestasi">Prestasi</a><a href="#proyek">Proyek</a><a href="https://wa.me/6285139513310">Kontak</a></nav>

@@ -1,10 +1,80 @@
 
 // Layar TFT sentuh 800x480 (konsep): potret partikel, jam neon, analog, dan kanvas gambar
+// ===== Mesin jam digital 32x8, sama dengan smartjam.html (animasi plasma + jam > hari > tanggal > tahun > kalimat) =====
+const JAM32=(()=>{
+const F=[6, 2, 0, 0, 0, 0, 0, 1, 95, 0, 0, 0, 0, 3, 3, 0, 3, 0, 0, 5, 20, 62, 20, 62, 20, 4, 36, 106, 43, 18, 0, 5, 99, 19, 8, 100, 99, 5, 54, 73, 86, 32, 80, 1, 3, 0, 0, 0, 0, 3, 28, 34, 65, 0, 0, 3, 65, 34, 28, 0, 0, 5, 40, 24, 14, 24, 40, 5, 8, 8, 62, 8, 8, 2, 176, 112, 0, 0, 0, 4, 8, 8, 8, 8, 0, 1, 64, 0, 0, 0, 0, 3, 96, 28, 3, 0, 0, 4, 62, 65, 65, 62, 0, 3, 66, 127, 64, 0, 0, 4, 98, 81, 73, 70, 0, 4, 34, 65, 73, 54, 0, 4, 24, 20, 18, 127, 0, 4, 39, 69, 69, 57, 0, 4, 62, 73, 73, 50, 0, 4, 97, 17, 9, 7, 0, 4, 54, 73, 73, 54, 0, 4, 38, 73, 73, 62, 0, 1, 68, 0, 0, 0, 0, 2, 128, 80, 0, 0, 0, 3, 16, 40, 68, 0, 0, 3, 20, 20, 20, 0, 0, 3, 68, 40, 16, 0, 0, 4, 2, 89, 9, 6, 0, 5, 62, 73, 85, 93, 14, 4, 126, 17, 17, 126, 0, 4, 127, 73, 73, 54, 0, 4, 62, 65, 65, 34, 0, 4, 127, 65, 65, 62, 0, 4, 127, 73, 73, 65, 0, 4, 127, 9, 9, 1, 0, 4, 62, 65, 73, 122, 0, 4, 127, 8, 8, 127, 0, 3, 65, 127, 65, 0, 0, 4, 48, 64, 65, 63, 0, 4, 127, 8, 20, 99, 0, 4, 127, 64, 64, 64, 0, 5, 127, 2, 12, 2, 127, 5, 127, 4, 8, 16, 127, 4, 62, 65, 65, 62, 0, 4, 127, 9, 9, 6, 0, 4, 62, 65, 65, 190, 0, 4, 127, 9, 9, 118, 0, 4, 38, 73, 73, 50, 0, 5, 1, 1, 127, 1, 1, 4, 63, 64, 64, 63, 0, 5, 15, 48, 64, 48, 15, 5, 63, 64, 56, 64, 63, 5, 99, 20, 8, 20, 99, 5, 7, 8, 112, 8, 7, 4, 97, 81, 73, 71, 0, 2, 127, 65, 0, 0, 0, 4, 1, 6, 24, 96, 0, 2, 65, 127, 0, 0, 0, 3, 2, 1, 2, 0, 0, 4, 64, 64, 64, 64, 0, 2, 1, 2, 0, 0, 0, 4, 32, 84, 84, 120, 0, 4, 127, 68, 68, 56, 0, 4, 56, 68, 68, 40, 0, 4, 56, 68, 68, 127, 0, 4, 56, 84, 84, 24, 0, 3, 4, 126, 5, 0, 0, 4, 152, 164, 164, 120, 0, 4, 127, 4, 4, 120, 0, 3, 68, 125, 64, 0, 0, 4, 64, 128, 132, 125, 0, 4, 127, 16, 40, 68, 0, 3, 65, 127, 64, 0, 0, 5, 124, 4, 124, 4, 120, 4, 124, 4, 4, 120, 0, 4, 56, 68, 68, 56, 0, 4, 252, 36, 36, 24, 0, 4, 24, 36, 36, 252, 0, 4, 124, 8, 4, 4, 0, 4, 72, 84, 84, 36, 0, 3, 4, 63, 68, 0, 0, 4, 60, 64, 64, 124, 0, 5, 28, 32, 64, 32, 28, 5, 60, 64, 60, 64, 60, 5, 68, 40, 16, 40, 68, 4, 156, 160, 160, 124, 0, 3, 100, 84, 76, 0, 0, 3, 8, 54, 65, 0, 0, 1, 127, 0, 0, 0, 0, 3, 65, 54, 8, 0, 0, 4, 8, 4, 8, 4, 0, 5, 32, 84, 84, 248, 128, 4, 56, 68, 70, 41, 0, 4, 56, 84, 212, 152, 0, 3, 81, 127, 68, 0, 0, 4, 124, 4, 6, 121, 0, 4, 56, 68, 70, 57, 0, 4, 72, 84, 86, 37, 0, 3, 100, 86, 77, 0, 0, 3, 100, 85, 76, 0, 0, 5, 126, 17, 17, 254, 128, 4, 60, 66, 67, 37, 0, 5, 127, 73, 73, 193, 128, 4, 127, 72, 68, 64, 0, 5, 126, 4, 10, 17, 126, 4, 60, 70, 67, 60, 0, 4, 36, 74, 75, 48, 0, 4, 98, 86, 75, 70, 0, 4, 105, 89, 77, 75, 0, 5, 62, 85, 97, 85, 62, 5, 62, 101, 81, 101, 62, 5, 62, 69, 81, 69, 62, 5, 6, 31, 126, 31, 6, 5, 4, 2, 127, 2, 4, 5, 16, 32, 127, 32, 16, 3, 2, 5, 2, 0, 0],D=[7, 6, 126, 255, 129, 129, 255, 126, 6, 0, 130, 255, 255, 128, 0, 6, 194, 227, 177, 153, 143, 134, 6, 66, 195, 137, 137, 255, 118, 6, 56, 60, 38, 35, 255, 255, 6, 79, 207, 137, 137, 249, 113, 6, 126, 255, 137, 137, 251, 114, 6, 1, 1, 241, 249, 15, 7, 6, 118, 255, 137, 137, 255, 118, 6, 78, 223, 145, 145, 255, 126, 6, 0, 0, 0, 0, 0, 0],HARI=["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"],BULAN=["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],QUOTE=["Sesudah kesulitan pasti ada kemudahan. Tetap semangat!", "Berbuat baiklah, karena kebaikan akan selalu kembali padamu.", "Jangan bersedih, selalu ada jalan keluar bagi yang mau berusaha.", "Setiap usahamu tidak akan sia-sia, bersabarlah sejenak.", "Kamu tidak akan diuji di luar batas kemampuanmu. Kamu pasti bisa!", "Syukuri apa yang ada hari ini, dan kebahagiaanmu akan bertambah.", "Ucapkanlah hal-hal yang baik, karena ucapan yang baik menenangkan hati.", "Memaafkan dan berlapang dada adalah kunci kedamaian pikiran.", "Balaslah keburukan dengan kebaikan, niscaya musuh bisa menjadi teman.", "Teruslah melangkah, karena niat yang baik akan selalu menemukan jalannya."];
+const PMS=5000,FLIP=0,SPEED=60;
+// porting dari firmware: tiap angka = satu kolom 8 piksel
+const kosong=()=>Array(32).fill(0);
+const glyph=c=>{const i=c.charCodeAt(0)-32;if(i<0||1+i*F[0]>=F.length)return null;const o=1+i*F[0];return F.slice(o+1,o+1+F[o])};
+const teksKol=t=>[...t].flatMap(c=>{const g=glyph(c);return g?[...g,0]:[]}).slice(0,-1);
+const jendela=(k,off)=>Array.from({length:32},(_,x)=>k[x+off]||0);
+const tengah=t=>{const k=teksKol(t);return jendela(k,-Math.max(0,(32-k.length)>>1))};
+const jamBuf=(h,m,dots)=>{const b=kosong();[h/10|0,h%10,m/10|0,m%10].forEach((d,n)=>{const o=1+d*D[0];for(let i=0;i<D[o];i++)b[[1,8,17,25][n]+i]=D[o+1+i]});b[15]=dots?0x24:0;return b};
+const amplop=p=>{let l,v=1;if(p<.4)l=p/.4;else if(p<.55)l=1;else{l=1-(p-.55)/.45;v=-1}return[l*l*(3-2*l),v]};
+let pT=0,dX=1,dY=1,tX=1,tY=1,pF=0;
+const acak=()=>(.6+Math.random()*.8)*(Math.random()<.5?1:-1);
+const plasma=(buf,level,vdir,varian)=>{const thr=4.9-level*9.8;
+  if(++pF>=120){pF=0;tX=acak();tY=acak()}dX+=(tX-dX)*.02;dY+=(tY-dY)*.02;
+  return buf.map((c,x)=>{let mask=0;for(let y=0;y<8;y++){const fx=x/31-.5,fy=y/7-.5,d=Math.sqrt(fx*fx*3.2+fy*fy*3.6)/1.3;
+    let q=[fy,-fy,-fx,fx,.5-d,d-.5,(fx*.75+fy*.5)*.8,fy*.5+.45*Math.sin(x*.45+pT*2)][varian];q=Math.max(-.5,Math.min(.5,q));
+    if(Math.sin(x*.15*dX+pT)+Math.sin(y*.3*dY+pT*1.3)+Math.sin((x+y)*.08+pT*.7)+vdir*q*2.8>thr)mask|=1<<(FLIP?y:7-y)}
+    return c^mask})};
+const plasmaMix=(A,B,p,v)=>{const[l,d]=amplop(p);return plasma(p<.47?A:B,l,d,v)};
+const transisi=(mode,A,B,p)=>{
+  if(mode<6)return plasmaMix(A,B,p,[0,2,4][mode-3]);
+  return A.map((a,x)=>{const b=B[x];
+    if(mode===6){const t=Math.max(0,Math.min(1,p*1.6-x/31*.6)),s=Math.round(t*8);return((s>=8?0:a<<s)|(s<=0?0:b>>(8-s)))&255}
+    if(mode===7){let o=0;for(let i=0;i<8;i++){const n=x*8+i+(p<.5?0:97),r=(Math.imul(n,2654435761)>>>24);if(p<.5?(a>>i&1)&&r>=p*512:(b>>i&1)&&r<(p-.5)*512)o|=1<<i}return o}
+    if(mode===8){const c=(p*38|0)-3;return x<c-1?b:x===c-1?0x7E:x===c?0xFF:x===c+1?0x18:a}
+    const k=Math.max(0,Math.min(4,p<.5?4-(p*9.98|0):((p-.5)*9.98|0)));return(p<.5?a:b)&(((1<<2*k)-1)<<(4-k))});
+};
+// sekuens: jam > hari > tanggal > tahun > kalimat > jam
+function* sekuens(J){
+  const d=new Date(),h=d.getHours();
+  const F4=[jamBuf(h,d.getMinutes(),1),tengah(HARI[d.getDay()]||''),tengah(d.getDate()+' '+(BULAN[d.getMonth()]||'')),tengah(String(d.getFullYear())),kosong()];
+  const salt=Math.random()*26|0;
+  const trans=function*(A,B,dur,v){const t0=Date.now();let e;while((e=Date.now()-t0)<dur){pT+=.07;yield plasmaMix(A,B,e/dur,v)}};
+  const tahan=function*(f,ms){const t0=Date.now();while(Date.now()-t0<ms)yield f};
+  for(let s=0;s<3;s++){yield* trans(F4[s],F4[s+1],2000,(salt+s*3)%8);yield* tahan(F4[s+1],s<2?1800:2000)}
+  yield* trans(F4[3],F4[4],2000,(salt+9)%8);
+  const now=String(h).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  const next=J.find(x=>x[1]>now)||J[0];
+  const sapa=h>=5&&h<10?'Selamat Pagi! Awali hari dengan senyuman terbaikmu.':h>=10&&h<15?'Selamat Siang. Tetap fokus dan semangat beraktivitas ya.':h>=15&&h<18?'Selamat Sore. Terima kasih atas kerja keras hebatmu hari ini.':'Selamat Malam. Waktunya istirahat, besok kita kejar cuan lagi!';
+  for(const kal of ['Menuju '+next.join(' '),sapa,QUOTE[Math.random()*QUOTE.length|0]].filter(Boolean)){
+    const k=teksKol(kal),t0=Date.now();let off;
+    while((off=-31+((Date.now()-t0)/SPEED|0))<=k.length+1)yield jendela(k,off);
+    yield* tahan(kosong(),450);
+  }
+  yield* trans(F4[4],jamBuf(new Date().getHours(),new Date().getMinutes(),1),3000,(salt+12)%8);
+}
+const J=[['Subuh','04:17'],['Dzuhur','11:55'],['Ashar','15:22'],['Maghrib','18:09'],['Isya','19:25']];
+let k=null,seq=null,diam=Date.now(),menit=-1,ganti=0,terakhir=0,siap=false;
+const ambilSholat=()=>fetch('https://api.aladhan.com/v1/timingsByCity?city=Bekasi&country=Indonesia&method=20').then(r=>r.json()).then(r=>['Fajr','Dhuhr','Asr','Maghrib','Isha'].forEach((n,i)=>J[i][1]=r.data.timings[n].slice(0,5))).catch(()=>{});
+const P=[[255,42,109],[185,103,255],[5,217,232],[249,240,2]];
+return{
+  warna(c,r){if(window.jamWarna)return window.jamWarna(c,r);const t=((c+r*.8)/22+Date.now()/2600)%P.length,i=t|0,f=t-i,a=P[i],b=P[(i+1)%P.length];return'rgb('+a.map((v,n)=>v+(b[n]-v)*f|0)+')'},
+  isi(){
+    if(window.jamK)return window.jamK; // di halaman Smart Jam: cermin persis jam simulasi
+    if(!siap){siap=true;ambilSholat()}
+    const now=Date.now();if(k&&now-terakhir<90)return k;terakhir=now;
+    const n=new Date(),h=n.getHours(),m=n.getMinutes();let f;
+    if(!seq&&now-diam>20000)seq=sekuens(J);
+    if(seq){const r=seq.next();if(r.done){seq=null;diam=now}else f=r.value}
+    if(!f){
+      if(menit!==m){if(menit>=0)ganti=now;menit=m}
+      f=jamBuf(h,m,(now/500|0)%2);
+      const q=(now-ganti)/PMS;if(ganti&&q<1){const[l,v]=amplop(q);pT+=.07;f=plasma(f,l,v,m%8)}
+    }
+    return k=f}
+};
+})();
+
 document.querySelectorAll('[data-layar]').forEach(wadah=>{
   const W=800,H=480,v=document.createElement('canvas'),c=v.getContext('2d');v.width=W;v.height=H;
   v.style.cssText='box-sizing:border-box;width:100%;max-width:800px;display:block;margin:auto;background:#04040f;border:12px solid #15151c;border-radius:22px;box-shadow:0 0 40px #ffc80566,0 0 0 2px #444';
   const menu=document.createElement('div');menu.style.cssText='display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0';
-  const kanvas=document.createElement('canvas');kanvas.width=W;kanvas.height=H;const k=kanvas.getContext('2d');k.lineCap='round';k.lineWidth=7;
+  const kanvas=document.createElement('canvas');kanvas.width=W;kanvas.height=H;const k=kanvas.getContext('2d');k.lineCap='square';k.lineWidth=7;
   const IK=['M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-5 4-7 8-7s7 2 8 7','M13 2L4 14h7l-1 8 9-12h-7z','M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l4 2','M4 20l4-1L20 7l-3-3L5 16zM14 7l3 3'];const WAJAH=['Potret','Drone Show','Analog','Gambar Sendiri'];let pilih=0,sentuh=null,titik=[],mulai=Date.now();
   // foto diubah jadi ribuan titik cahaya
   const rona=(x=0)=>`hsl(${(x+Date.now()/20)%360|0},100%,62%)`;
@@ -51,33 +121,31 @@ document.querySelectorAll('[data-layar]').forEach(wadah=>{
       else{ // balok: jatuh dan menumpuk dari bawah
         const bx=t.i/10|0,by=t.j/10|0,q=jepit((p-(15-by)*.052-((bx*7+by*3)%11)*.012)/.13);if(!q)continue;
         y=t.ty-(1-q*q)*(t.ty+60);if(q<1&&(t.i%10===0||t.j%10===0)){c.fillStyle='#fff';c.fillRect(x,y,u,u);continue}c.fillStyle=t.c}
-      const al=c.globalAlpha;c.globalAlpha=al*.2;c.beginPath();c.arc(x,y,u*1.5,0,7);c.fill();c.globalAlpha=al;c.beginPath();c.arc(x,y,u*.62,0,7);c.fill()} // titik drone + pendar
+      const al=c.globalAlpha;c.globalAlpha=al*.2;c.fillRect(x-u*1.35,y-u*1.35,u*2.7,u*2.7);c.globalAlpha=al;c.fillRect(x-u*.56,y-u*.56,u*1.12,u*1.12)} // titik drone + pendar
     c.globalAlpha=1;c.globalCompositeOperation='source-over';
     teks(ANIM[gaya],590,455,16,'#8aa',0);
   };
-  // angka dot matrix RGB, font dan warnanya seperti jam 32x8
-  const D=['7EFF8181FF7E','0082FFFF8000','C2E3B1998F86','42C38989FF76','383C2623FFFF','4FCF8989F971','7EFF8989FB72','0101F1F90F07','76FF8989FF76','4EDF9191FF7E'];
+  // angka jam digital RGB: isinya dari JAM32, warnanya seperti jam 32x8
   const RGB=[[255,42,109],[185,103,255],[5,217,232],[249,240,2]];
   const rgb=(x,y)=>{const t=(x/170+y/260+Date.now()/900)%4,i=t|0,f=t-i,a=RGB[i],b=RGB[(i+1)%4];return`rgb(${a.map((v,n)=>v+(b[n]-v)*f|0)})`};
-  const angka=(jam,cx,y,p)=>{let x=cx-29*p/2;const titik=(px,py,w)=>{c.fillStyle=w;c.beginPath();c.arc(px,py,p*.4,0,7);c.fill()};
-    for(const h of jam){if(h===':'){if(Date.now()%1000<650)for(const r of[2,5])titik(x+p,y+r*p,'#fff');x+=3*p;continue}
-      D[h].match(/../g).forEach((b,i)=>{for(let r=0;r<8;r++){const px=x+i*p,py=y+r*p;titik(px,py,parseInt(b,16)>>r&1?rgb(px,py):'#ffffff10')}});x+=6.5*p}};
+  const angka=(cx,y,p)=>{const k=JAM32.isi(),x=cx-31*p/2;
+    for(let i=0;i<32;i++)for(let r=0;r<8;r++){c.fillStyle=((k[i]||0)>>r)&1?JAM32.warna(i,r):'#ffffff10';c.fillRect(x+i*p-p*.41,y+r*p-p*.41,p*.82,p*.82)}};
   const JALUR=[[[0,40],[90,40],[130,80],[260,80]],[[800,60],[700,60],[660,20],[520,20]],[[0,440],[120,440],[160,400],[300,400],[330,430],[420,430]],[[800,420],[720,420],[690,390],[560,390]],[[380,0],[380,30],[410,60],[410,100]],[[800,240],[770,240],[750,260],[750,340]]];
   const latar=()=>{const t=Date.now()/1000,g=c.createRadialGradient(560,220,30,400,240,520);g.addColorStop(0,'#211b05');g.addColorStop(1,'#070602');c.fillStyle=g;c.fillRect(0,0,W,H);
     c.strokeStyle='#ffc80512';c.lineWidth=1;for(let x=0;x<W;x+=32)for(let y=(x/32%2)*16;y<H;y+=32){c.strokeRect(x,y,3,3)}
     JALUR.forEach((p,n)=>{c.beginPath();p.forEach((q,i)=>c[i?'lineTo':'moveTo'](...q));c.strokeStyle='#ffc80533';c.lineWidth=3;c.stroke();
       c.save();c.setLineDash([26,600]);c.lineDashOffset=-((t*140+n*110)%626);c.strokeStyle=n%2?'#ffc805':'#ffc805';c.shadowColor=c.strokeStyle;c.shadowBlur=12;c.stroke();c.restore();
-      for(const q of[p[0],p[p.length-1]]){c.beginPath();c.arc(q[0],q[1],6,0,7);c.strokeStyle='#ffc80566';c.lineWidth=2;c.stroke()}})};
+      for(const q of[p[0],p[p.length-1]]){c.strokeStyle='#ffc80566';c.lineWidth=2;c.strokeRect(q[0]-5.5,q[1]-5.5,11,11)}})};
   const panel=(x,y,w,h,warna)=>{c.beginPath();[[x+18,y],[x+w,y],[x+w,y+h-18],[x+w-18,y+h],[x,y+h],[x,y+18]].forEach((q,i)=>c[i?'lineTo':'moveTo'](...q));c.closePath();c.fillStyle='#14110acc';c.fill();c.strokeStyle=warna;c.lineWidth=1.5;c.shadowColor=warna;c.shadowBlur=10;c.stroke();c.shadowBlur=0};
   const bilahDetik=(x,y,w)=>{const d=new Date(),s=d.getSeconds()+d.getMilliseconds()/1000;for(let i=0;i<60;i++){c.fillStyle=i<s?(i%15===14?'#ffc805':'#ffc805'):'#ffffff14';c.fillRect(x+i*w/60,y-(i%5?0:4),w/60-2,i%5?8:16)}};
   // jam analog neon: lingkaran detik dan jarum berwarna RGB seperti jam digital
   const analog=()=>{const{d,tgl}=info(),s=d.getSeconds()+d.getMilliseconds()/1000,m=d.getMinutes()+s/60;
     for(let i=0;i<60;i++){const a=i/60*6.283,x=400+Math.sin(a)*195,y=230-Math.cos(a)*195,w=i<=s?rgb(x,y):'#223';
-      c.fillStyle=c.shadowColor=w;c.shadowBlur=i<=s?14:0;c.beginPath();c.arc(x,y,i%5?4:8,0,7);c.fill()}
-    c.lineCap='round';[[(d.getHours()%12+m/60)/12,100,14],[m/60,150,9],[s/60,180,3]].forEach(([f,r,l])=>{const a=f*6.283,x=400+Math.sin(a)*r,y=230-Math.cos(a)*r;
+      c.fillStyle=c.shadowColor=w;c.shadowBlur=i<=s?14:0;const s2=i%5?7:14;c.fillRect(x-s2/2,y-s2/2,s2,s2)}
+    c.lineCap='butt';[[(d.getHours()%12+m/60)/12,100,14],[m/60,150,9],[s/60,180,3]].forEach(([f,r,l])=>{const a=f*6.283,x=400+Math.sin(a)*r,y=230-Math.cos(a)*r;
       const g=c.createLinearGradient(400,230,x,y);g.addColorStop(0,rgb(400,230));g.addColorStop(1,rgb(x+260,y));
       c.strokeStyle=g;c.shadowColor=rgb(x,y);c.shadowBlur=18;c.lineWidth=l;c.beginPath();c.moveTo(400,230);c.lineTo(x,y);c.stroke()});
-    c.fillStyle='#fff';c.beginPath();c.arc(400,230,9,0,7);c.fill();c.shadowBlur=0;
+    c.fillStyle='#fff';c.fillRect(392,222,16,16);c.shadowBlur=0;
     teks(tgl,400,468,22,rgb(200,460),8)};
   // pertunjukan drone: teknisi lawan Iblis Korslet
   const lukis=document.createElement('canvas');lukis.width=W;lukis.height=H;const q=lukis.getContext('2d',{willReadFrequently:true});
@@ -113,16 +181,16 @@ document.querySelectorAll('[data-layar]').forEach(wadah=>{
     for(const d of drone){d.x+=(d.tx-d.x)*d.k;d.y+=(d.ty-d.y)*d.k;c.fillStyle=d.w;c.globalAlpha=.25;c.fillRect(d.x-3,d.y-3,7,7);c.globalAlpha=1;c.fillRect(d.x-1,d.y-1,3,3)}
     c.globalCompositeOperation='source-over';kota()};
   const gambar=[
-    ()=>{const{jam,detik,tgl}=info(),umur=(Date.now()-mulai)%14000;
+    ()=>{const{tgl}=info(),umur=(Date.now()-mulai)%14000;
       potret();
-      panel(385,78,400,212,'#ffc80588');angka(jam,590,125,12);
+      panel(385,78,400,212,'#ffc80588');angka(590,125,11.8);
       c.textAlign='left';teks('WAKTU SEKARANG',470,104,13,'#ffc805',0);bilahDetik(415,262,340);
       panel(420,310,330,52,'#ffc805');teks(tgl.toUpperCase(),585,343,19,'#fff6d5',14,'#ffc805');
       panel(420,376,330,52,'#ffc805');teks('IHSAN NUR FAWWAZ',585,412,28,kilap(440,730),18,'#ffc805')},
     ()=>{
-      cerita();angka(info().jam,690,14,4.5)},
+      cerita();angka(690,14,5.5)},
     ()=>analog(),
-    ()=>{c.drawImage(kanvas,0,0);const{jam}=info();teks(jam,690,70,56,pelangi(610,770),18,rona());teks('Gambar dengan jarimu',400,460,20,'#888',0)}
+    ()=>{c.drawImage(kanvas,0,0);angka(670,26,6.5);teks('Gambar dengan jarimu',400,460,20,'#888',0)}
   ];
   const posisi=e=>{const r=v.getBoundingClientRect();return{x:(e.clientX-r.left-12)*W/(r.width-24),y:(e.clientY-r.top-12)*H/(r.height-24)}};
   v.onpointerdown=e=>{v.setPointerCapture(e.pointerId);sentuh=posisi(e);if(!pilih){gaya=(gaya+1)%4;mulai=Date.now()}};
