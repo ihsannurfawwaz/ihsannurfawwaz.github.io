@@ -511,3 +511,10 @@ main>section:nth-child(even) .t li::after{background:#f4be00}
 .awas h3{color:#f9f002;margin:0 0 10px}
 .awas .btn{display:block;margin:16px 0 8px}
 .awas .skip{background:none;border:0;color:#aaa;text-decoration:underline;padding:8px;font:inherit}
+
+/* ===== Pameran Smart Jam ===== */
+.pamer{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:64px 16px;text-align:center;background:#07060d;color:#fff}
+.pamer h2{color:#f9f002}
+.pamer [data-layar]{width:100%}
+.pamer .btn{align-self:center}
+.pamer small{opacity:.7}

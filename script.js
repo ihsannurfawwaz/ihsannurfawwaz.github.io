@@ -82,9 +82,6 @@ document.addEventListener('fullscreenchange',()=>t.textContent=document.fullscre
   geser.addEventListener('input',perbarui); perbarui();
 })();
 
-// ===== Tautan ke web Smart Jam =====
-document.querySelector('#proyek .t')?.insertAdjacentHTML('afterend','<p style="margin-top:20px;text-align:center"><a class="btn" href="smartjam.html">Coba web Smart Jam-ku</a></p>');
-
 // ===== Peringatan sebelum melewati game =====
 addEventListener('click',e=>{
   const a=e.target.closest('.lewati'); if(!a) return;
