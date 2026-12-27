@@ -97,13 +97,15 @@ try{Object.assign(S,JSON.parse(sessionStorage.getItem('jam2')))}catch(e){}
 S.play=0;
 const simpan=()=>{try{sessionStorage.setItem('jam2',JSON.stringify(S))}catch(e){}};
 let a0=600, lagu, ac, nada;
+const volume=()=>(document.getElementById('alarmVolume')?.value??7)/30;
 const stop=()=>{if(lagu)lagu.pause();clearInterval(nada);S.play=0};
 const putar=n=>{stop();S.play=1;
   lagu=new Audio('mp3/'+String(n).padStart(4,'0')+'.mp3');
+  lagu.volume=volume();
   lagu.onended=()=>S.play=0;
   lagu.play().catch(()=>{ // file lagu belum diunggah: nada pengganti
     if(!S.play)return; let i=0;
-    nada=setInterval(()=>{try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();g.gain.value=.05;o.type='square';o.frequency.value=[523,659,784,659][i++%4];o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.12)}catch(e){}},250);setTimeout(stop,15000);
+    nada=setInterval(()=>{try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();g.gain.value=volume()**2;o.type='square';o.frequency.value=[523,659,784,659][i++%4];o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.12)}catch(e){}},250);setTimeout(stop,15000);
   });
 };
 const ms=()=>S.base+(S.run?Date.now()-S.at:0);
@@ -151,12 +153,17 @@ window.fetch=(url,opt)=>{
   simpan();
   return Promise.resolve(new Response(typeof d==='string'?d:JSON.stringify(d)));
 };
+addEventListener('input',e=>{if(e.target.id==='alarmVolume'&&lagu)lagu.volume=volume()});
 addEventListener('DOMContentLoaded',()=>{
-  document.body.insertAdjacentHTML('beforeend','<div id="alat"><canvas width="320" height="80"></canvas><label>Sensor A0 <input type="range" max="1023" value="600"></label><button type="button">Sentuh</button><a href="index.html#proyek">Kembali</a></div>');
+  document.body.insertAdjacentHTML('beforeend','<div id="alat"><canvas width="320" height="80"></canvas><label>Sensor A0 <input type="range" max="1023" value="600"></label><button type="button">Sentuh</button><button type="button" id="warna">Warna: Cyberpunk</button><a href="index.html#proyek">Kembali</a></div>');
   const el=document.getElementById('alat'), ctx=el.querySelector('canvas').getContext('2d');
   el.querySelector('input').oninput=e=>a0=+e.target.value;
   el.querySelector('button').onclick=()=>{if(!S.tm)return;S.pour=Date.now()+3000;S.cnt++;simpan()};
   ambilSholat();
+  const TEMA=[['Cyberpunk',[[255,42,109],[185,103,255],[5,217,232],[249,240,2]]],['Synthwave',[[255,110,199],[123,47,247],[0,178,255]]],['Matrix',[[0,255,102],[0,170,90],[180,255,80]]],['Api',[[255,40,0],[255,150,0],[255,230,60]]],['Merah asli',[[255,59,48]]]];
+  let tema=0;
+  const warna=(c,r)=>{const P=TEMA[tema][1],t=((c+r*.8)/22+Date.now()/2600)%P.length,i=t|0,f=t-i,a=P[i],b=P[(i+1)%P.length];return 'rgb('+a.map((v,n)=>v+(b[n]-v)*f|0)+')'};
+  const tw=document.getElementById('warna'); if(tw)tw.onclick=()=>{tema=(tema+1)%TEMA.length;tw.textContent='Warna: '+TEMA[tema][0]};
   let aksi=null, jenis='', seq=null, diam=Date.now(), menit=-1, ganti=0, cekTanah=Date.now(), sensor=[S.soil?1:0,S.lm?1:0,S.tm?1:0], lama=[lampu(),pompa(),false], adzanAt='';
   const antre=[];
   setInterval(()=>{
@@ -198,7 +205,7 @@ addEventListener('DOMContentLoaded',()=>{
       }
     }
     ctx.fillStyle='#050505';ctx.fillRect(0,0,320,80);
-    for(let c=0;c<32;c++)for(let r=0;r<8;r++){ctx.fillStyle=((k[c]||0)>>r)&1?'#ff3b30':'#2a0d0b';ctx.beginPath();ctx.arc(c*10+5,r*10+5,4,0,7);ctx.fill()}
+    for(let c=0;c<32;c++)for(let r=0;r<8;r++){ctx.fillStyle=((k[c]||0)>>r)&1?warna(c,r):'#17101f';ctx.beginPath();ctx.arc(c*10+5,r*10+5,4,0,7);ctx.fill()}
   },90);
 });
 })();
@@ -1060,8 +1067,8 @@ addEventListener('DOMContentLoaded',()=>{
     </div>
     <div class="panel-box" style="margin-bottom: 20px;">
       <h3><svg class="pi"><use href="#i-speaker"/></svg> Kontrol Volume</h3>
-      <div class="input-group"><label>Volume: <span id="volText" style="color:#FFC20E;">20</span></label>
-      <input type="range" id="alarmVolume" min="0" max="30" value="20" oninput="document.getElementById('volText').innerText=this.value" onchange="fetch('/setVolume?val=' + this.value)"></div>
+      <div class="input-group"><label>Volume: <span id="volText" style="color:#FFC20E;">7</span></label>
+      <input type="range" id="alarmVolume" min="0" max="30" value="7" oninput="document.getElementById('volText').innerText=this.value" onchange="fetch('/setVolume?val=' + this.value)"></div>
     </div>
     <button class="btn btn-on" onclick="fetch('/on').then(r=>location.reload())">NYALAKAN LAYAR</button>
     <button class="btn btn-off" onclick="fetch('/off').then(r=>location.reload())">MATIKAN LAYAR</button>

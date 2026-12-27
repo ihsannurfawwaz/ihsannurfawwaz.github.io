@@ -84,3 +84,16 @@ document.addEventListener('fullscreenchange',()=>t.textContent=document.fullscre
 
 // ===== Tautan ke web Smart Jam =====
 document.querySelector('#proyek .t')?.insertAdjacentHTML('afterend','<p style="margin-top:20px;text-align:center"><a class="btn" href="smartjam.html">Coba web Smart Jam-ku</a></p>');
+
+// ===== Peringatan sebelum melewati game =====
+addEventListener('click',e=>{
+  const a=e.target.closest('.lewati'); if(!a) return;
+  e.preventDefault();
+  const game=a.closest('.pesan')?.querySelector('a:not(.lewati)')?.getAttribute('href')||'pcb.html';
+  const d=document.createElement('dialog'); d.className='awas';
+  d.innerHTML='<h3>⚠ PERINGATAN MISI</h3><p>Yakin mau lewati? Kamu akan melewatkan petualangan di Dunia PCB.</p><a class="btn" href="'+game+'">COBA DULU</a><button type="button" class="skip">Tetap lewati</button>';
+  document.body.append(d);
+  d.querySelector('.skip').onclick=()=>{d.close();location.hash='terbuka'};
+  d.onclose=()=>d.remove();
+  d.showModal();
+});

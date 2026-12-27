@@ -504,3 +504,10 @@ main>section:nth-child(even) .t li::after{background:#f4be00}
 
 .hero .slides img{animation-name:fade;animation-duration:12s}
 @media(prefers-reduced-motion:reduce){.hero .slides img{animation:none}}
+
+/* ===== Dialog peringatan ala game ===== */
+.awas{max-width:340px;padding:24px;text-align:center;background:#0d0a16;color:#fff;border:3px solid #05d9e8;box-shadow:0 0 24px #ff2a6d;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.awas::backdrop{background:#000c}
+.awas h3{color:#f9f002;margin:0 0 10px}
+.awas .btn{display:block;margin:16px 0 8px}
+.awas .skip{background:none;border:0;color:#aaa;text-decoration:underline;padding:8px;font:inherit}

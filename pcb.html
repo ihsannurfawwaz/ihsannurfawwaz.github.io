@@ -1054,6 +1054,7 @@ function muatAtos() {
     .catch(err => { atosMuat = null; console.error(err); atosTulis('Model gagal dimuat: ' + (err.message || err)); });
 }
 function atosApi(x, y, z, besar, warna) {
+  warna = ATOS_ELEMEN[atosElemen].w[((warna >> 8) & 255) > 100 ? 1 : 0];
   const c = atosApi.peta || (atosApi.peta = (() => { const k = document.createElement('canvas'); k.width = k.height = 64; const d = k.getContext('2d'), g = d.createRadialGradient(32, 32, 2, 32, 32, 30); g.addColorStop(0, '#fff'); g.addColorStop(.4, '#fffa'); g.addColorStop(1, '#fff0'); d.fillStyle = g; d.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(k); })());
   const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: c, color: warna, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
   m.position.set(x, y, z); scene.add(m);
@@ -1063,10 +1064,8 @@ function atosApi(x, y, z, besar, warna) {
   fxP.push({ m: bungkus, t: 0, umur: .4, gerak: (u, dt) => { m.position.y += dt * 2; m.scale.setScalar(besar * (1 - u * .6)); m.material.opacity = 1 - u; } });
 }
 function atosCincin(r, warna) {
-  const p = P(), m = new THREE.Mesh(new THREE.RingGeometry(.82, 1, 48), nyalaP(warna, .9));
-  m.rotation.x = -Math.PI / 2; m.position.set(p.x, p.y - R + .1, p.z); scene.add(m);
-  fxP.push({ m, t: 0, umur: .5, gerak: u => { m.scale.setScalar(.5 + r * u); m.material.opacity = .9 * (1 - u); } });
-  for (let i = 0; i < 28; i++) { const s = i / 28 * Math.PI * 2; atosApi(p.x + Math.sin(s) * r * .7, p.y - R + .3, p.z + Math.cos(s) * r * .7, 1.3, i % 2 ? 0xff3300 : 0xffaa00); }
+  const p = P();
+    for (let i = 0; i < 28; i++) { const s = i / 28 * Math.PI * 2; atosApi(p.x + Math.sin(s) * r * .7, p.y - R + .3, p.z + Math.cos(s) * r * .7, 1.3, i % 2 ? 0xff3300 : 0xffaa00); }
 }
 function atosKena() {
   const [, gaya, jangkau, dmg] = atosAksi.j, p = P(), a = arah(), kali = atosRage > 0 && atosAksi.j[0] !== 'Rage of the Titans' ? 1.1 : 1, j = jangkau * (1);
@@ -1076,11 +1075,11 @@ function atosKena() {
   const nama = atosAksi.j[0];
   if (nama === 'Pilar Api') atosPilar(p.x + a.x * 4, p.z + a.z * 4);
   if (nama === 'Meteor Titan') for (const t of [-.6, 0, .6]) atosPilar(p.x + Math.sin(hadap + t) * 5, p.z + Math.cos(hadap + t) * 5);
-  if (gaya === 'banting') ledak(p.x + a.x * j * .7, p.z + a.z * j * .7, 2, 0, 0xff5500);
+  if (gaya === 'banting') for (let i = 0; i < 14; i++) atosApi(p.x + a.x * j * .7 + Math.random() - .5, p.y - R + .3, p.z + a.z * j * .7 + Math.random() - .5, 1.4, i % 2 ? 0xff3300 : 0xffaa00);
 }
 function atosPilar(x, z) {
   const tanah = P().y - R;
-  for (const [r, warna, o] of [[1.3, 0xff2200, .45], [.8, 0xff7a00, .65], [.35, 0xfff0c0, .95]]) {
+  for (const [r, warna, o] of ATOS_ELEMEN[atosElemen].w.map((w, i) => [[1.3, .8, .35][i], w, [.45, .65, .95][i]])) {
     const m = new THREE.Mesh(new THREE.CylinderGeometry(r * .7, r, 7, 20, 1, true).translate(0, 3.5, 0), nyalaP(warna, o));
     m.position.set(x, tanah, z); scene.add(m);
     fxP.push({ m, t: 0, umur: .7, gerak: u => { m.scale.set(1 - u * .7, Math.min(1, u * 6), 1 - u * .7); m.rotation.y = u * 6; m.material.opacity = o * (1 - u * u); } });
@@ -1088,43 +1087,120 @@ function atosPilar(x, z) {
   for (let i = 0; i < 22; i++) atosApi(x + (Math.random() - .5) * 2.4, tanah + Math.random() * 5, z + (Math.random() - .5) * 2.4, .7, i % 2 ? 0xff4400 : 0xffcc55);
   percikEmas(x, tanah + .3, z, 24);
 }
-// pita sabit merah-putih yang mengikuti ujung bilah
-function atosPita(b, pangkal, ujung, dt) {
-  const N = 16;
+// ===== elemen bilah: warna jejak [luar, tengah, tepi] dan butirannya =====
+var ATOS_ELEMEN = {
+  chaos: { nama: 'Chaos', w: [0xc41400, 0xff7a00, 0xfff4c8], nyala: 0xff3800, naik: 2, acak: .25 },
+  athena: { nama: 'Athena', w: [0xa86a00, 0xffcc00, 0xfffbd0], nyala: 0xc89000, naik: .6, acak: .2 },
+  ares: { nama: 'Lava Ares', w: [0x5a0000, 0xff2a00, 0xffb000], nyala: 0xaa1000, naik: -4, acak: .35 },
+  zeus: { nama: 'Petir Zeus', w: [0x1630c0, 0x35a8ff, 0xffffff], nyala: 0x2266ff, naik: 0, acak: 1.1 },
+  poseidon: { nama: 'Es Poseidon', w: [0x005a8a, 0x30d8ff, 0xeaffff], nyala: 0x1199cc, naik: -1.5, acak: .45 },
+  hades: { nama: 'Gelap Hades', w: [0x2a0060, 0x9b30ff, 0xf0c8ff], nyala: 0x6a10cc, naik: 3.2, acak: .6 }
+};
+var atosElemen = 'chaos';
+try { if (ATOS_ELEMEN[localStorage.getItem('bilahAtos')]) atosElemen = localStorage.getItem('bilahAtos'); } catch {}
+// ubah hanya piksel merah menyala pada tekstur asli, bagian emas dan cokelat tetap
+function atosWarnaiBilah() {
+  if (!atos || atos.warnaBilah === atosElemen) return;
+  atos.warnaBilah = atosElemen;
+  const e = ATOS_ELEMEN[atosElemen], warna = atosElemen === 'chaos' ? null : [16, 8, 0].map(n => (e.w[1] >> n) & 255);
+  for (const bl of atos.bilah) bl.g.traverse(o => {
+    const m = o.material; if (!m?.map?.image) return;
+    const asal = m.userData.asal ||= m.map, img = asal.image;
+    const c = document.createElement('canvas'), n = document.createElement('canvas'); c.width = n.width = img.width; c.height = n.height = img.height;
+    const x = c.getContext('2d'), y = n.getContext('2d'); x.drawImage(img, 0, 0); y.fillRect(0, 0, n.width, n.height);
+    const d = x.getImageData(0, 0, c.width, c.height), p = d.data, nyala = y.getImageData(0, 0, n.width, n.height), q = nyala.data;
+    for (let i = 0; i < p.length; i += 4) {
+      const r = p[i], g = p[i + 1], b = p[i + 2];
+      if (r <= 85 || g >= r * .42 || b >= r * .42) continue;
+      for (let k = 0; k < 3; k++) { const v = warna ? Math.min(255, warna[k] * Math.min(1, r / 220) + g * .5) : p[i + k]; p[i + k] = q[i + k] = v; }
+    }
+    x.putImageData(d, 0, 0); y.putImageData(nyala, 0, 0);
+    const tekstur = k => { const t = new THREE.CanvasTexture(k); t.flipY = asal.flipY; t.colorSpace = asal.colorSpace; t.wrapS = asal.wrapS; t.wrapT = asal.wrapT; return t; };
+    if (m.map !== asal) m.map.dispose(); m.emissiveMap?.dispose();
+    m.map = tekstur(c);
+    if (m.emissive) { m.emissiveMap = tekstur(n); m.emissive.set(0xffffff); m.emissiveIntensity = .9; }
+    m.needsUpdate = true;
+  });
+}
+function atosMenuElemen(tampil) {
+  let el = document.getElementById('atosElemen');
+  if (!el) {
+    el = document.createElement('div'); el.id = 'atosElemen';
+    el.style.cssText = 'position:fixed;left:6px;top:30%;z-index:20;display:flex;flex-direction:column;gap:5px';
+    for (const [k, v] of Object.entries(ATOS_ELEMEN)) {
+      const t = document.createElement('button'); t.textContent = v.nama; t.dataset.k = k;
+      t.style.cssText = 'font:700 11px system-ui;padding:7px 9px;border-radius:8px;color:#fff;background:#000a;border:2px solid #' + v.w[1].toString(16).padStart(6, '0');
+      t.onclick = () => { atosElemen = k; try { localStorage.setItem('bilahAtos', k); } catch {} };
+      el.append(t);
+    }
+    el.insertAdjacentHTML('afterbegin', '<b style="color:#fff;font:700 11px system-ui;text-shadow:0 1px 3px #000">Jalur bilah</b>');
+    document.body.append(el);
+  }
+  el.style.display = tampil ? 'flex' : 'none';
+  if (tampil) for (const t of el.querySelectorAll('button')) t.style.outline = t.dataset.k === atosElemen ? '3px solid #fff' : 'none';
+}
+// butiran sesuai elemen: api naik, lava menetes, petir menyambar, es berkeping, asap gelap membubung
+function atosPercik(v) {
+  const e = ATOS_ELEMEN[atosElemen], zeus = atosElemen === 'zeus', es = atosElemen === 'poseidon';
+  const geo = zeus ? new THREE.BoxGeometry(.035, .035, .7) : es ? new THREE.OctahedronGeometry(.11) : new THREE.TetrahedronGeometry(atosElemen === 'hades' ? .2 : .09);
+  const m = new THREE.Mesh(geo, nyalaP(e.w[Math.random() < .25 ? 2 : 1], .9));
+  m.position.copy(v).add(new THREE.Vector3(Math.random() - .5, Math.random() - .5, Math.random() - .5).multiplyScalar(e.acak));
+  m.rotation.set(Math.random() * 6, Math.random() * 6, 0); scene.add(m);
+  const vx = (Math.random() - .5) * 2, vz = (Math.random() - .5) * 2;
+  fxP.push({ m, t: 0, umur: zeus ? .12 : .5, gerak: (u, dt) => { m.position.x += vx * dt; m.position.y += e.naik * dt; m.position.z += vz * dt; m.rotation.x += dt * 8; m.material.opacity = .9 * (1 - u); m.scale.setScalar(atosElemen === 'hades' ? 1 + u * 2 : 1 - u * .5); } });
+}
+// kipas jejak lebar dan halus seperti bilah tingkat maksimum
+function atosPita(b, pusat, ujung, dt) {
+  const N = 48, LAJUR = 5, UMUR = .34;
   if (!b.pita) {
     const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 9), 3));
-    geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(N * 9), 3));
+    geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * LAJUR * 3), 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(N * LAJUR * 3), 3));
     const idx = [];
-    for (let i = 0; i < N - 1; i++) for (let k = 0; k < 2; k++) { const v = i * 3 + k; idx.push(v, v + 3, v + 4, v, v + 4, v + 1); }
+    for (let i = 0; i < N - 1; i++) for (let k = 0; k < LAJUR - 1; k++) { const v = i * LAJUR + k; idx.push(v, v + LAJUR, v + LAJUR + 1, v, v + LAJUR + 1, v + 1); }
     geo.setIndex(idx);
     b.pita = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }));
     b.pita.frustumCulled = false; scene.add(b.pita); b.titik = [];
   }
   b.titik.forEach(t => t.umur += dt);
-  if (ujung) b.titik.unshift({ a: pangkal, b: ujung, umur: 0 });
-  b.titik = b.titik.filter(t => t.umur < .2).slice(0, N);
+  if (ujung) {
+    b.titik.unshift({ a: ujung.clone().lerp(pusat, .6), b: ujung, umur: 0 });
+    for (let i = 0; i < 3; i++) atosPercik(ujung.clone().lerp(pusat, Math.random() * .4));
+  }
+  b.titik = b.titik.filter(t => t.umur < UMUR).slice(0, 20);
   b.pita.visible = b.titik.length > 1;
   if (!b.pita.visible) return;
-  const { position: pos, color: war } = b.pita.geometry.attributes, c = new THREE.Color();
-  for (let i = 0; i < N; i++) {
-    const t = b.titik[Math.min(i, b.titik.length - 1)], pudar = Math.max(0, 1 - t.umur / .2);
-    [t.a, t.a.clone().lerp(t.b, .7), t.b].forEach((v, k) => {
-      pos.setXYZ(i * 3 + k, v.x, v.y, v.z);
-      c.set([0x991000, atosRage > 0 ? 0xff5a00 : 0xff2a10, 0xfff2d0][k]).multiplyScalar(pudar);
-      war.setXYZ(i * 3 + k, c.r, c.g, c.b);
+  const { position: pos, color: war } = b.pita.geometry.attributes, c = new THREE.Color(), e = ATOS_ELEMEN[atosElemen], T = b.titik, waktu = performance.now() / 60;
+  // lengkungan dihaluskan (Catmull-Rom) supaya tidak patah-patah
+  const halus = (sisi, x) => { const i = Math.min(T.length - 2, Math.floor(x)), f = x - i, p0 = T[Math.max(0, i - 1)][sisi], p1 = T[i][sisi], p2 = T[i + 1][sisi], p3 = T[Math.min(T.length - 1, i + 2)][sisi];
+    const h = k => .5 * (2 * p1[k] + (p2[k] - p0[k]) * f + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * f * f + (3 * p1[k] - p0[k] - 3 * p2[k] + p3[k]) * f * f * f);
+    return new THREE.Vector3(h('x'), h('y'), h('z')); };
+  for (let n = 0; n < N; n++) {
+    const x = n / (N - 1) * (T.length - 1), a = halus('a', x), z = halus('b', x), i = Math.min(T.length - 2, Math.floor(x));
+    const umur = T[i].umur + (T[i + 1].umur - T[i].umur) * (x - i), pudar = Math.max(0, 1 - umur / UMUR), kedip = .78 + .22 * Math.sin(n * 1.7 - waktu);
+    [0, .35, .7, .93, 1.07].forEach((q, k) => {
+      const v = a.clone().lerp(z, q); pos.setXYZ(n * LAJUR + k, v.x, v.y, v.z);
+      c.set(e.w[[0, 0, 1, 2, 0][k]]).multiplyScalar(pudar * [0, .55 * kedip, .95, 1.25, 0][k]);
+      war.setXYZ(n * LAJUR + k, c.r, c.g, c.b);
     });
   }
   pos.needsUpdate = war.needsUpdate = true;
 }
 function atosPakai(n, sudut) {
   if (!atos || !menu.hidden || !gacha.hidden || cd[n] > 0) return;
+  if (n === 2) {
+    if (atosAksi && atosAksi.j[0] === 'Rage of the Titans') return;
+    if (sudut !== undefined) hadap = sudut;
+    tokoh.rotation.y = hadap; cd[2] = .75; kebal = Math.max(kebal, .6); atosCombo = ''; atosJeda = 0;
+    atosAksi = { j: ['Guling', 'guling', 0, 0, .72], t: 0, kena: true, lalu: 0, pegang: atos.siaga > 0, awal: atos.hunus || 0, arah: hadap };
+    atosBunyi('boc0'); return;
+  }
   if (n === 3) {
     atosRage = 8; cd[3] = JEDA[3]; atosCombo = '';
-    atosAksi = { j: ['Rage of the Titans', 'putar', 6, 25, 1.2], t: 0, kena: false };
+    atosAksi = null;
     atosBunyi('ulti'); atosTulis('RAGE OF THE TITANS'); return;
   }
-  if (atosAksi && atosAksi.t < atosAksi.j[4] * .6) { atosAksi.antre = n; return; } // simpan input biar combo mulus
+  if (atosAksi && atosAksi.t < atosAksi.j[4] * .6) { atosAksi.antre = n; atosAksi.arahAntre = sudut; return; } // simpan input biar combo mulus
   const tombol = n ? 'S' : 'K';
   atosCombo = atosJeda > 0 && ATOS_JURUS[atosCombo + tombol] ? atosCombo + tombol : tombol;
   const j = ATOS_JURUS[atosCombo];
@@ -1132,7 +1208,7 @@ function atosPakai(n, sudut) {
   if (sudut !== undefined) hadap = sudut;
   else for (const e of musuh) { const dx = e.m.position.x - P().x, dz = e.m.position.z - P().z, d = Math.hypot(dx, dz); if (d < min) { min = d; hadap = Math.atan2(dx, dz); } }
   tokoh.rotation.y = hadap; atosSisi = -atosSisi;
-  atosAksi = { j, t: 0, kena: false }; atosJeda = j[4] + .7;
+  atosAksi = { j, t: 0, kena: false, arah: hadap }; atosJeda = j[4] + .7;
   atosBunyi(n ? 'berat' : atosCombo === 'KKKKK' || atosCombo === 'KS' ? 'slash' : 'boc' + (atosUrutBoc++ % 4)); atosTulis(atosCombo.replace(/K/g, '□').replace(/S/g, '△') + '  ' + j[0]);
 }
 function atosTulis(t) {
@@ -1166,9 +1242,14 @@ function atosHadap(arah, lengkung) {
   x.normalize();
   return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, new THREE.Vector3().crossVectors(x, y)));
 }
+var atosBidik = null;
 function atosUpdate(dt) {
+  if (atosBidik?.g) atosBidik.g.position.set(P().x, P().y - R + .12, P().z);
+  // arah serangan dikunci sampai gerakannya selesai, tidak tertimpa joystick jalan
+  if (atosAksi && atosAksi.arah !== undefined && pilihan.karakter === 'atos') { hadap = atosAksi.arah; tokoh.rotation.y = hadap; }
   const aktif = pilihan.karakter === 'atos';
-  const sk2 = document.querySelector('.sk.s2'); if (sk2) sk2.style.display = aktif ? 'none' : '';
+  atosMenuElemen(aktif && !menu.hidden);
+  const sk2 = document.querySelector('.sk.s2'); if (sk2) sk2.style.display = '';
   let sc = document.getElementById('atosSumber');
   if (!sc) { sc = document.createElement('div'); sc.id = 'atosSumber'; sc.style.cssText = 'position:fixed;left:4px;right:4px;bottom:1px;z-index:6;pointer-events:none;text-align:center;font:8px system-ui;color:#fffa'; sc.textContent = ATOS_SUMBER; document.body.appendChild(sc); }
   sc.style.display = aktif ? '' : 'none';
@@ -1185,10 +1266,29 @@ function atosUpdate(dt) {
   }
   atos.siaga = atosAksi ? 4 : (atos.siaga || 0) - dt; // detik sebelum bilah disimpan lagi
   atos.hunus = Math.max(0, Math.min(1, (atos.hunus || 0) + (atos.siaga > 0 ? dt * 5 : -dt * 1.5)));
+  if (atosAksi && atosAksi.j[1] === 'guling') {
+    atos.hunus = atosAksi.awal * Math.max(0, 1 - atosAksi.t / .12);
+    atos.siaga = atosAksi.pegang ? 4 : 0;
+  }
   const h01 = atos.hunus, pindah = h01 * h01 * (3 - 2 * h01);
   const s = Math.sin(Math.PI * u), B = atos.badan, rk = atos.rangka, V = (x, y, z) => new THREE.Vector3(x, y, z);
   B.rotation.set(0, gaya === 'putar' && !ulti ? u * Math.PI * 4 : 0, 0);
-  B.position.y = !ulti && (gaya === 'banting' || gaya === 'putar') ? s * .7 : 0;
+  B.position.y = 0;
+  // selangkah kecil ke depan saat bilah dijatuhkan, supaya terasa berbobot
+  if (gaya === 'banting' && atosCombo.endsWith('S')) {
+    const k = Math.min(1, Math.max(0, (u - .35) / .25)), maju = .7 * k * k * (3 - 2 * k), d = maju - (atosAksi.lalu || 0); atosAksi.lalu = maju;
+    geser(Math.sin(hadap) * d, Math.cos(hadap) * d);
+  }
+  atos.z0 ??= B.position.z; B.position.z = atos.z0;
+  if (gaya === 'guling') {
+    const r = Math.min(1, Math.max(0, (atosAksi.t - .14) / .58)), sr = Math.sin(Math.PI * r);
+    const maju = 6.5 * (r * r * (3 - 2 * r)), d = maju - atosAksi.lalu; atosAksi.lalu = maju;
+    geser(Math.sin(hadap) * d, Math.cos(hadap) * d);
+    const sudutPutar = Math.PI * 2 * r, c = atos.tinggiPinggul || 1;
+    B.rotation.x = sudutPutar;
+    B.position.y = c * (1 - Math.cos(sudutPutar)) - c * .45 * sr;
+    B.position.z = atos.z0 - c * Math.sin(sudutPutar);
+  }
   const p = P(), jarak = atos.lama ? Math.hypot(p.x - atos.lama.x, p.z - atos.lama.z) : 0; atos.lama = { x: p.x, z: p.z };
   const lari = !gaya && menu.hidden && jarak / Math.max(dt, .001) > .8;
   atos.fase = (atos.fase || 0) + (lari ? dt * 11 : dt * 2.2);
@@ -1206,6 +1306,9 @@ function atosUpdate(dt) {
   if (ulti) { condong = -.45 * s; jongkok = -.4 * s; pilin = Math.sin(u * 60) * .04; }
   for (const [b, q] of rk.semua) b.quaternion.copy(q);
   rk.pinggul.position.copy(rk.asal);
+  const gulung = gaya === 'guling' ? Math.sin(Math.PI * Math.min(1, Math.max(0, (atosAksi.t - .14) / .58))) : 0;
+  if (gaya === 'guling') { condong = 1.3 * gulung; jongkok = -.2 * gulung; }
+  else { B.updateWorldMatrix(true, true); atos.tinggiPinggul = B.worldToLocal(rk.pinggul.getWorldPosition(V(0, 0, 0))).y * B.scale.y; }
   const h = rk.pinggul.getWorldPosition(V(0, 0, 0)); h.y += jongkok;
   rk.pinggul.position.copy(rk.pinggul.parent.worldToLocal(h));
   const qb = B.getWorldQuaternion(new THREE.Quaternion());
@@ -1215,7 +1318,7 @@ function atosUpdate(dt) {
   const halus = Math.min(1, dt * 20);
   for (const bl of atos.bilah) {
     const { g, rantai, sisi } = bl, t = rk.sisi[sisi];
-    const ikut = gaya && !ulti && (gaya !== 'sapu' || sisi === atosSisi);
+    const ikut = gaya && gaya !== 'guling' && !ulti && (gaya !== 'sapu' || sisi === atosSisi);
     let target = null;
     if (ikut) {
       let sudut = sisi * .25, r = .6 + s * jangkau * .85, y = 1.2;
@@ -1240,7 +1343,7 @@ function atosUpdate(dt) {
       atos.hunus = Math.max(atos.hunus, Math.min(1, u / .12));
     }
     // tangan menjangkau ke belakang bahu saat mengambil atau menyimpan bilah
-    if (!gaya && h01 > 0 && h01 < 1) {
+    if ((!gaya || gaya === 'guling' && atosAksi.t < .14) && h01 > 0 && h01 < 1) {
       const lewat = (awal, titik) => { const k = [[0, awal], ...titik, [1, awal]], i = k.findIndex((x, n) => n && h01 <= x[0]); return k[i - 1][1].clone().normalize().lerp(k[i][1].clone().normalize(), (h01 - k[i - 1][0]) / (k[i][0] - k[i - 1][0])); };
       la = lewat(la, [[.12, V(sisi, -.1, 0)], [.25, V(sisi * .55, .6, -.3)], [.55, V(sisi * .5, .85, .1)], [.78, V(sisi * .45, .1, .9)]]);
       lb = lewat(lb, [[.12, V(sisi * .8, .1, -.1)], [.25, V(sisi * .1, .5, -.85)], [.55, V(sisi * .15, 1, 0)], [.78, V(sisi * .2, .45, .9)]]);
@@ -1251,6 +1354,7 @@ function atosUpdate(dt) {
     const depan = sisi === atosSisi;
     let pa = V(sisi * .18, -1, 0), lu = V(sisi * .04, -1, -.04);
     if (lari) { const a = Math.sin(f) * sisi; pa = V(sisi * .08, -.8, a * .75); lu = V(0, -.75, a * .35 - Math.max(0, Math.cos(f) * sisi) * .9); }
+    else if (gaya === 'guling') { pa = pa.lerp(V(sisi * .25, -.2, 1), gulung); lu = lu.lerp(V(0, -.6, -.8), gulung); }
     else if (gaya) { const k = Math.min(1, s * 1.6); pa = pa.lerp(depan ? V(sisi * .3, -.65, .75) : V(sisi * .3, -.8, -.6), k); lu = lu.lerp(depan ? V(0, -1, -.1) : V(0, -.75, -.6), k); }
     if (ulti || gaya === 'putar') { pa = V(sisi * .55, -.75, .2); lu = V(sisi * .1, -1, -.25); }
     if (udara || B.position.y > .3) { pa = V(sisi * .2, -.5, depan ? .85 : .25); lu = V(0, -.6, -.8); }
@@ -1283,13 +1387,14 @@ function atosUpdate(dt) {
     if (target) {
       const w = atos.wadah.localToWorld(pos.clone().addScaledVector(arahB, .8));
       atosApi(w.x, w.y, w.z, atosRage > 0 ? 1.4 : .6, atosRage > 0 ? 0xff2a00 : 0xff8800);
-      atosPita(bl, atos.wadah.localToWorld(pos.clone().addScaledVector(arahB, -.6)), atos.wadah.localToWorld(pos.clone().addScaledVector(arahB, 1.15)), dt);
+      atosPita(bl, atos.wadah.localToWorld(new THREE.Vector3(0, 1.4, 0)), atos.wadah.localToWorld(pos.clone().addScaledVector(arahB, 1.15)), dt);
     } else atosPita(bl, null, null, dt);
   }
   const nyala = atosRage > 0 ? .55 + .25 * Math.sin(performance.now() / 80) : 0;
-  atos.kulit.forEach(m => { m.emissive.set(0xff3800); m.emissiveIntensity = nyala; });
+  atos.kulit.forEach(m => { if (m.userData.asal || m.emissiveMap) return; m.emissive.set(ATOS_ELEMEN[atosElemen].nyala); m.emissiveIntensity = nyala; });
+  atosWarnaiBilah();
   if (atosRage > 0) for (let i = 0; i < 2; i++) atosApi(p.x + (Math.random() - .5) * 1.3, p.y - R + Math.random() * 2.2, p.z + (Math.random() - .5) * 1.3, .9, i ? 0xff2200 : 0xff9900);
-  if (atosAksi && u === 1) { const n = atosAksi.antre; atosAksi = null; if (n !== undefined) atosPakai(n); }
+  if (atosAksi && u === 1) { const n = atosAksi.antre, arahnya = atosAksi.arahAntre; atosAksi = null; if (n !== undefined) atosPakai(n, arahnya); }
 }
 let pendekar = null, pendekarMuat = null;
 function muatPendekar() {
@@ -1763,6 +1868,7 @@ function lompatKe(x, z) {
     const perlu = alas(dari.x + (x - dari.x) * t, dari.z + (z - dari.z) * t) + R - (dari.y + (ke.y - dari.y) * t);
     puncak = Math.max(puncak, (perlu + .3) / Math.sin(Math.PI * t));
   }
+  if (pilihan.karakter === 'atos' && atosAksi && atosAksi.j[1] !== 'guling' && atosCombo.endsWith('S')) return;
   lompat = { dari, ke, t: 0, puncak: Math.min(puncak, 14) };
 }
 // Spasi / klik 2x: naik ke komponen terdekat, kalau tidak ada lompat di tempat
@@ -1877,6 +1983,9 @@ renderer.setAnimationLoop(() => {
   [dx, dz] = keDunia(dx, dz);
   if (!gacha.hidden) return renderer.render(scene, camera);
 
+  // hantaman segitiga: kaki menapak, joystick tidak menggeser badan
+  const menghantam = pilihan.karakter === 'atos' && atosAksi && atosAksi.j[1] !== 'guling' && atosCombo.endsWith('S');
+  if (menghantam) { dx = dz = 0; tujuan = null; }
   // jalan berlaku di tanah maupun di udara
   if (dx || dz) {
     tujuan = null;
@@ -2067,17 +2176,20 @@ const JURUS = {
   mecha: [['Tinju Baja', () => sekitar(3, 34, 0xff1a12)], ['Hantam Tanah', () => sekitar(5, 35, 0x8d949c, 1.5)], ['Booster', () => { dash(8, 25, 0x55eeff); sekitar(3, 30, 0x55eeff); }],
     ['Meriam Inti', () => [0, .1, .2, .3, .4].forEach(t => nanti(t, () => tembak(hadap, 40, 0x55eeff, 1.2, true)))]],
   pendekar: [['Tebas Lurus', () => { if (gaya2?.nama === 'pSilang') tebasSilang(4.1, 1.05, 48); else tebasDepan(3.6, 1.25, 30); }], ['Sabet Mendatar', () => tebasDepan(7.8, 2.0, 58, 0xffc34a)], ['Sliding Sabet', () => meluncur(7, 62)], ['X-ecution', () => ultiX(110)]],
-  atos: [['□'], ['△'], [''], ['ULTI']],
+  atos: [['□'], ['△'], ['Guling'], ['ULTI']],
   vader: [['Serang', () => vSerang()], ['Demonic Grip', () => vGrip()], ['Meteoric Sword', () => vTusuk()], ['Eternal Evil', () => vAbadi(true)]]
 };
 const tombolSk = [[18, 24, 'J'], [96, 18, 'K'], [82, 92, 'L'], [10, 108, 'U']].map(([r, b, huruf], n) => {
   const el = document.createElement('button'); el.className = 'sk';
   el.classList.add('s' + n);
   el.style.cssText = `right:${r}px;bottom:${b}px` + (n ? '' : ';width:68px;height:68px');
-  el.onpointerdown = e => { e.preventDefault(); el.setPointerCapture(e.pointerId); if (pilihan.karakter === 'atos') return pakai(n); if (!n) serangTahan = { id: e.pointerId, x: e.clientX, y: e.clientY, t: 0, kena: false, g: null }; else mulaiBidik(n, e); };
-  el.onpointermove = e => n ? geserBidik(e) : geserSerang(e);
-  el.onpointerup = e => n ? selesaiBidik(e, true) : lepasSerang(e, true);
-  el.onpointercancel = e => n ? selesaiBidik(e, false) : lepasSerang(e, false);
+  el.onpointerdown = e => { e.preventDefault(); el.setPointerCapture(e.pointerId); if (pilihan.karakter === 'atos') { if (n > 1) return pakai(n); el.arah = atosBidik = { x: e.clientX, y: e.clientY }; return; } if (!n) serangTahan = { id: e.pointerId, x: e.clientX, y: e.clientY, t: 0, kena: false, g: null }; else mulaiBidik(n, e); };
+  el.onpointermove = e => {
+    const a = el.arah; if (!a) return n ? geserBidik(e) : geserSerang(e);
+    if (Math.hypot(e.clientX - a.x, e.clientY - a.y) > 14) { a.sudut = Math.atan2(e.clientX - a.x, e.clientY - a.y) + kamYaw; a.g ||= hologram(['garis', 4.5, .9]); atosBidik = a; if (!atosAksi) { hadap = a.sudut; tokoh.rotation.y = hadap; } }
+  };
+  el.onpointerup = e => { const a = el.arah; if (a) { el.arah = null; atosBidik = null; if (a.g) buang(a.g); return pakai(n, a.sudut === undefined ? undefined : kunciArah(true, a.sudut, 8)); } n ? selesaiBidik(e, true) : lepasSerang(e, true); };
+  el.onpointercancel = e => { if (el.arah?.g) buang(el.arah.g); el.arah = atosBidik = null; n ? selesaiBidik(e, false) : lepasSerang(e, false); };
   document.body.appendChild(el);
   addEventListener('keydown', e => { if (e.code === 'Key' + huruf && !e.repeat) pakai(n); });
   return el;
@@ -2148,7 +2260,7 @@ function selesaiBidik(e, lepaskan) {
 // serangan dasar: ketuk = otomatis ke musuh, geser = ke arah jari, tahan = serang terus
 let serangTahan = null;
 // sesuai jarak pukul asli; yang menembak cukup penunjuk arah pendek
-const JANGKAUAN = { vader: ['garis', 3.6, 2], ksatria: ['lingkar', 2.6], teknisi: ['lingkar', 2.4], mecha: ['lingkar', 3],
+const JANGKAUAN = { pendekar: ['garis', 3.6, 2.4], vader: ['garis', 3.6, 2], ksatria: ['lingkar', 2.6], teknisi: ['lingkar', 2.4], mecha: ['lingkar', 3],
   mahasiswa: ['garis', 4, .5], penyihir: ['garis', 4, .5], robot: ['garis', 4, .5] };
 function geserSerang(e) {
   const a = serangTahan;
@@ -2163,6 +2275,10 @@ function lepasSerang(e, serang) {
   if (serang && !a.kena) pakai(0, kunciArah(a.sudut !== undefined, a.sudut, JARAK_DASAR()));
 }
 function gerakSerang(dt) {
+  if (atosBidik) {
+    if (pilihan.karakter !== 'atos' || !gacha.hidden || !menu.hidden) { if (atosBidik.g) buang(atosBidik.g); atosBidik = null; }
+    else { const t = cariIncar(atosBidik.sudut ?? null, 8); tandai(t); if (atosBidik.g) atosBidik.g.rotation.y = t ? t.a : atosBidik.sudut; }
+  }
   const a = serangTahan;
   if (!a) return;
   if (!gacha.hidden || !menu.hidden) return lepasSerang(null, false);
@@ -2187,7 +2303,7 @@ function cariIncar(sudut, jangkau) {
   }
   return pilih;
 }
-const JARAK_DASAR = () => ({ vader: 3.6, ksatria: 2.6, teknisi: 2.4, mecha: 3 })[pilihan.karakter] || 16;
+const JARAK_DASAR = () => ({ pendekar: 3.6, vader: 3.6, ksatria: 2.6, teknisi: 2.4, mecha: 3 })[pilihan.karakter] || 16;
 function tandai(t) {
   if (!t) return;
   const { e } = t, b = e.b, besar = e.markas;
@@ -2807,11 +2923,94 @@ const ANIM = {
   mahasiswa: ['tembak', 'lempar', 'lari', 'langit'], ksatria: ['tebas', 'putar', 'tusuk', 'langit'], penyihir: ['tembak', 'angkat', 'lari', 'langit'],
   robot: ['tembak', 'bebas', 'lari', 'putar'], teknisi: ['tebas', 'lempar', 'lari', 'bebas'], mecha: ['tinju', 'hantam', 'lari', 'meriam'], vader: ['vTebas1', 'vGenggam', 'vTusuk', 'vAbadi']
 };
+// ====== JURUS BARU: mahasiswa, ksatria, penyihir, robot, teknisi, mecha ======
+{
+const fxB = (m, umur, gerak) => { scene.add(m); fxP.push({ m, t: 0, umur, gerak }); return m; };
+const lantai = () => P().y - R;
+const depan = (j, s = 0) => { const a = arah(); return { x: P().x + a.x * j + a.z * s, z: P().z + a.z * j - a.x * s }; };
+const sasaran = (n, jarak = 5) => Array.from({ length: n }, (_, i) => { const e = musuh[i]; return e ? { x: e.m.position.x, z: e.m.position.z } : depan(jarak + (i % 3) * 1.5, (i - (n - 1) / 2) * 2); });
+const serpih = (x, y, z, warna, n = 16, laju = 7) => {
+  const g = new THREE.Group();
+  for (let i = 0; i < n; i++) { const s = new THREE.Mesh(new THREE.BoxGeometry(.09, .09, .3), nyalaP(i % 4 ? warna : 0xffffff));
+    s.position.set(x, y, z); s.userData.v = new THREE.Vector3(Math.random() - .5, Math.random() * .7, Math.random() - .5).normalize().multiplyScalar(laju * (.5 + Math.random())); g.add(s); }
+  fxB(g, .45, (u, dt) => g.children.forEach(s => { s.position.addScaledVector(s.userData.v, dt); s.userData.v.y -= 16 * dt; s.rotation.x += dt * 9; s.material.opacity = 1 - u; }));
+};
+const cincin = (x, z, r, warna, umur = .5) => {
+  const m = new THREE.Mesh(new THREE.RingGeometry(.7, 1, 48).rotateX(-Math.PI / 2), nyalaP(warna));
+  m.position.set(x, lantai() + .08, z); fxB(m, umur, u => { m.scale.setScalar(.2 + r * (1 - (1 - u) ** 3)); m.material.opacity = 1 - u; });
+};
+const tiang = (x, z, warna, tebal = .5, tinggi = 6) => {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(tebal, tebal, tinggi, 12, 1, true), nyalaP(warna, .7));
+  m.position.set(x, lantai() + tinggi / 2, z); fxB(m, .45, u => { m.scale.x = m.scale.z = 1 - u; m.material.opacity = .7 * (1 - u); });
+};
+const boom = (x, z, r, d, warna, beku = 0) => { ledak(x, z, r, d, warna, beku); cincin(x, z, r, warna); serpih(x, lantai() + .5, z, warna, 18); tiang(x, z, warna, r * .18, 3); };
+const petir = (x, z, warna) => {
+  const g = new THREE.Group(); let p = new THREE.Vector3(x, lantai() + 9, z);
+  for (let i = 1; i <= 7; i++) { const q = new THREE.Vector3(x + (i < 7 ? Math.random() - .5 : 0) * 1.3, lantai() + 9 * (1 - i / 7), z + (i < 7 ? Math.random() - .5 : 0) * 1.3);
+    const m = new THREE.Mesh(new THREE.BoxGeometry(.14, .14, p.distanceTo(q)), nyalaP(i % 2 ? warna : 0xffffff)); m.position.copy(p).add(q).multiplyScalar(.5); m.lookAt(q); g.add(m); p = q; }
+  fxB(g, .3, u => g.children.forEach(m => m.material.opacity = u % .34 < .22 ? 1 - u : .15));
+};
+const meteor = (x, z, warna, d) => {
+  const m = new THREE.Mesh(new THREE.IcosahedronGeometry(.55), nyalaP(warna));
+  fxB(m, .55, u => { m.position.set(x - 3 * (1 - u), lantai() + 10 * (1 - u * u), z); m.rotation.x += .3; if (Math.random() < .6) serpih(m.position.x, m.position.y, m.position.z, 0xffaa22, 2, 2); });
+  nanti(.55, () => boom(x, z, 3, d, warna));
+};
+const peluru3 = (sudut, d, warna, besar = .25, tembus = false) => {
+  tembak(sudut, d, warna, besar, tembus); const p = depan(.9);
+  serpih(p.x, P().y + .5, p.z, warna, 7, 4);
+};
+const tebas = (r, d, warna, balik = 1, miring = .25) => { sabitTebas(r, miring * balik, balik, warna); diDepan(r + .6, r * .7).forEach(e => pukul(e, d, .15, .15)); const p = depan(r * .7); serpih(p.x, P().y + .4, p.z, warna, 10); };
+const luncur = (jarak, d, warna, umur = .32) => {
+  const a = arah(), kena = new Set(); let lalu = 0; kebal = Math.max(kebal, .7); cincin(P().x, P().z, 1.6, warna, .3);
+  fxB(new THREE.Group(), umur, u => { const s = jarak * (1 - (1 - u) ** 3); geser(a.x * (s - lalu), a.z * (s - lalu)); lalu = s;
+    serpih(P().x, P().y, P().z, warna, 3, 2.5);
+    if (d) for (const e of musuh) if (!kena.has(e) && Math.hypot(e.m.position.x - P().x, e.m.position.z - P().z) < 1.7) { kena.add(e); pukul(e, d, .5, .3); } });
+};
+const isi = (warna, lama) => { for (let t = 0; t < lama; t += .12) nanti(t, () => { cincin(P().x, P().z, 2 - t, warna, .25); serpih(P().x, lantai() + .2, P().z, warna, 4, 3); }); };
+
+// gerakan: ancang-ancang, pukulan, tahan, lalu kembali
+Object.assign(GERAK, {
+  bidik: [.42, .4, G(.25, { Kx: -1.3, Ke: -.8, Bx: -1.2, Be: -.9, putar: -.2, kaki: .3 }), G(.4, { Kx: -1.6, Ke: 0, Bx: -1.4, Bz: .4, Be: -.6, condong: .08, kaki: .4 }), G(.55, { Kx: -1.95, Ke: -.3, Bx: -1.6, Bz: .4, Be: -.7, condong: -.15, kaki: .4 }), G(.75, { Kx: -1.55, Bx: -1.3, Bz: .35, Be: -.7, kaki: .35 })],
+  lontar: [.6, .55, G(.3, { Kx: -2.8, Ke: -1.7, Bx: -1.4, Be: -.2, putar: -.7, condong: -.25, y: -.08, kaki: .5 }), G(.55, { Kx: -1.3, Ke: 0, Bx: .5, putar: .4, condong: .35, y: -.12, kaki: .6 }), G(.75, { Kx: -.4, Bx: .6, putar: .6, condong: .4, kaki: .5 })],
+  ayun: [.5, .48, G(.3, { Kx: -2.8, Kz: .6, Ke: -1.1, Bx: -.6, Bz: -.5, putar: -.75, condong: -.15, kaki: .5 }), G(.5, { Kx: -1, Kz: -.5, Ke: 0, Bx: .4, putar: .5, condong: .3, y: -.18, kaki: .7 }), G(.72, { Kx: -.4, Kz: -.7, Bx: .5, putar: .75, condong: .25, y: -.15, kaki: .6 })],
+  rapal: [.8, .6, G(.3, { Kx: -.8, Ke: -1.9, Bx: -.8, Be: -1.9, condong: .2, y: -.2, kaki: .4 }), G(.6, { Kx: -2.8, Kz: .4, Ke: 0, Bx: -2.8, Bz: -.4, Be: 0, condong: -.22, y: .35 }), G(.82, { Kx: -2.7, Kz: .5, Bx: -2.7, Bz: -.5, condong: -.18, y: .3 })]
+});
+Object.assign(ANIM, { mahasiswa: ['bidik', 'lontar', 'lari', 'rapal'], ksatria: ['ayun', 'putar', 'tusuk', 'hantam'], penyihir: ['bidik', 'rapal', 'lari', 'langit'],
+  robot: ['bidik', 'bebas', 'lari', 'putar'], teknisi: ['ayun', 'lontar', 'lari', 'rapal'], mecha: ['tinju', 'hantam', 'lari', 'meriam'] });
+const pasang = (k, ...f) => f.forEach((fn, i) => JURUS[k][i][1] = fn);
+let ayunan = 1;
+
+pasang('mahasiswa', () => peluru3(hadap, 20, 0xff5a2a),
+  () => [-.3, 0, .3].forEach(s => peluru3(hadap + s, 30, 0x33ddff, .34)),
+  () => luncur(6, 0, 0xffd34e),
+  () => { isi(0xff4422, .4); [0, .3, .6].forEach((t, i) => nanti(t + .1, () => boom(P().x, P().z, 4 + i * 2, 35, 0xff5a2a))); });
+pasang('ksatria', () => { ayunan = -ayunan; tebas(2.8, 30, 0xbfe3ff, ayunan); },
+  () => [0, .2, .4].forEach((t, i) => nanti(t, () => { sabitTebas(4, .1, i % 2 ? -1 : 1, 0x55aaff, 0); ledak(P().x, P().z, 4, 25, 0x55aaff); })),
+  () => { luncur(7, 30, 0xf2c94c); nanti(.3, () => tebas(3.2, 0, 0xf2c94c)); },
+  () => { boom(P().x, P().z, 9, 100, 0xf2c94c); for (let i = 0; i < 8; i++) nanti(i * .05, () => { const s = i / 8 * Math.PI * 2; tiang(P().x + Math.sin(s) * 4, P().z + Math.cos(s) * 4, 0xf2c94c); }); hp = Math.min(100, hp + 40); });
+pasang('penyihir', () => { peluru3(hadap, 24, 0x55eeff, .4); cincin(P().x, P().z, 1.4, 0x55eeff, .3); },
+  () => sasaran(3).forEach((s, i) => nanti(i * .1, () => { petir(s.x, s.z, 0xffee55); boom(s.x, s.z, 1.5, 45, 0xffee55); })),
+  () => { tiang(P().x, P().z, 0xaa66ff, .8); cincin(P().x, P().z, 2.5, 0xaa66ff); const a = arah(); geser(a.x * 6, a.z * 6); kebal = .6; tiang(P().x, P().z, 0xaa66ff, .8); boom(P().x, P().z, 2.5, 20, 0xaa66ff); },
+  () => sasaran(6, 4).forEach((s, i) => nanti(i * .16, () => meteor(s.x, s.z, 0xff3a12, 80))));
+pasang('robot', () => peluru3(hadap, 18, 0xff3322, .22),
+  () => { boom(P().x, P().z, 5, 15, 0x99eeff, 2.5); for (let i = 0; i < 10; i++) { const s = i / 10 * Math.PI * 2; tiang(P().x + Math.sin(s) * 3.5, P().z + Math.cos(s) * 3.5, 0xbbf4ff, .25, 2); } },
+  () => { boom(P().x, P().z, 2, 25, 0xff5522); luncur(7, 0, 0xff8822); },
+  () => [0, .22, .44].forEach(t => nanti(t, () => { sebar(12, Math.PI / 6, 40, 0x44ff88, .3, true); cincin(P().x, P().z, 4, 0x44ff88, .35); })));
+pasang('teknisi', () => { ayunan = -ayunan; tebas(2.4, 26, 0xff8a3a, ayunan, .6); },
+  () => { const s = depan(4); cincin(s.x, s.z, 1.5, 0xff3322, .9); [0, .3, .6, .8].forEach(t => nanti(t, () => serpih(s.x, lantai() + .3, s.z, 0xffcc33, 5, 2))); nanti(1, () => boom(s.x, s.z, 4.5, 70, 0xff5522)); },
+  () => luncur(7, 0, 0x66ddff),
+  () => { hp = 100; isi(0x44ff88, .5); boom(P().x, P().z, 8, 70, 0x44ff88, 3); for (let i = 0; i < 5; i++) nanti(i * .1, () => tiang(P().x, P().z, 0x88ffbb, .9 - i * .12, 4)); });
+pasang('mecha', () => { const s = depan(1.8); boom(s.x, s.z, 2.4, 34, 0xff5522); },
+  () => { [0, .12, .24].forEach((t, i) => nanti(t, () => cincin(P().x, P().z, 3 + i * 1.5, 0xc9a06a))); boom(P().x, P().z, 5, 35, 0x8d949c, 1.5); serpih(P().x, lantai() + .2, P().z, 0xc9a06a, 30, 9); },
+  () => { luncur(8, 25, 0x55eeff); nanti(.3, () => boom(P().x, P().z, 3, 30, 0x55eeff)); },
+  () => [0, .1, .2, .3, .4].forEach(t => nanti(t, () => { peluru3(hadap, 40, 0x55eeff, 1.2, true); cincin(P().x, P().z, 2, 0x55eeff, .25); })));
+}
+
 let gaya2 = null;
 function peragakan(dt, jalan) {
   const tekuk = isVader() ? -.15 : lompat ? -.9 : jalan ? -.7 : -.12;
   bahu.forEach(b => b.userData.siku.rotation.x = tekuk);
-  tokoh.rotation.order = pilihan.karakter === 'pendekar' ? 'YXZ' : 'XYZ'; // condong mengikuti arah hadap
+  tokoh.rotation.order = isVader() ? 'XYZ' : 'YXZ'; // condong mengikuti arah hadap
   tokoh.rotation.x = 0;
   pergelangan = 0;
   if (isVader()) bahu.forEach(b => b.userData.siku.rotation.x = -.2 - Math.max(0, -b.rotation.x) * .8); // siku ikut menekuk saat lengan maju
