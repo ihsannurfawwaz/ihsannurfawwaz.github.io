@@ -42,7 +42,7 @@ nav a {
   letter-spacing:.1em;
 }
 header {
-  background:#1740c4;
+  background:#0b0b0b;
   color:#fff;
   padding:48px 20px 0;
   text-align:center;
@@ -66,7 +66,7 @@ header img {
 }
 .btn {
   display:inline-block;
-  background:#d7ff3f;
+  background:#ffc805;
   color:#111;
   font-weight:700;
   padding:12px 26px;
@@ -77,7 +77,7 @@ header img {
 .stats {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-  background:#d7ff3f;
+  background:#ffc805;
   text-align:center;
 }
 .stats div {
@@ -128,7 +128,7 @@ h3 {
   padding:6px 14px;
 }
 footer {
-  background:#1740c4;
+  background:#0b0b0b;
   color:#fff;
   text-align:center;
   padding:48px 20px;
@@ -209,7 +209,7 @@ figcaption {
 }
 .band {
   overflow:hidden;
-  background:#d7ff3f;
+  background:#ffc805;
   color:#111;
   border-block:2px solid #111;
   white-space:nowrap;
@@ -268,7 +268,7 @@ main>section {
   top:0;
   left:0;
   height:4px;
-  background:#d7ff3f;
+  background:#ffc805;
   z-index:9;
   width:0;
 }
@@ -367,11 +367,11 @@ nav a {
 }
 main>section,main>section:nth-child(even) {
   position:relative;
-  background:linear-gradient(150deg,transparent 62%,rgba(255,200,5,.07) 62%),#1c1a10;
+  background:linear-gradient(to top right,transparent 50%,#221e12 50.3%) right top/min(45vw,300px) min(25vw,168px) no-repeat,linear-gradient(to bottom left,transparent 50%,#221e12 50.3%) left bottom/min(45vw,300px) min(25vw,168px) no-repeat,linear-gradient(to bottom right,transparent 50%,#221e12 50.3%) right bottom/min(45vw,300px) min(25vw,168px) no-repeat,linear-gradient(150deg,#221e12 12%,#050505 92%);
   color:var(--c);
 }
 main>section:nth-child(even) {
-  background:linear-gradient(150deg,transparent 62%,rgba(255,255,255,.16) 62%),linear-gradient(120deg,#ffd015,#eaa900);
+  background:linear-gradient(to top right,transparent 50%,#ffd014 50.3%) right top/min(45vw,300px) min(25vw,168px) no-repeat,linear-gradient(to bottom left,transparent 50%,#ffd014 50.3%) left bottom/min(45vw,300px) min(25vw,168px) no-repeat,linear-gradient(to bottom right,transparent 50%,#ffd014 50.3%) right bottom/min(45vw,300px) min(25vw,168px) no-repeat,linear-gradient(150deg,#ffd014 12%,#e69d00 92%);
   color:var(--h);
 }
 main>section h2 {
@@ -381,11 +381,14 @@ main>section:nth-child(even) h2 {
   color:var(--h);
 }
 main>section h2::before {
-  content:"›››››";
+  content:"";
   display:block;
-  font-size:2.4rem;
-  line-height:.8;
-  letter-spacing:-.08em;
+  width:110px;
+  height:24px;
+  margin-bottom:10px;
+  background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2082%2018%27%3E%3Cpath%20d%3D%27M0%200h11l11%209-11%209h-11l11-9z%27/%3E%3Cpath%20d%3D%27M15%200h11l11%209-11%209h-11l11-9z%27/%3E%3Cpath%20d%3D%27M30%200h11l11%209-11%209h-11l11-9z%27/%3E%3Cpath%20d%3D%27M45%200h11l11%209-11%209h-11l11-9z%27/%3E%3Cpath%20d%3D%27M60%200h11l11%209-11%209h-11l11-9z%27/%3E%3C/svg%3E") left center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2082%2018%27%3E%3Cpath%20d%3D%27M0%200h11l11%209-11%209h-11l11-9z%27/%3E%3Cpath%20d%3D%27M15%200h11l11%209-11%209h-11l11-9z%27/%3E%3Cpath%20d%3D%27M30%200h11l11%209-11%209h-11l11-9z%27/%3E%3Cpath%20d%3D%27M45%200h11l11%209-11%209h-11l11-9z%27/%3E%3Cpath%20d%3D%27M60%200h11l11%209-11%209h-11l11-9z%27/%3E%3C/svg%3E") left center/contain no-repeat;
 }
 .band i {
   filter:brightness(0);
@@ -516,15 +519,15 @@ main>section:nth-child(even) .t li::after{background:#f4be00}
 @media(prefers-reduced-motion:reduce){.hero .slides img{animation:none}}
 
 /* ===== Dialog peringatan ala game ===== */
-.awas{max-width:340px;padding:24px;text-align:center;background:#0d0a16;color:#fff;border:3px solid #05d9e8;box-shadow:0 0 24px #ff2a6d;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.awas{max-width:340px;padding:24px;text-align:center;background:#0b0b0b;color:#fff;border:3px solid #ffc805;box-shadow:0 0 24px #8a6d00;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
 .awas::backdrop{background:#000c}
-.awas h3{color:#f9f002;margin:0 0 10px}
+.awas h3{color:#ffc805;margin:0 0 10px}
 .awas .btn{display:block;margin:16px 0 8px}
 .awas .skip{background:none;border:0;color:#aaa;text-decoration:underline;padding:8px;font:inherit}
 
 /* ===== Pameran Smart Jam ===== */
-.pamer{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:64px 16px;text-align:center;background:#0f0d05;color:#fff}
-.pamer h2{color:#f9f002}
+.pamer{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:64px 16px;text-align:center;background:linear-gradient(to top right,transparent 50%,#221e12 50.3%) right top/min(45vw,300px) min(25vw,168px) no-repeat,linear-gradient(to bottom left,transparent 50%,#221e12 50.3%) left bottom/min(45vw,300px) min(25vw,168px) no-repeat,linear-gradient(to bottom right,transparent 50%,#221e12 50.3%) right bottom/min(45vw,300px) min(25vw,168px) no-repeat,linear-gradient(150deg,#221e12 12%,#050505 92%);color:#fff6d5}
+.pamer h2{color:#ffc805}
 .pamer [data-layar]{width:100%}
 .pamer .btn{align-self:center}
 .pamer small{opacity:.7}
@@ -535,12 +538,12 @@ main>section:nth-child(even) .t li::after{background:#f4be00}
 @keyframes kilau{to{background-position:-250% 0}}
 .pamer h2,.pamer p{background:linear-gradient(100deg,#ffc805 44%,#fff 50%,#ffc805 56%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kilau 4s linear infinite}
 .pamer h2{filter:drop-shadow(0 0 16px #ffc80599)}
-.pamer h2::before{color:#f9f002;-webkit-text-fill-color:#f9f002}
+
 .pamer p{font-weight:800;font-size:1.15rem;filter:drop-shadow(0 0 8px #ffc80566)}
 .pamer .btn{background:linear-gradient(100deg,#ffc805 44%,#fff 50%,#ffc805 56%);background-size:250% 100%;animation:kilau 3s linear infinite;color:#17150d;font-size:1.15rem}
 @media(prefers-reduced-motion:reduce){.pamer h2,.pamer p,.pamer .btn{animation:none}}
 
-.pamer h2::before{color:#ffc805;-webkit-text-fill-color:#ffc805}.pamer h2,.pamer p{filter:none}
+.pamer h2::before{background:#ffc805;margin-inline:auto}.pamer h2,.pamer p{filter:none}
 
 .aksi{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:stretch;justify-items:start;gap:12px 8px;width:100%}
 .aksi .btn{margin:0}
