@@ -29,6 +29,11 @@ addEventListener('DOMContentLoaded',()=>{
       titik.push({x,y,c:'rgb('+p[i]+','+p[i+1]+','+p[i+2]+')',ax:Math.cos(a),ay:Math.sin(a),tunda:(1-y/foto.h)*900+Math.random()*350});
     }
     const diam=matchMedia('(prefers-reduced-motion: reduce)').matches,mulai=performance.now()-(diam?9000:0);
+    const buat=data=>{const px=u(data.p),a=[];
+      for(let y=0;y<data.h;y++)for(let x=0;x<data.w;x++){const i=(y*data.w+x)*4;if(px[i+3]<128)continue;const sudut=Math.random()*6.283;
+        a.push({x,y,c:'rgb('+px[i]+','+px[i+1]+','+px[i+2]+')',ax:Math.cos(sudut),ay:Math.sin(sudut),tunda:(1-y/data.h)*900+Math.random()*350})}
+      return{w:data.w,h:data.h,titik:a}};
+    const semuaDia=[foto,...(foto.lain||[])].map(buat),semuaAku=(foto.aku&&foto.aku.length?foto.aku:[IHSAN]).map(buat);
     // potret Ihsan disimpan sendiri, tidak lagi diambil dari layar yang beranimasi
     const saya=u(IHSAN.p),titikI=[];
     for(let y=0;y<IHSAN.h;y++)for(let x=0;x<IHSAN.w;x++){
@@ -47,10 +52,11 @@ addEventListener('DOMContentLoaded',()=>{
       pudar.addColorStop(0,'rgb('+rgb+')');pudar.addColorStop(1,'rgba('+rgb+',0)');
       g.fillStyle=pudar;g.fillRect(0,0,W*.478,H);
       // Ihsan (165 cm) lebih tinggi daripada Mentari (sekitar 154 cm)
-      const tI=Math.min(H*.76,W*.26*IHSAN.h/IHSAN.w),tM=Math.min(tI*.86,W*.22*foto.h/foto.w);
       // efek bergantian: tiap efek masuk, tampil, lalu bubar
       const NAMA=['Drone Show','Susun Titik','Geser','Hujan Piksel','Plasma','Ledakan','Gelombang','Glitch','Pindai'];
       const jalan=diam?4000:Math.max(0,t-200),ef=diam?0:Math.floor(jalan/6200)%NAMA.length,fase=jalan%6200;
+      const putar=Math.floor(jalan/6200),A=semuaAku[putar%semuaAku.length],B=semuaDia[putar%semuaDia.length];
+      const tI=Math.min(H*.76,W*.26*A.h/A.w),tM=Math.min(tI*.86,W*.22*B.h/B.w);
       const orang=(daftar,lebar,baris,tinggi,tengah,arah)=>{
         const sel=tinggi/baris,kiri=tengah-lebar*sel/2,atas=H-tinggi;
         for(const d of daftar){
@@ -79,8 +85,8 @@ addEventListener('DOMContentLoaded',()=>{
           g.fillRect(x,y,uk,uk);
         }
       };
-      orang(titikI,IHSAN.w,IHSAN.h,tI,W*.135,-1);
-      orang(titik,foto.w,foto.h,tM,W*.36,1);
+      orang(A.titik,A.w,A.h,tI,W*.135,-1);
+      orang(B.titik,B.w,B.h,tM,W*.36,1);
       g.globalAlpha=.8;g.fillStyle='#fff';g.font='700 '+(H*.033|0)+'px Archivo,system-ui,sans-serif';
       g.fillText(NAMA[ef],W*.025,H*.065);
       // 3) hati kecil naik di antara mereka
@@ -136,11 +142,11 @@ addEventListener('DOMContentLoaded',()=>{
     asal.after(kanvas);
     let dia,aku;
     try{
-      dia=foto.f?await muat(foto.f):kecilKeGambar(foto);
-      aku=foto.fs?await muat(foto.fs):kecilKeGambar(IHSAN);
+      dia=foto.f?await Promise.all([].concat(foto.f).map(muat)):[kecilKeGambar(foto)];
+      aku=foto.fs?await Promise.all([].concat(foto.fs).map(muat)):[kecilKeGambar(IHSAN)];
     }catch(e){s.textContent='Foto gagal dimuat.';return}
     if(lapis!==kanvas)return;
-    const orang=(q,im,tinggi,cx)=>{const w=tinggi*im.width/im.height;q.filter='contrast(1.15) saturate(1.3)';q.drawImage(im,cx-w/2,430-tinggi,w,tinggi)};
+    const orang=(q,im,tinggi,cx,maks=520)=>{let w=tinggi*im.width/im.height;if(w>maks){tinggi*=maks/w;w=maks}q.filter='contrast(1.15) saturate(1.3)';q.drawImage(im,cx-w/2,430-tinggi,w,tinggi)};
     const tulis=(q,isi,y,uk,w)=>{q.font='900 '+uk+'px Archivo,system-ui,sans-serif';q.fillStyle=w;q.fillText(isi,400,y,760)};
     const garis=(q,w,l,f)=>{q.strokeStyle=w;q.lineWidth=l;q.beginPath();f();q.stroke()};
     const adegan=[
@@ -148,8 +154,7 @@ addEventListener('DOMContentLoaded',()=>{
       [q=>{garis(q,'#ffd23f',7,()=>q.arc(400,200,95,0,6.29));
         for(let i=0;i<16;i++){const a=i*.3927;garis(q,'#ff8a1f',6,()=>{q.moveTo(400+Math.cos(a)*120,200+Math.sin(a)*120);q.lineTo(400+Math.cos(a)*(i%2?155:180),200+Math.sin(a)*(i%2?155:180))})}
         garis(q,'#fff',7,()=>q.arc(400,208,50,.4,2.74));for(const x of[365,435])garis(q,'#fff',17,()=>{q.moveTo(x,170);q.lineTo(x,172)})},6],
-      [q=>orang(q,dia,405,400),4],
-      [q=>{orang(q,aku,385,265);orang(q,dia,331,545)},4],
+      ...Array.from({length:Math.max(dia.length,aku.length)},(_,i)=>[q=>{orang(q,aku[i%aku.length],385,265,280);orang(q,dia[i%dia.length],331,545,270)},4]),
       [q=>{for(const[r,w]of[[175,'#ff2d55'],[140,'#ff7ab0']])garis(q,w,6,()=>{for(let a=0;a<6.3;a+=.03)q.lineTo(400+r*Math.sin(a)**3,205-r*(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/16)});tulis(q,'F&M',195,92,'#fff')},6],
       [q=>{for(const[x,y,w]of[[300,155,'#ff5fa2'],[400,100,'#ffd23f'],[500,155,'#b47cff']]){
           garis(q,'#35e07a',6,()=>{q.moveTo(x,y+45);q.quadraticCurveTo(x,300,400,400)});
@@ -208,30 +213,36 @@ addEventListener('DOMContentLoaded',()=>{
   const tekan=m=>{const buka=!terbuka(m);mode=m;tutup();f.hidden=!buka;k.value='';s.textContent='';if(buka)k.focus({preventScroll:false})};
   tombol.onclick=()=>tekan('mentari');
 
-  // Mentari jadi menu kelima; menu lain menutupnya
+  // Rahasia: tahan tombol Potret (berdua di layar) atau Drone Show (drone berdua) selama 1,5 detik
+  tombol.hidden=true;
   const gabung=()=>{
     const contoh=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Gambar Sendiri'&&!b.closest('#tema,#mentari'));
     if(!contoh)return false;
-    const menu=contoh.parentNode,m=contoh.cloneNode(true);
-    [...m.attributes].forEach(x=>{if(x.name==='id'||x.name==='aria-pressed'||x.name.startsWith('data-'))m.removeAttribute(x.name)});
-    m.classList.remove('on','aktif','active');
-    const jalan=document.createTreeWalker(m,4);let n;while(n=jalan.nextNode())if(n.textContent.includes('Gambar'))n.textContent='Mentari';
-    const ikon=m.querySelector('svg');
-    if(ikon){ikon.setAttribute('viewBox','0 0 24 24');ikon.innerHTML='<path fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" d="M12 20C5 15 3 12 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 12 19 15 12 20z"/>'}
-    [...menu.children].forEach(b=>b.addEventListener('click',()=>{tutup();f.hidden=true;s.textContent=''}));
-    m.addEventListener('click',e=>{
-      e.stopPropagation();
-      if(!terbuka('mentari')){const potret=[...menu.children].find(b=>b.textContent.trim()==='Potret');if(potret)potret.click()}
-      tekan('mentari');
+    const menu=contoh.parentNode;let waktu=0,tahan=false;
+    menu.style.userSelect='none';menu.style.webkitUserSelect='none';menu.style.webkitTouchCallout='none';
+    menu.addEventListener('contextmenu',e=>e.preventDefault());
+    const batal=()=>clearTimeout(waktu);
+    ['pointerup','pointercancel','pointerleave'].forEach(n=>menu.addEventListener(n,batal));
+    menu.addEventListener('pointerdown',e=>{
+      batal();tahan=false;
+      const b=e.target.closest('button');if(!b)return;
+      const nama=b.textContent.trim(),m=/drone/i.test(nama)?'drone':nama==='Potret'?'mentari':'';
+      if(!m)return;
+      waktu=setTimeout(()=>{
+        const sudah=terbuka(m);
+        if(!sudah&&m==='mentari')b.click();
+        tahan=true;tekan(m);
+        if(!sudah)w.scrollIntoView({block:'nearest'});
+      },1500);
     });
-    menu.append(m);
-    // saat Gambar Sendiri dipilih, geseran jari di layar dipakai menggambar, bukan scroll
-    menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const nama=b.textContent.replace(/\s+/g,' ').trim();tempat.style.touchAction=nama==='Gambar Sendiri'?'none':'';
-      if(/drone/i.test(nama)){e.stopPropagation();tekan('drone')} // terkunci, pakai kata kunci yang sama
+    [...menu.children].forEach(b=>b.addEventListener('click',()=>{tutup();f.hidden=true;s.textContent=''}));
+    menu.addEventListener('click',e=>{
+      const b=e.target.closest('button');if(!b)return;
+      if(tahan){tahan=false;e.stopPropagation();return}
+      tempat.style.touchAction=b.textContent.trim()==='Gambar Sendiri'?'none':'';
     },true);
     if(contoh.matches('.on,.aktif,.active,[aria-pressed="true"]'))tempat.style.touchAction='none';
-    if(getComputedStyle(menu).display==='grid')menu.style.gridTemplateColumns='repeat(5,minmax(0,1fr))';
-    tombol.hidden=true;return true;
+    return true;
   };
   if(!gabung()){const amati=new MutationObserver(()=>{if(gabung())amati.disconnect()});amati.observe(document.body,{childList:true,subtree:true})}
 
