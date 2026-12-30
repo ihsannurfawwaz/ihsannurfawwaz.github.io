@@ -1,39 +1,103 @@
-// Menu Mentari: gambar terkunci, baru terbuka dengan kata kunci
+// Menu Mentari: kata kunci benar -> Ihsan bergeser, Mentari muncul di layar jam
 addEventListener('DOMContentLoaded',()=>{
   const tempat=document.querySelector('[data-layar]');if(!tempat)return;
-  const D={"s":"708LYxTSpAd4MwKJns4gig==","v":"vyTuHvIh/AkOElAO","x":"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"};
-  const u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const data=document.createElement('script');data.src='mentari-data.js';document.head.append(data);
   const w=document.createElement('div');w.id='mentari';
-  w.innerHTML='<style>#mentari{align-self:center;width:min(360px,100%)}#mentari button,#mentari input{font:800 1rem Archivo,system-ui,sans-serif;padding:12px;border:2px solid #ff8fb3;background:#21131d;color:#fff;box-sizing:border-box;width:100%;margin-top:8px;cursor:pointer}#mentari .buka,#mentari form button{background:#ff8fb3;color:#20000d}#mentari .duo{display:flex;justify-content:center;gap:16px;margin-top:12px}#mentari svg{width:46%;max-width:160px}#mentari [hidden],#mentari .buka[hidden]{display:none}</style>'
-   +'<button type="button" class="buka" aria-expanded="false">Mentari</button><form hidden><input type="password" placeholder="Masukkan kata kunci" aria-label="Kata kunci" autocapitalize="off" autocomplete="off"><button>Buka</button></form><p role="status"></p><div class="duo"></div>';
+  w.innerHTML='<style>#mentari{align-self:center;width:min(360px,100%)}#mentari button,#mentari input{font:800 1rem Archivo,system-ui,sans-serif;padding:12px;border:2px solid #ff8fb3;background:#21131d;color:#fff;box-sizing:border-box;width:100%;margin-top:8px;cursor:pointer}#mentari form button{background:#ff8fb3;color:#20000d}#mentari [hidden]{display:none}</style>'
+   +'<button type="button" class="buka">Mentari</button><form hidden><input type="password" placeholder="Masukkan kata kunci" aria-label="Kata kunci" autocapitalize="off" autocomplete="off"><button>Buka</button></form><p role="status"></p>';
   tempat.after(w);
-  const tombol=w.querySelector('.buka'),f=w.querySelector('form'),k=f.querySelector('input'),s=w.querySelector('p'),duo=w.querySelector('.duo');
+  const tombol=w.querySelector('.buka'),f=w.querySelector('form'),k=f.querySelector('input'),s=w.querySelector('p');
+  let lapis=null,raf=0;
+  const tutup=()=>{cancelAnimationFrame(raf);if(lapis)lapis.remove();lapis=null};
+  const u=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+  const halus=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+
+  function tampil(foto){
+    const asal=tempat.querySelector('canvas');
+    if(!asal){s.textContent='Layar jam belum ketemu.';return}
+    tutup();
+    lapis=document.createElement('canvas');
+    lapis.setAttribute('aria-label','Ihsan dan Mentari');
+    lapis.style.cssText='position:absolute;pointer-events:none;z-index:2';
+    if(getComputedStyle(asal.parentNode).position==='static')asal.parentNode.style.position='relative';
+    asal.after(lapis);
+    const g=lapis.getContext('2d'),baca=asal.getContext('2d'),p=u(foto.p),titik=[];
+    for(let y=0;y<foto.h;y++)for(let x=0;x<foto.w;x++){
+      const i=(y*foto.w+x)*4;if(p[i+3]<128)continue;
+      const a=Math.random()*6.283;
+      titik.push({x,y,c:'rgb('+p[i]+','+p[i+1]+','+p[i+2]+')',ax:Math.cos(a),ay:Math.sin(a),tunda:(1-y/foto.h)*900+Math.random()*350});
+    }
+    const diam=matchMedia('(prefers-reduced-motion: reduce)').matches,mulai=performance.now()-(diam?9000:0);
+    const gambar=kini=>{
+      const t=kini-mulai,W=asal.width,H=asal.height;
+      if(lapis.width!==W||lapis.height!==H){lapis.width=W;lapis.height=H}
+      Object.assign(lapis.style,{left:asal.offsetLeft+'px',top:asal.offsetTop+'px',width:asal.offsetWidth+'px',height:asal.offsetHeight+'px',borderRadius:getComputedStyle(asal).borderRadius});
+      g.clearRect(0,0,W,H);
+      let latar='#160608';
+      if(baca){const d=baca.getImageData(W*.02|0,H*.55|0,1,1).data;if(d[3])latar='rgb('+d[0]+','+d[1]+','+d[2]+')'}
+      g.fillStyle=latar;g.fillRect(0,0,W*.473,H);
+      // 1) Ihsan geser ke kiri dan mengecil sedikit, tetap bergerak seperti aslinya
+      const n=halus(t/900),skala=1-.26*n,lebar=W*.37*skala,tinggi=H*.95*skala;
+      g.drawImage(asal,W*.07,H*.05,W*.37,H*.95,W*(.07-.065*n),H-tinggi,lebar,tinggi);
+      // 2) titik LED Mentari terbang berputar lalu menyusun diri dari bawah
+      const sel=Math.min(W*.2/foto.w,H*.8/foto.h),kiri=W*.27,atas=H-foto.h*sel;
+      for(const d of titik){
+        const m=halus((t-600-d.tunda)/1100);if(!m)continue;
+        const sisa=1-m,putar=sisa*4,c=Math.cos(putar),sn=Math.sin(putar),r=sisa*W*.35;
+        g.globalAlpha=Math.min(1,m*3);g.fillStyle=d.c;
+        g.fillRect(kiri+d.x*sel+(d.ax*c-d.ay*sn)*r,atas+d.y*sel+(d.ax*sn+d.ay*c)*r,sel*.82,sel*.82);
+      }
+      // 3) hati kecil naik di antara mereka
+      if(t>2800&&!diam){
+        g.fillStyle='#ff8fb3';
+        for(let i=0;i<4;i++){
+          const fase=((t-2800)/2600+i/4)%1,hx=W*.265+Math.sin(fase*7+i*2)*W*.018,hy=H*(.55-.5*fase),z=W*.004;
+          g.globalAlpha=Math.sin(fase*3.14);
+          ['01010','11111','11111','01110','00100'].forEach((b,y)=>[...b].forEach((v,x)=>{if(v==='1')g.fillRect(hx+x*z,hy+y*z,z*.85,z*.85)}));
+        }
+      }
+      g.globalAlpha=1;raf=requestAnimationFrame(gambar);
+    };
+    raf=requestAnimationFrame(gambar);
+    asal.scrollIntoView({block:'center',behavior:'smooth'});
+  }
+
   // ditekan lagi = tutup dan terkunci kembali
-  tombol.onclick=()=>{const buka=f.hidden&&!duo.innerHTML;f.hidden=!buka;duo.innerHTML='';k.value='';s.textContent='';tombol.setAttribute('aria-expanded',buka);if(buka)k.focus()};
-  // kalau menu layar jam (Potret ... Gambar Sendiri) ada, Mentari jadi menu kelima di sana
+  const tekan=()=>{const buka=f.hidden&&!lapis;tutup();f.hidden=!buka;k.value='';s.textContent='';if(buka)k.focus({preventScroll:false})};
+  tombol.onclick=tekan;
+
+  // Mentari jadi menu kelima; menu lain menutupnya
   const gabung=()=>{
-    const semua=[...document.querySelectorAll('button')].filter(b=>b.textContent.trim()==='Gambar Sendiri'&&!b.closest('#tema,#mentari'));
-    const contoh=semua[0];if(!contoh)return false;
+    const contoh=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Gambar Sendiri'&&!b.closest('#tema,#mentari'));
+    if(!contoh)return false;
     const menu=contoh.parentNode,m=contoh.cloneNode(true);
-    m.removeAttribute('id');m.removeAttribute('aria-pressed');m.classList.remove('on','aktif','active');
-    [...m.attributes].forEach(x=>{if(x.name.startsWith('data-'))m.removeAttribute(x.name)});
+    [...m.attributes].forEach(x=>{if(x.name==='id'||x.name==='aria-pressed'||x.name.startsWith('data-'))m.removeAttribute(x.name)});
+    m.classList.remove('on','aktif','active');
     const jalan=document.createTreeWalker(m,4);let n;while(n=jalan.nextNode())if(n.textContent.includes('Gambar'))n.textContent='Mentari';
-    const ikon=m.querySelector('svg');if(ikon)ikon.innerHTML='<path fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" d="M12 20C5 15 3 12 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 12 19 15 12 20z"/>';
-    if(ikon)ikon.setAttribute('viewBox','0 0 24 24');
-    m.addEventListener('click',e=>{e.stopPropagation();tombol.onclick();if(!f.hidden||duo.innerHTML)w.scrollIntoView({block:'nearest'})});
+    const ikon=m.querySelector('svg');
+    if(ikon){ikon.setAttribute('viewBox','0 0 24 24');ikon.innerHTML='<path fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" d="M12 20C5 15 3 12 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 12 19 15 12 20z"/>'}
+    [...menu.children].forEach(b=>b.addEventListener('click',()=>{tutup();f.hidden=true;s.textContent=''}));
+    m.addEventListener('click',e=>{
+      e.stopPropagation();
+      if(f.hidden&&!lapis){const potret=[...menu.children].find(b=>b.textContent.trim()==='Potret');if(potret)potret.click()}
+      tekan();
+    });
     menu.append(m);
     if(getComputedStyle(menu).display==='grid')menu.style.gridTemplateColumns='repeat(5,minmax(0,1fr))';
     tombol.hidden=true;return true;
   };
   if(!gabung()){const amati=new MutationObserver(()=>{if(gabung())amati.disconnect()});amati.observe(document.body,{childList:true,subtree:true})}
+
   f.onsubmit=async e=>{e.preventDefault();
+    const D=window.MENTARI_D;
+    if(!D){s.textContent='File mentari-data.js belum diunggah.';return}
     if(!window.crypto||!crypto.subtle){s.textContent='Buka lewat Chrome atau alamat https.';return}
     s.textContent='Membuka...';
     try{
       const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(k.value.trim().toLowerCase()),'PBKDF2',false,['deriveKey']);
       const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:u(D.s),iterations:600000},m,{name:'AES-GCM',length:256},false,['decrypt']);
-      duo.innerHTML=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u(D.v)},key,u(D.x)));
-      f.hidden=true;s.textContent='';
+      const foto=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u(D.v)},key,u(D.x))));
+      f.hidden=true;k.value='';s.textContent='';tampil(foto);
     }catch(err){s.textContent='Kata kuncinya belum tepat.'}
   };
 });
