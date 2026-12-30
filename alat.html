@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kompres Foto 200 KB, Foto ke PDF, Gabung PDF, Kurs Dolar | Beres Berkas</title>
+<link rel="canonical" href="https://ihsannurfawwaz.github.io/alat.html">
+<meta name="description" content="1 dolar berapa rupiah? Cek kurs, kompres foto ke ukuran tertentu, ubah foto ke PDF, dan gabung PDF gratis. Berkas diproses di HP kamu, tidak diunggah.">
+<style>
+:root{--bg:#eef1f8;--card:#fff;--ink:#16213e;--soft:#56607a;--main:#2438c9;--mark:#ffd23f;--link:#1a4fd6;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#10162b;--card:#1b2340;--ink:#eef1ff;--soft:#aeb7d6;--main:#6577ff;--link:#8ab4ff;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:24px 16px 48px}
+h1{font-size:2.3rem;line-height:1.05;margin:0 0 8px}
+p{margin:0 0 16px;color:var(--soft)}
+nav{display:flex;gap:4px}
+nav button{flex:1;border:0;border-radius:10px 10px 0 0;padding:12px 4px;background:transparent;color:var(--soft);font:inherit;font-weight:700}
+nav button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:inset 0 4px var(--mark)}
+section{background:var(--card);padding:20px 16px;border-radius:0 0 12px 12px}
+label{display:block;font-weight:600;margin-bottom:12px}
+input,select{display:block;width:100%;margin-top:6px;padding:12px;font:inherit;color:inherit;background:var(--bg);border:2px dashed var(--soft);border-radius:8px}
+.go,a.dl{display:block;width:100%;padding:14px;border:0;border-radius:8px;background:var(--main);color:#fff;font:700 1rem system-ui;text-align:center;text-decoration:none}
+.go:disabled{opacity:.5}
+#hasil{margin-top:16px}
+#iklan{margin-top:24px}
+dialog{border:0;border-radius:14px;padding:16px;width:min(360px,92vw);background:var(--card);color:var(--ink);text-align:center}
+dialog::backdrop{background:#000a}
+dialog img{width:100%;max-height:60vh;object-fit:contain}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Beres Berkas</h1>
+<p>Gratis. Alat berkas dan kurs dolar. Berkas kamu diproses di HP sendiri, tidak diunggah ke mana pun.</p>
+<nav>
+<button data-m="kompres" aria-pressed="true">Kompres foto</button>
+<button data-m="foto" aria-pressed="false">Foto ke PDF</button>
+<button data-m="gabung" aria-pressed="false">Gabung PDF</button>
+<button data-m="kurs" aria-pressed="false">Kurs dolar</button>
+</nav>
+<section>
+<div id="kurs" hidden>
+<label>Jumlah dolar AS<input type="number" id="usd" value="1" min="0" inputmode="decimal"></label>
+<h2 id="idr" aria-live="polite">Memuat kurs...</h2>
+<p id="tgl"></p>
+<p><a href="https://www.exchangerate-api.com" style="color:inherit">Rates By Exchange Rate API</a>. Kurs perkiraan, bukan kurs jual beli bank.</p>
+</div>
+<div id="berkas">
+<label><span id="ket">Pilih foto</span><input type="file" id="file" accept="image/*"></label>
+<label id="opsi">Ukuran maksimal
+<select id="maks"><option value="100">100 KB</option><option value="200" selected>200 KB</option><option value="300">300 KB</option><option value="500">500 KB</option><option value="1000">1 MB</option></select></label>
+<button class="go" id="go">Proses</button>
+<div id="hasil" aria-live="polite"></div>
+</div>
+</section>
+<div id="iklan" hidden><!-- tempel kode unit iklan di sini, lalu hapus "hidden" --></div>
+<p style="margin-top:24px">Merasa terbantu? <a href="#" id="traktir" style="color:var(--link)">Traktir Rp1.000</a></p>
+</main>
+<dialog id="qr">
+<h2 style="margin:0 0 4px">Traktir Rp1.000</h2>
+<p>Sukarela. Hasil kamu tetap bisa diunduh tanpa bayar.</p>
+<img src="qris.png" alt="QRIS Ihsan Nur Fawwaz">
+<p>Buka dari HP ini? Simpan gambarnya, lalu unggah di aplikasi pembayaranmu.</p>
+<a class="dl" href="qris.png" download="qris.png">Simpan QRIS</a>
+<form method="dialog"><button class="go" style="background:transparent;color:inherit">Tutup</button></form>
+</dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let mode='kompres',url;
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  mode=b.dataset.m;
+  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('berkas').hidden=mode==='kurs';$('kurs').hidden=mode!=='kurs';
+  if(mode==='kurs'){muatKurs();return}
+  $('file').value='';$('hasil').textContent='';
+  $('file').accept=mode==='gabung'?'application/pdf':'image/*';
+  $('file').multiple=mode!=='kompres';
+  $('ket').textContent={kompres:'Pilih foto',foto:'Pilih foto (urut sesuai halaman)',gabung:'Pilih minimal 2 PDF'}[mode];
+  $('opsi').hidden=mode!=='kompres';
+});
+let rate,waktu;
+function hitung(){if(rate)$('idr').textContent='Rp'+Math.round($('usd').value*rate).toLocaleString('id-ID')}
+async function muatKurs(){
+  if(rate)return;
+  try{
+    const d=await (await fetch('https://open.er-api.com/v6/latest/USD')).json();
+    rate=d.rates.IDR;waktu=new Date(d.time_last_update_unix*1000);
+    $('tgl').textContent='Diperbarui '+waktu.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});hitung();
+  }catch(e){$('idr').textContent='Kurs gagal dimuat. Cek internet, lalu buka tab ini lagi.'}
+}
+$('usd').oninput=hitung;
+async function jpeg(file,skala,q){
+  const img=await createImageBitmap(file);
+  const s=Math.min(1,2400/Math.max(img.width,img.height))*skala;
+  const c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(img.width*s));c.height=Math.max(1,Math.round(img.height*s));
+  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+  g.drawImage(img,0,0,c.width,c.height);
+  return new Promise(r=>c.toBlob(r,'image/jpeg',q));
+}
+async function proses(files){
+  if(mode==='kompres'){
+    const batas=$('maks').value*1000;
+    for(let s=1;s>.05;s*=.85)for(const q of [.9,.75,.6]){
+      const b=await jpeg(files[0],s,q);
+      if(b.size<=batas)return [b,'foto-kompres.jpg'];
+    }
+    throw 0;
+  }
+  const doc=await PDFLib.PDFDocument.create();
+  for(const f of files){
+    if(mode==='foto'){
+      const im=await doc.embedJpg(await (await jpeg(f,1,.85)).arrayBuffer());
+      const k=Math.min(555/im.width,802/im.height);
+      const w=im.width*k,h=im.height*k;
+      doc.addPage([595,842]).drawImage(im,{x:(595-w)/2,y:(842-h)/2,width:w,height:h});
+    }else{
+      const src=await PDFLib.PDFDocument.load(await f.arrayBuffer());
+      (await doc.copyPages(src,src.getPageIndices())).forEach(p=>doc.addPage(p));
+    }
+  }
+  return [new Blob([await doc.save()],{type:'application/pdf'}),mode==='foto'?'foto.pdf':'gabungan.pdf'];
+}
+$('go').onclick=async()=>{
+  const files=[...$('file').files];
+  if(!files.length||(mode==='gabung'&&files.length<2)){$('hasil').textContent=mode==='gabung'?'Pilih minimal 2 PDF dulu.':'Pilih foto dulu.';return}
+  $('go').disabled=true;$('hasil').textContent='Sedang diproses...';
+  try{
+    const [blob,nama]=await proses(files);
+    URL.revokeObjectURL(url);url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.className='dl';a.href=url;a.download=nama;
+    a.textContent='Unduh hasil ('+Math.ceil(blob.size/1000)+' KB)';
+    $('hasil').replaceChildren(a);
+  }catch(e){$('hasil').textContent='Gagal. Coba berkas lain (PDF berkata sandi tidak bisa digabung).'}
+  $('go').disabled=false;
+};
+$('traktir').onclick=e=>{e.preventDefault();$('qr').showModal()};
+</script>
+</body>
+</html>
