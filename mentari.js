@@ -83,6 +83,9 @@ addEventListener('DOMContentLoaded',()=>{
       tekan();
     });
     menu.append(m);
+    // saat Gambar Sendiri dipilih, geseran jari di layar dipakai menggambar, bukan scroll
+    menu.addEventListener('click',e=>{const b=e.target.closest('button');if(b)tempat.style.touchAction=b.textContent.trim()==='Gambar Sendiri'?'none':''},true);
+    if(contoh.matches('.on,.aktif,.active,[aria-pressed="true"]'))tempat.style.touchAction='none';
     if(getComputedStyle(menu).display==='grid')menu.style.gridTemplateColumns='repeat(5,minmax(0,1fr))';
     tombol.hidden=true;return true;
   };
