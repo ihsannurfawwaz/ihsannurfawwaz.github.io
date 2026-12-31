@@ -5,8 +5,8 @@
 <script>
 // hapus latar putih dari tepi, lalu ambil setengah badan selebar 400 piksel
 async function olah(file){
-  const img=await createImageBitmap(file),c=document.createElement('canvas'),W=c.width=img.width,H=c.height=img.height,g=c.getContext('2d',{willReadFrequently:true});
-  g.drawImage(img,0,0);
+  const img=await createImageBitmap(file),c=document.createElement('canvas'),sk=Math.min(1,1600/Math.max(img.width,img.height)),W=c.width=Math.max(1,Math.round(img.width*sk)),H=c.height=Math.max(1,Math.round(img.height*sk)),g=c.getContext('2d',{willReadFrequently:true});
+  g.drawImage(img,0,0,W,H);img.close();
   const d=g.getImageData(0,0,W,H),p=d.data,cek=new Uint8Array(W*H),antre=[];
   const coba=i=>{if(cek[i])return;cek[i]=1;const j=i*4;if(p[j+3]<128||Math.min(p[j],p[j+1],p[j+2])>247){p[j+3]=0;antre.push(i)}};
   for(let x=0;x<W;x++){coba(x);coba((H-1)*W+x)}
@@ -15,20 +15,30 @@ async function olah(file){
   g.putImageData(d,0,0);
   let x0=W,x1=0,y0=H,y1=0;
   for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(p[(y*W+x)*4+3]>127){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+  if(x1<x0)throw new Error('foto jadi kosong setelah latar putih dihapus');
   const bw=x1-x0+1,tb=y1-y0+1,bh=tb>bw*1.8?tb*.6:tb,o=document.createElement('canvas');o.width=400;o.height=Math.round(400*bh/bw);
   o.getContext('2d').drawImage(c,x0,y0,bw,bh,0,0,o.width,o.height);
+  c.width=c.height=0;
   return o;
 }
-b.onclick=async()=>{
+async function olahSemua(files,label){
+  const hasil=[],urut=[...files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+  for(const [n,x] of urut.entries()){
+    s.textContent=`Memproses ${label} ${n+1}/${urut.length}: ${x.name}`;
+    await new Promise(r=>setTimeout(r,30));
+    try{hasil.push(await olah(x))}catch(e){throw new Error(x.name+': '+e.message)}
+  }
+  return hasil;
+}
+async function buat(){
   const kata=k.value.trim().toLowerCase();
   if(!f.files[0]||!kata){s.textContent='Pilih foto dan isi kata kunci dulu.';return}
   s.textContent='Memproses...';
   const b64=a=>{let t='';for(const v of a)t+=String.fromCharCode(v);return btoa(t)};
   const kecil=o=>{const c=document.createElement('canvas'),w=64,h=Math.round(w*o.height/o.width);c.width=w;c.height=h;
     const q=c.getContext('2d');q.drawImage(o,0,0,w,h);return{w,h,p:b64(q.getImageData(0,0,w,h).data)}};
-  const dia=[],aku=[];
-  for(const x of [...f.files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true})))dia.push(await olah(x));
-  for(const x of [...fs.files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true})))aku.push(await olah(x));
+  const dia=await olahSemua(f.files,'Mentari'),aku=await olahSemua(fs.files,'Ihsan');
+  s.textContent='Mengunci data...';
   const data={...kecil(dia[0]),lain:dia.slice(1).map(kecil),aku:aku.map(kecil),f:dia.map(o=>o.toDataURL('image/webp',.92))};
   if(aku.length)data.fs=aku.map(o=>o.toDataURL('image/webp',.92));
   const isi=JSON.stringify(data);
@@ -40,5 +50,10 @@ b.onclick=async()=>{
   a.href=URL.createObjectURL(new Blob(['window.MENTARI_D='+JSON.stringify({s:b64(salt),v:b64(iv),x:b64(x)})+';']));
   a.download='mentari-data.js';a.click();
   s.textContent='Selesai. Unggah mentari-data.js di sebelah mentari.js.';
+}
+b.onclick=async()=>{
+  b.disabled=true;
+  try{await buat()}catch(e){s.textContent='Gagal. '+e.message}
+  b.disabled=false;
 };
 </script></html>
