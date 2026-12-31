@@ -46,7 +46,7 @@ vaderSerang:[132,(i,t,l)=>{const r=[43,44,43,41][(i>>4)%4];
  if([0,3,6].includes(i%16)){brass(r+12,t,l*2.5,.1);brass(r+18,t,l*2.5,.07)}const mel={8:67,10:70,12:74,24:75,28:74,40:67,42:70,44:73,56:66}[i%64];if(mel)brass(mel,t,l*4,.09)}]};
 // pengali volume untuk suara yang perlu lebih keras (yang tidak ditulis = 1)
 const KUAT={kembali:2.2,main:1.8,rahasia:1.8,pilihWarna:2,geser:5,ketuk:5,coret:4.5,warna:1.8,porto:1.8,
- manisPotret:1.8,manisDrone:1.8,cintaPotret:1.8,cintaDrone:1.6,sulut:4,luncur:4,ledak:2.8};
+ manisPotret:1.8,manisDrone:1.8,cintaPotret:1.8,cintaDrone:1.6,sulut:4,luncur:4,ledak:2.8,lompat:2.4,muncul:2};
 function berhenti(){if(!kini)return;clearInterval(kini);kini=0;nama='';const j=jalur;j.gain.setTargetAtTime(0,ac.currentTime,.12);setTimeout(()=>j.disconnect(),900)}
 function musik(k){mulai();if(k===nama)return;berhenti();nama=k;jalur=ac.createGain();jalur.gain.value=KUAT[k]||1;jalur.connect(utama);const[bpm,f]=LAGU[k],l=15/bpm;let i=0,t=ac.currentTime+.08;
  const isi=()=>{if(t<ac.currentTime)t=ac.currentTime;while(t<ac.currentTime+.25){f(i++,t,l);t+=l}};isi();kini=setInterval(isi,60)}
@@ -57,6 +57,8 @@ function efek(k,p=0){mulai();const bus=ac.createGain();bus.gain.value=KUAT[k]||1
  kembali:()=>{x(79,0,.1,.16,{j:'triangle'});x(72,.08,.16,.16,{j:'triangle'})},
  main:()=>[60,67,72,76,84].forEach((m,i)=>x(m,i*.07,i===4?.5:.14,.09,{j:'square',f:2500})),
  rahasia:()=>[76,80,83,87,92,95].forEach((m,i)=>x(m,i*.09,1,.09)),
+ lompat:()=>x([72,79,67][p]||72,0,.16,.12,{j:'triangle',g:1.9}),
+ muncul:()=>[0,4,7,12].forEach((m,i)=>x([76,83,72][p]+m,i*.06,.2,.08)),
  pilihWarna:()=>{x(72,0,.12,.2,{g:2});x(91,.1,.4,.1)},
  geser:()=>desis(t,.16,.09,1400,'bandpass',bus),
  ketuk:()=>x(84,0,.07,.07,{j:'triangle',g:.7}),
