@@ -156,20 +156,29 @@ addEventListener('DOMContentLoaded',()=>{
     const orang=(q,im,tinggi,cx,maks=520)=>{let w=tinggi*im.width/im.height;if(w>maks){tinggi*=maks/w;w=maks}q.filter='contrast(1.15) saturate(1.3)';q.drawImage(im,cx-w/2,430-tinggi,w,tinggi)};
     const tulis=(q,isi,y,uk,w)=>{q.font='900 '+uk+'px Archivo,system-ui,sans-serif';q.fillStyle=w;q.fillText(isi,400,y,760)};
     const garis=(q,w,l,f)=>{q.strokeStyle=w;q.lineWidth=l;q.beginPath();f();q.stroke()};
+    // foto ditampilkan sebagai piksel seperti menu Potret, bukan sebagai drone
+    const susun=(o,tinggi,cx)=>{const sel=tinggi/o.h;return o.titik.map(d=>({x:cx+(d.x-o.w/2)*sel,y:430-tinggi+d.y*sel,c:d.c.startsWith('#')?d.c.slice(1).match(/../g).map(v=>parseInt(v,16)).join():d.c,al:d.al||1,px:sel,s:1}))};
+    const piksel=im=>{const w=64,h=Math.round(w*im.height/im.width),c=document.createElement('canvas');c.width=w;c.height=h;
+      const q=c.getContext('2d');q.drawImage(im,0,0,w,h);const p=q.getImageData(0,0,w,h).data,titik=[];
+      for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if(p[i+3]>127)titik.push({x,y,c:p[i]+','+p[i+1]+','+p[i+2]})}
+      return{w,h,titik}};
+    const saya=foto.fs?aku.map(piksel):[titikAsli()||piksel(kecilKeGambar(IHSAN))],mereka=dia.map(piksel);
+    const berdua=Array.from({length:Math.max(saya.length,mereka.length)},(_,i)=>susun(saya[i%saya.length],385,265).concat(susun(mereka[i%mereka.length],331,545)));
     const adegan=[
       [q=>{tulis(q,'HAI',130,120,'#4de8ff');tulis(q,'MENTARI',270,140,'#ff5fa2')},6],
+      ...saya.map(o=>susun(o,405,400)),
       [q=>{garis(q,'#ffd23f',7,()=>q.arc(400,200,95,0,6.29));
         for(let i=0;i<16;i++){const a=i*.3927;garis(q,'#ff8a1f',6,()=>{q.moveTo(400+Math.cos(a)*120,200+Math.sin(a)*120);q.lineTo(400+Math.cos(a)*(i%2?155:180),200+Math.sin(a)*(i%2?155:180))})}
         garis(q,'#fff',7,()=>q.arc(400,208,50,.4,2.74));for(const x of[365,435])garis(q,'#fff',17,()=>{q.moveTo(x,170);q.lineTo(x,172)})},6],
-      ...Array.from({length:Math.max(dia.length,aku.length)},(_,i)=>[q=>{orang(q,aku[i%aku.length],385,265,280);orang(q,dia[i%dia.length],331,545,270)},4]),
-      [q=>{for(const[r,w]of[[175,'#ff2d55'],[140,'#ff7ab0']])garis(q,w,6,()=>{for(let a=0;a<6.3;a+=.03)q.lineTo(400+r*Math.sin(a)**3,205-r*(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/16)});tulis(q,'F&M',195,92,'#fff')},6],
+      ...berdua,
       [q=>{for(const[x,y,w]of[[300,155,'#ff5fa2'],[400,100,'#ffd23f'],[500,155,'#b47cff']]){
           garis(q,'#35e07a',6,()=>{q.moveTo(x,y+45);q.quadraticCurveTo(x,300,400,400)});
           for(let i=0;i<6;i++)garis(q,w,6,()=>q.arc(x+Math.cos(i*1.047)*36,y+Math.sin(i*1.047)*36,22,0,6.29));
           garis(q,'#fff',15,()=>q.arc(x,y,7,0,6.29))}},6],
       [q=>{tulis(q,'SENYUM',140,120,'#ffd23f');tulis(q,'TERUS YA',270,110,'#ffd23f')},6],
+      ...berdua,
       [q=>{tulis(q,'HAPPY NEW YEAR',120,70,'#4de8ff');tulis(q,'2027',270,180,'#ff5fa2')},6]
-    ].map(([f,h])=>titikkan(f,h).sort((a,b)=>a.x-b.x||a.y-b.y));
+    ].map(a=>(typeof a[0]==='function'?titikkan(a[0],a[1]):a).sort((a,b)=>a.x-b.x||a.y-b.y));
     const N=Math.max(...adegan.map(a=>a.length));
     const sebar=a=>Array.from({length:N},(_,i)=>{const j=i*a.length/N,k=j|0;return{...a[k],mati:i>0&&(j-a.length/N|0)===k&&j>=a.length/N}});
     const bentuk=adegan.map(sebar);
@@ -205,7 +214,8 @@ addEventListener('DOMContentLoaded',()=>{
         const m=diam?1:halus((f-acak[i]*600)/2000),a=dari[i],b=ke[i];
         const nyala=(a.mati?0:1)*(1-m)+(b.mati?0:1)*m;if(nyala<.03)continue;
         const x=(a.x+(b.x-a.x)*m)*sx,y=(a.y+(b.y-a.y)*m+Math.sin(t/900+acak[i]*6)*.6)*sy,o=m<.5?a:b,z=13*o.s*sx;
-        g.globalAlpha=nyala*(.88+.12*Math.sin(t/300+i));g.drawImage(lampu(o.c),x-z/2,y-z/2,z,z);
+        if(o.px){const uk=o.px*sx*.86;g.globalCompositeOperation='source-over';g.globalAlpha=nyala*o.al;g.fillStyle='rgb('+o.c+')';g.fillRect(x-uk/2,y-uk/2,uk,uk);g.globalCompositeOperation='lighter'}
+        else{g.globalAlpha=nyala*(.88+.12*Math.sin(t/300+i));g.drawImage(lampu(o.c),x-z/2,y-z/2,z,z)}
       }
       g.globalAlpha=1;g.globalCompositeOperation='source-over';
       raf=requestAnimationFrame(gambar);
