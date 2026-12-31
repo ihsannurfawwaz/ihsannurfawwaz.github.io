@@ -9,7 +9,6 @@ function siapkan(){M=img.map((im,n)=>{const v=document.createElement('canvas');v
  N=M[0].length+M[1].length+M[2].length;D=Array.from({length:N},(_,i)=>({x:acak(i)*W,y:H+acak(i+7)*80,c:0}))}
 // adegan: [nama, mulai, keterangan]
 const AD=[['Spora',0,'Malam sepi, spora-spora bangun...'],['Si Merah',5,'Si Merah muncul: "Halo? Ada orang?"'],['Si Biru',11,'Si Biru datang menyahut!'],['Si Hijau',17,'Ada yang tumbuh di tengah...'],['Joget',23,'Joget bareng!'],['Nama',33,''],['Tahun baru',39,'Selamat tahun baru!']],AKHIR=50;
-t.max=AKHIR;
 // posisi tiap fungi pada detik s: [x, y, miring, gepeng] atau null
 function pose(n,s){const lompat=(f,h)=>Math.abs(Math.sin(s*f))*h,Y=455;
  if(s<5||s>=33&&s<39)return null;

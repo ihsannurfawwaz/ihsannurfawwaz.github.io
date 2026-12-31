@@ -32,32 +32,57 @@ vader:[100,(i,t,l)=>{const r=[43,43,39,42][(i>>4)%4];
 vaderSerang:[132,(i,t,l)=>{const r=[43,44,43,41][(i>>4)%4];
  n(r-(i%8<4?0:-1),t,l*.8,.1,{j:'sawtooth',f:600});if(i%4===0)taiko(t,.5);if([2,3,10,11,14,15].includes(i%16))snare(t,.12);
  if([0,3,6].includes(i%16)){brass(r+12,t,l*2.5,.1);brass(r+18,t,l*2.5,.07)}const mel={8:67,10:70,12:74,24:75,28:74,40:67,42:70,44:73,56:66}[i%64];if(mel)brass(mel,t,l*4,.09)}]};
+// pengali volume untuk suara yang perlu lebih keras (yang tidak ditulis = 1)
+const KUAT={kembali:2.2,main:1.8,rahasia:1.8,pilihWarna:2,geser:5,ketuk:5,coret:4.5,warna:1.8,porto:1.8};
 function berhenti(){if(!kini)return;clearInterval(kini);kini=0;nama='';const j=jalur;j.gain.setTargetAtTime(0,ac.currentTime,.12);setTimeout(()=>j.disconnect(),900)}
-function musik(k){mulai();if(k===nama)return;berhenti();nama=k;jalur=ac.createGain();jalur.connect(utama);const[bpm,f]=LAGU[k],l=15/bpm;let i=0,t=ac.currentTime+.08;
+function musik(k){mulai();if(k===nama)return;berhenti();nama=k;jalur=ac.createGain();jalur.gain.value=KUAT[k]||1;jalur.connect(utama);const[bpm,f]=LAGU[k],l=15/bpm;let i=0,t=ac.currentTime+.08;
  const isi=()=>{if(t<ac.currentTime)t=ac.currentTime;while(t<ac.currentTime+.25){f(i++,t,l);t+=l}};isi();kini=setInterval(isi,60)}
-function efek(k){mulai();const t=ac.currentTime+.01,x=(m,d,dur,v,o)=>n(m,t+d,dur,v,o,utama);
- ({tombol:()=>{x(101,0,.05,.22);desis(t,.025,.18,2770,'bandpass',utama);n(33,t,.05,.2,{},utama)},
+function efek(k,p=0){mulai();const bus=ac.createGain();bus.gain.value=KUAT[k]||1;bus.connect(utama);const t=ac.currentTime+.01,x=(m,d,dur,v,o)=>n(m,t+d,dur,v,o,bus);
+ ({tombol:()=>{x(101,0,.05,.22);desis(t,.025,.18,2770,'bandpass',bus);n(33,t,.05,.2,{},bus)},
  kembali:()=>{x(79,0,.1,.16,{j:'triangle'});x(72,.08,.16,.16,{j:'triangle'})},
  main:()=>[60,67,72,76,84].forEach((m,i)=>x(m,i*.07,i===4?.5:.14,.09,{j:'square',f:2500})),
  rahasia:()=>[76,80,83,87,92,95].forEach((m,i)=>x(m,i*.09,1,.09)),
  pilihWarna:()=>{x(72,0,.12,.2,{g:2});x(91,.1,.4,.1)},
- tebas:()=>{desis(t,.2,.35,2500,'bandpass',utama);x(62,0,.15,.12,{j:'sawtooth',g:.3,f:1500})}})[k]()}
-return{bangun:mulai,musik,berhenti,efek,get nama(){return nama},volume(v){keras=v;if(utama)utama.gain.value=v}}})();
+ geser:()=>desis(t,.16,.09,1400,'bandpass',bus),
+ ketuk:()=>x(84,0,.07,.07,{j:'triangle',g:.7}),
+ coret:()=>x([72,74,76,79,81,84,86,88][Math.min(7,Math.max(0,p*8|0))],0,.12,.07,{j:'triangle'}),
+ tebas:()=>{desis(t,.2,.35,2500,'bandpass',bus);x(62,0,.15,.12,{j:'sawtooth',g:.3,f:1500})}})[k]()}
+return{bangun:mulai,get hidup(){return !!ac&&ac.state==='running'},musik,berhenti,efek,get nama(){return nama},volume(v){keras=v;if(utama)utama.gain.value=v}}})();
 window.Suara=Suara;
 // pemasangan di halaman portofolio (game mengatur musiknya sendiri di pcb.html)
 if(!/pcb\.html/.test(location.pathname))addEventListener('DOMContentLoaded',()=>{
  let mati=false,disentuh=false,tahan;try{mati=localStorage.getItem('musik')==='mati'}catch(e){}
  const utama=!!document.getElementById('penuh'),tb=document.createElement('button');tb.type='button';
  const tulis=()=>tb.textContent=mati?'♪ Suara mati':'♪ Suara nyala';tulis();
- tb.style.cssText='position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:100000;padding:8px 12px;border:0;border-radius:8px;background:#17150de6;color:#ffc805;font:800 12px system-ui';
+ tb.style.cssText='position:fixed;right:12px;bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:100000;padding:8px 12px;border:0;border-radius:8px;background:#17150de6;color:#ffc805;font:800 12px system-ui';
  document.body.append(tb);
  tb.onclick=()=>{mati=!mati;try{localStorage.setItem('musik',mati?'mati':'nyala')}catch(e){}tulis();atur()};
  function atur(){if(!disentuh)return;if(mati||document.hidden){Suara.berhenti();return}
   const tema=document.getElementById('tema');
   if(tema&&tema.getClientRects().length)Suara.musik('warna');else if(Date.now()-(window.fungiAktif||0)<600)Suara.musik('fungi');else if(utama)Suara.musik('porto');else Suara.berhenti()}
+ // gerbang masuk halaman utama: satu ketukan membuka web sekaligus mengizinkan suara
+ // hanya sekali per tab: sessionStorage hilang saat tab ditutup
+ let sudah=false;try{sudah=sessionStorage.getItem('masuk')==='1'}catch(e){}
+ const pasangGerbang=()=>{const gerbang=document.createElement('button');gerbang.type='button';gerbang.textContent='♪ Ketuk untuk mulai';
+  gerbang.style.cssText='position:fixed;inset:0;width:100%;z-index:100001;border:0;background:#07070c;color:#ffc805;font:800 22px system-ui;cursor:pointer';
+  gerbang.onclick=()=>{try{sessionStorage.setItem('masuk','1')}catch(e){}disentuh=true;Suara.bangun();atur();gerbang.remove()};
+  document.body.append(gerbang)};
+ if(utama&&!sudah)pasangGerbang();
+ else if(!mati){Suara.bangun();setTimeout(()=>{if(Suara.hidup){disentuh=true;atur();return}
+  // saat refresh: minta ketukan hanya kalau layar pilih warna tampil
+  const segar=performance.getEntriesByType('navigation')[0]?.type==='reload';
+  if(utama&&segar&&!disentuh&&document.getElementById('tema')?.getClientRects().length)pasangGerbang()},300)}
  setInterval(atur,400);document.addEventListener('visibilitychange',atur);
  addEventListener('pointerdown',e=>{disentuh=true;Suara.bangun();atur();
   const b=e.target.closest('button');if(b&&/potret|drone/i.test(b.textContent)&&!mati)tahan=setTimeout(()=>Suara.efek('rahasia'),1500)},true);
+ // suara geser, coret, dan ketuk di area selain tombol
+ let gx=0,gy=0,jeda=0;
+ const bunyi=(k,p,sela)=>{const n=Date.now();if(mati||!disentuh||n-jeda<sela)return;jeda=n;Suara.efek(k,p)};
+ const coretan=el=>el.tagName==='CANVAS'&&el.style.touchAction==='none';
+ addEventListener('pointerdown',e=>{gx=e.clientX;gy=e.clientY},true);
+ addEventListener('pointermove',e=>{if(e.buttons&&coretan(e.target)){const r=e.target.getBoundingClientRect();bunyi('coret',1-(e.clientY-r.top)/r.height,70)}},true);
+ addEventListener('touchmove',e=>{const s=e.touches[0];if(coretan(e.target)||Math.hypot(s.clientX-gx,s.clientY-gy)<50)return;gx=s.clientX;gy=s.clientY;bunyi('geser',0,160)},{capture:true,passive:true});
+ addEventListener('click',e=>{if(!e.target.closest('a,button,[role=button],input,select,textarea'))bunyi('ketuk',0,60)},true);
  for(const k of['pointerup','pointercancel'])addEventListener(k,()=>clearTimeout(tahan),true);
  addEventListener('click',e=>{const a=e.target.closest('a,button,[role=button]');if(!a||a===tb||mati)return;
   const h=a.getAttribute('href')||'',game=h.includes('pcb.html');
