@@ -9,7 +9,7 @@ addEventListener('DOMContentLoaded',()=>{
   tempat.after(w);
   const tombol=w.querySelector('.buka'),f=w.querySelector('form'),k=f.querySelector('input'),s=w.querySelector('p');
   let lapis=null,raf=0;
-  const tutup=()=>{window.berdua=false;cancelAnimationFrame(raf);if(lapis)lapis.remove();lapis=null};
+  const tutup=()=>{window.cinta='';window.berdua=false;cancelAnimationFrame(raf);if(lapis)lapis.remove();lapis=null};
   const u=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
   const halus=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
 
@@ -158,11 +158,30 @@ addEventListener('DOMContentLoaded',()=>{
     const garis=(q,w,l,f)=>{q.strokeStyle=w;q.lineWidth=l;q.beginPath();f();q.stroke()};
     // foto ditampilkan sebagai piksel seperti menu Potret, bukan sebagai drone
     const susun=(o,tinggi,cx)=>{const sel=tinggi/o.h;return o.titik.map(d=>({x:cx+(d.x-o.w/2)*sel,y:430-tinggi+d.y*sel,c:d.c.startsWith('#')?d.c.slice(1).match(/../g).map(v=>parseInt(v,16)).join():d.c,al:d.al||1,px:sel,s:1}))};
-    const piksel=im=>{const w=64,h=Math.round(w*im.height/im.width),c=document.createElement('canvas');c.width=w;c.height=h;
+    const piksel=(im,w=64)=>{const h=Math.round(w*im.height/im.width),c=document.createElement('canvas');c.width=w;c.height=h;
       const q=c.getContext('2d');q.drawImage(im,0,0,w,h);const p=q.getImageData(0,0,w,h).data,titik=[];
       for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if(p[i+3]>127)titik.push({x,y,c:p[i]+','+p[i+1]+','+p[i+2]})}
       return{w,h,titik}};
-    const saya=foto.fs?aku.map(piksel):[titikAsli()||piksel(kecilKeGambar(IHSAN))],mereka=dia.map(piksel);
+    // foto 1-2 = orang, foto 3 dan seterusnya = kembang api
+    const saya=foto.fs?aku.slice(0,2).map(im=>piksel(im)):[titikAsli()||piksel(kecilKeGambar(IHSAN))],mereka=dia.slice(0,2).map(im=>piksel(im));
+    const apiSaya=foto.fs?aku.slice(2).map(im=>piksel(im,96)):[],apiDia=dia.slice(2).map(im=>piksel(im,96));
+    let api=[];
+    try{api=(await Promise.all((window.KEMBANG||[]).map(muat))).map(im=>piksel(im,im.width))}catch(e){}
+    if(lapis!==kanvas)return;
+    const muatkan=(o,cx)=>susun(o,Math.min(260,360*o.h/o.w),cx);
+    const tahunBaru=titikkan(q=>{tulis(q,'HAPPY NEW YEAR',60,62,'#4de8ff');tulis(q,'2027',135,86,'#ff5fa2')},5);
+    const ada=api.length||apiSaya.length||apiDia.length;
+    const pesta=Array.from({length:ada?5:1},(_,i)=>{
+      const a=apiSaya.length?muatkan(apiSaya[i%apiSaya.length],200):[],b=apiDia.length?muatkan(apiDia[i%apiDia.length],600):[];
+      return[a,b]});
+    // tiap putaran urutan gambar (warna) diacak: 5 pasang dari 6 gambar
+    const posisi=api.map(o=>[muatkan(o,200),muatkan(o,600)]);
+    let urutanLama='';
+    const acakPesta=()=>{if(!posisi.length)return;let u;
+      do{u=posisi.map((_,i)=>i);for(let i=u.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[u[i],u[j]]=[u[j],u[i]]}}while(u.length>1&&(u.join()===urutanLama||u.join()===window.warnaTerakhir));
+      urutanLama=window.warnaTerakhir=u.join();
+      const slot=[0,1,2,3,4,5,0,2,1,3].map(i=>u[i%u.length]);
+      pesta.forEach((p,i)=>{p[0]=posisi[slot[i*2]][0];p[1]=posisi[slot[i*2+1]][1]})};
     const berdua=Array.from({length:Math.max(saya.length,mereka.length)},(_,i)=>susun(saya[i%saya.length],385,265).concat(susun(mereka[i%mereka.length],331,545)));
     const adegan=[
       [q=>{tulis(q,'HAI',130,120,'#4de8ff');tulis(q,'MENTARI',270,140,'#ff5fa2')},6],
@@ -176,8 +195,8 @@ addEventListener('DOMContentLoaded',()=>{
           for(let i=0;i<6;i++)garis(q,w,6,()=>q.arc(x+Math.cos(i*1.047)*36,y+Math.sin(i*1.047)*36,22,0,6.29));
           garis(q,'#fff',15,()=>q.arc(x,y,7,0,6.29))}},6],
       [q=>{tulis(q,'SENYUM',140,120,'#ffd23f');tulis(q,'TERUS YA',270,110,'#ffd23f')},6],
-      ...berdua,
-      [q=>{tulis(q,'HAPPY NEW YEAR',120,70,'#4de8ff');tulis(q,'2027',270,180,'#ff5fa2')},6]
+      // teksnya drone, kembang apinya digambar terpisah di bawah
+      ...pesta.map(()=>tahunBaru)
     ].map(a=>(typeof a[0]==='function'?titikkan(a[0],a[1]):a).sort((a,b)=>a.x-b.x||a.y-b.y));
     const N=Math.max(...adegan.map(a=>a.length));
     const sebar=a=>Array.from({length:N},(_,i)=>{const j=i*a.length/N,k=j|0;return{...a[k],mati:i>0&&(j-a.length/N|0)===k&&j>=a.length/N}});
@@ -202,6 +221,33 @@ addEventListener('DOMContentLoaded',()=>{
       for(let i=0;i<260;i++){q.fillStyle=pilih();q.globalAlpha=Math.random()*.45;q.fillRect(Math.random()*800,437+Math.random()*40,1.5,2+Math.random()*9)}
       q.globalAlpha=1;for(let x=0;x<800;x+=7){q.fillStyle='#ffc36b';q.fillRect(x,434,2,2)}}
     const diam=matchMedia('(prefers-reduced-motion: reduce)').matches,mulai=performance.now();
+    // kembang api: sumbu disulut, roket meluncur, meledak jadi gambar foto 3, 4, 5
+    let sudahBunyi=new Set();
+    let putaranWarna=-1;
+    const bunyi=(nama,kunci)=>{if(sudahBunyi.has(kunci))return;sudahBunyi.add(kunci);
+      let mati=false;try{mati=localStorage.getItem('musik')==='mati'}catch(e){}
+      if(!mati&&window.Suara)Suara.efek(nama)};
+    const kembangApi=(g,sisi,f,n,sx,sy)=>{
+      sisi.forEach((titik,j)=>{if(!titik.length)return;
+        const t=f-j*450,x0=j?600:200,y1=430-Math.min(260,Math.max(...titik.map(d=>430-d.y)))/2,kunci=n+'-'+j;
+        if(t<0)return;
+        const bintik=(x,y,r,w,a)=>{g.globalAlpha=a;g.fillStyle=w;g.fillRect((x-r/2)*sx,(y-r/2)*sy,r*sx,r*sy)};
+        if(t<900){bunyi('sulut',kunci+'s');
+          bintik(x0,432,9,'#ffb45e',1);
+          for(let i=0;i<16;i++){const a=Math.random()*6.283,r=Math.random()*34;bintik(x0+Math.cos(a)*r,420+Math.sin(a)*r,4.5,i%3?'#ffd23f':'#fff',Math.random())}
+        }else if(t<2100){bunyi('luncur',kunci+'l');
+          const u=(t-900)/1200,y=432+(y1-432)*(1-(1-u)*(1-u));
+          bintik(x0,y,7,'#fff',1);
+          for(let i=1;i<18;i++)bintik(x0+(Math.random()-.5)*i*.8,y+i*6*(1-u*.6),3,i<7?'#ffd23f':'#ff7a3d',1-i/18);
+        }else{bunyi('ledak',kunci+'d');
+          const d=t-2100,m=1-Math.pow(1-Math.min(1,d/900),3),jatuh=Math.max(0,f-6200)/800;
+          if(d<220){g.globalAlpha=(1-d/220)*.8;g.drawImage(lampu('255,225,160'),(x0-110)*sx,(y1-110)*sy,220*sx,220*sy)}
+          titik.forEach((p,i)=>{const kedip=d<900?1:.85+.15*Math.sin(f/90+i);
+            bintik(x0+(p.x-x0)*m,y1+(p.y-y1)*m+jatuh*jatuh*45,p.px*1.05,'rgb('+p.c+')',Math.max(0,(1-jatuh)*kedip))});
+        }
+      });
+      g.globalAlpha=1;
+    };
     const gambar=kini=>{
       const t=Math.max(0,kini-mulai),n=Math.floor(t/7000),f=t%7000,p=Math.min(3,devicePixelRatio||1);
       const W=Math.round(asal.offsetWidth*p),H=Math.round(asal.offsetHeight*p);
@@ -218,6 +264,9 @@ addEventListener('DOMContentLoaded',()=>{
         else{g.globalAlpha=nyala*(.88+.12*Math.sin(t/300+i));g.drawImage(lampu(o.c),x-z/2,y-z/2,z,z)}
       }
       g.globalAlpha=1;g.globalCompositeOperation='source-over';
+      const urut=n%bentuk.length-(bentuk.length-pesta.length);
+      const siklus=n/bentuk.length|0;if(siklus!==putaranWarna){putaranWarna=siklus;acakPesta()}
+      if(urut>=0)kembangApi(g,pesta[urut],f,n,sx,sy);
       raf=requestAnimationFrame(gambar);
     };
     raf=requestAnimationFrame(gambar);
@@ -253,6 +302,10 @@ addEventListener('DOMContentLoaded',()=>{
         const sudah=terbuka(m);
         if(!sudah&&m==='mentari')b.click();
         tahan=true;tekan(m);
+        // bunyi dan backsound langsung saat mode rahasia terbuka
+        if(!sudah){window.cinta=m==='drone'?'cintaDrone':'cintaPotret';
+          let senyap=false;try{senyap=localStorage.getItem('musik')==='mati'}catch(x){}
+          if(!senyap&&window.Suara){Suara.efek('rahasia');Suara.musik(window.cinta)}}
         if(navigator.vibrate)navigator.vibrate(60);
         if(!sudah)w.scrollIntoView({block:'center',behavior:'smooth'});
       };
@@ -288,7 +341,12 @@ addEventListener('DOMContentLoaded',()=>{
       var isi=foto;
     }catch(err){s.textContent='Kata kuncinya belum tepat.';return}
     f.hidden=true;k.value='';s.textContent='Kata kunci benar.';
-    try{await (mode==='drone'?pertunjukan:tampil)(isi)}
+    const drone=mode==='drone';
+    window.Suara&&Suara.efek(drone?'manisDrone':'manisPotret');
+    try{const jalan=(drone?pertunjukan:tampil)(isi);
+      // tampil/pertunjukan memanggil tutup(), jadi lagunya dipasang lagi di sini
+      if(lapis)window.cinta=drone?'cintaDrone':'cintaPotret';
+      await jalan}
     catch(err){s.textContent='Gagal menampilkan: '+err.message}
   };
 });

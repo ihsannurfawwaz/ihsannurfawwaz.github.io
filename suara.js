@@ -11,6 +11,18 @@ const brass=(m,t,d,v)=>{n(m,t,d,v,{j:'sawtooth',a:.04,f:1700});n(m+.08,t,d,v*.7,
 const senar=(ak,t,d,v)=>ak.forEach(m=>n(m,t,d,v,{j:'sawtooth',a:d*.3,f:900}));
 // tiap lagu: [tempo, fungsi(langkah 1/16, waktu, lama 1 langkah)]
 const LAGU={
+// mode rahasia potret: kotak musik lembut (F mayor)
+cintaPotret:[72,(i,t,l)=>{const b=(i>>4)%8,ak=[[53,60,65,69],[50,57,62,65],[46,53,58,62],[48,55,60,64]][b%4],
+ mel=[81,79,77,72, 77,76,74,0, 74,77,82,81, 79,0,76,79, 81,84,81,77, 82,81,77,74, 77,0,74,77, 76,79,77,0][b*4+((i>>2)&3)];
+ if(i%4===0&&mel){n(mel,t,1.4,.085);n(mel+12,t,.5,.018)}
+ if(i%2===0)n(ak[[0,1,2,3,2,1,2,1][(i>>1)%8]],t,.9,.04,{j:'triangle'});
+ if(i%16===0){n(ak[0]-12,t,l*14,.07);senar(ak.slice(1),t,l*17,.012)}}],
+// mode rahasia drone show: lebih megah dan melayang (D mayor)
+cintaDrone:[84,(i,t,l)=>{const b=(i>>4)%8,ak=[[50,57,62,66],[45,57,61,64],[47,54,59,62],[43,55,59,62]][b%4];
+ if(i%16===0){senar(ak.slice(1),t,l*17,.03);n(ak[0]-12,t,l*15,.1,{j:'triangle'})}
+ if(i%2===0)n(ak[1+((i>>1)%3)]+12,t,.5,.028,{j:'triangle'});
+ const mel=[78,81, 76,73, 74,78, 79,81, 86,85, 81,76, 78,74, 71,73][b*2+((i>>3)&1)];
+ if(i%8===0){n(mel,t,l*9,.075,{a:.08});n(mel,t,l*9,.025,{j:'sawtooth',a:.15,f:1500})}}],
 fungi:[75,(i,t,l)=>{const m=[79,0,76,79,84,0,83,79,81,0,77,81,86,0,84,81][i%16],a=[60,65,60,67][(i>>3)%4];if(m){n(m,t,.9,.08);n(m+12,t,.4,.02)}if(i%4===0)n(a-12,t,.5,.11)}],
 warna:[100,(i,t,l)=>{const b=(i>>4)%4,ak=[[50,57,62,66],[55,59,62,67],[50,57,62,66],[45,57,61,64]][b],
  mel=[69,0,66,69, 71,0,74,71, 69,66,69,74, 73,0,69,0][b*4+((i>>2)&3)];
@@ -33,11 +45,14 @@ vaderSerang:[132,(i,t,l)=>{const r=[43,44,43,41][(i>>4)%4];
  n(r-(i%8<4?0:-1),t,l*.8,.1,{j:'sawtooth',f:600});if(i%4===0)taiko(t,.5);if([2,3,10,11,14,15].includes(i%16))snare(t,.12);
  if([0,3,6].includes(i%16)){brass(r+12,t,l*2.5,.1);brass(r+18,t,l*2.5,.07)}const mel={8:67,10:70,12:74,24:75,28:74,40:67,42:70,44:73,56:66}[i%64];if(mel)brass(mel,t,l*4,.09)}]};
 // pengali volume untuk suara yang perlu lebih keras (yang tidak ditulis = 1)
-const KUAT={kembali:2.2,main:1.8,rahasia:1.8,pilihWarna:2,geser:5,ketuk:5,coret:4.5,warna:1.8,porto:1.8};
+const KUAT={kembali:2.2,main:1.8,rahasia:1.8,pilihWarna:2,geser:5,ketuk:5,coret:4.5,warna:1.8,porto:1.8,
+ manisPotret:1.8,manisDrone:1.8,cintaPotret:1.8,cintaDrone:1.6,sulut:4,luncur:4,ledak:2.8};
 function berhenti(){if(!kini)return;clearInterval(kini);kini=0;nama='';const j=jalur;j.gain.setTargetAtTime(0,ac.currentTime,.12);setTimeout(()=>j.disconnect(),900)}
 function musik(k){mulai();if(k===nama)return;berhenti();nama=k;jalur=ac.createGain();jalur.gain.value=KUAT[k]||1;jalur.connect(utama);const[bpm,f]=LAGU[k],l=15/bpm;let i=0,t=ac.currentTime+.08;
  const isi=()=>{if(t<ac.currentTime)t=ac.currentTime;while(t<ac.currentTime+.25){f(i++,t,l);t+=l}};isi();kini=setInterval(isi,60)}
 function efek(k,p=0){mulai();const bus=ac.createGain();bus.gain.value=KUAT[k]||1;bus.connect(utama);const t=ac.currentTime+.01,x=(m,d,dur,v,o)=>n(m,t+d,dur,v,o,bus);
+ // musik mengalah sebentar saat kembang api berbunyi
+ if(kini&&/^(sulut|luncur|ledak)$/.test(k)){const g=jalur.gain,asli=KUAT[nama]||1;g.cancelScheduledValues(t);g.setTargetAtTime(asli*.4,t,.05);g.setTargetAtTime(asli,t+1.4,.35)}
  ({tombol:()=>{x(101,0,.05,.22);desis(t,.025,.18,2770,'bandpass',bus);n(33,t,.05,.2,{},bus)},
  kembali:()=>{x(79,0,.1,.16,{j:'triangle'});x(72,.08,.16,.16,{j:'triangle'})},
  main:()=>[60,67,72,76,84].forEach((m,i)=>x(m,i*.07,i===4?.5:.14,.09,{j:'square',f:2500})),
@@ -46,18 +61,25 @@ function efek(k,p=0){mulai();const bus=ac.createGain();bus.gain.value=KUAT[k]||1
  geser:()=>desis(t,.16,.09,1400,'bandpass',bus),
  ketuk:()=>x(84,0,.07,.07,{j:'triangle',g:.7}),
  coret:()=>x([72,74,76,79,81,84,86,88][Math.min(7,Math.max(0,p*8|0))],0,.12,.07,{j:'triangle'}),
+ manisPotret:()=>[[84,0],[88,.11],[91,.22],[96,.36]].forEach(([m,d])=>{x(m,d,.35,.1);x(m+12,d,.15,.02)}),
+ manisDrone:()=>{x(79,0,.16,.11,{j:'triangle',g:1.5});x(86,.17,.16,.11,{j:'triangle',g:1.33});[93,98,102].forEach((m,i)=>x(m,.36+i*.08,.45,.06))},
+ sulut:()=>{for(let i=0;i<22;i++)desis(t+i*.045+Math.random()*.02,.05,.05+Math.random()*.08,3500+Math.random()*3000,'highpass',bus)},
+ luncur:()=>{n(72,t,1.15,.06,{g:2.8,a:.15},bus);desis(t,1.1,.06,2500,'bandpass',bus)},
+ ledak:()=>{n(50,t,.6,.4,{g:.35},bus);desis(t,.7,.35,900,'lowpass',bus);desis(t,.25,.18,1800,'bandpass',bus);
+  for(let i=0;i<28;i++)desis(t+.15+Math.random()*1.1,.03,.03+Math.random()*.08,3000+Math.random()*3000,'highpass',bus)},
  tebas:()=>{desis(t,.2,.35,2500,'bandpass',bus);x(62,0,.15,.12,{j:'sawtooth',g:.3,f:1500})}})[k]()}
 return{bangun:mulai,get hidup(){return !!ac&&ac.state==='running'},musik,berhenti,efek,get nama(){return nama},volume(v){keras=v;if(utama)utama.gain.value=v}}})();
 window.Suara=Suara;
 // pemasangan di halaman portofolio (game mengatur musiknya sendiri di pcb.html)
 if(!/pcb\.html/.test(location.pathname))addEventListener('DOMContentLoaded',()=>{
- let mati=false,disentuh=false,tahan;try{mati=localStorage.getItem('musik')==='mati'}catch(e){}
+ let mati=false,disentuh=false;try{mati=localStorage.getItem('musik')==='mati'}catch(e){}
  const utama=!!document.getElementById('penuh'),tb=document.createElement('button');tb.type='button';
  const tulis=()=>tb.textContent=mati?'♪ Suara mati':'♪ Suara nyala';tulis();
  tb.style.cssText='position:fixed;right:12px;bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:100000;padding:8px 12px;border:0;border-radius:8px;background:#17150de6;color:#ffc805;font:800 12px system-ui';
  document.body.append(tb);
  tb.onclick=()=>{mati=!mati;try{localStorage.setItem('musik',mati?'mati':'nyala')}catch(e){}tulis();atur()};
  function atur(){if(!disentuh)return;if(mati||document.hidden){Suara.berhenti();return}
+  if(window.cinta){Suara.musik(window.cinta);return}
   const tema=document.getElementById('tema');
   if(tema&&tema.getClientRects().length)Suara.musik('warna');else if(Date.now()-(window.fungiAktif||0)<600)Suara.musik('fungi');else if(utama)Suara.musik('porto');else Suara.berhenti()}
  // gerbang masuk halaman utama: satu ketukan membuka web sekaligus mengizinkan suara
@@ -73,8 +95,7 @@ if(!/pcb\.html/.test(location.pathname))addEventListener('DOMContentLoaded',()=>
   const segar=performance.getEntriesByType('navigation')[0]?.type==='reload';
   if(utama&&segar&&!disentuh&&document.getElementById('tema')?.getClientRects().length)pasangGerbang()},300)}
  setInterval(atur,400);document.addEventListener('visibilitychange',atur);
- addEventListener('pointerdown',e=>{disentuh=true;Suara.bangun();atur();
-  const b=e.target.closest('button');if(b&&/potret|drone/i.test(b.textContent)&&!mati)tahan=setTimeout(()=>Suara.efek('rahasia'),1500)},true);
+ addEventListener('pointerdown',e=>{disentuh=true;Suara.bangun();atur();},true);
  // suara geser, coret, dan ketuk di area selain tombol
  let gx=0,gy=0,jeda=0;
  const bunyi=(k,p,sela)=>{const n=Date.now();if(mati||!disentuh||n-jeda<sela)return;jeda=n;Suara.efek(k,p)};
@@ -83,7 +104,6 @@ if(!/pcb\.html/.test(location.pathname))addEventListener('DOMContentLoaded',()=>
  addEventListener('pointermove',e=>{if(e.buttons&&coretan(e.target)){const r=e.target.getBoundingClientRect();bunyi('coret',1-(e.clientY-r.top)/r.height,70)}},true);
  addEventListener('touchmove',e=>{const s=e.touches[0];if(coretan(e.target)||Math.hypot(s.clientX-gx,s.clientY-gy)<50)return;gx=s.clientX;gy=s.clientY;bunyi('geser',0,160)},{capture:true,passive:true});
  addEventListener('click',e=>{if(!e.target.closest('a,button,[role=button],input,select,textarea'))bunyi('ketuk',0,60)},true);
- for(const k of['pointerup','pointercancel'])addEventListener(k,()=>clearTimeout(tahan),true);
  addEventListener('click',e=>{const a=e.target.closest('a,button,[role=button]');if(!a||a===tb||mati)return;
   const h=a.getAttribute('href')||'',game=h.includes('pcb.html');
   Suara.efek(game?'main':/kembali|tutup|keluar|✕|←/i.test(a.textContent)?'kembali':a.closest('#tema')?'pilihWarna':'tombol');
