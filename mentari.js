@@ -9,12 +9,12 @@ addEventListener('DOMContentLoaded',()=>{
   tempat.after(w);
   const tombol=w.querySelector('.buka'),f=w.querySelector('form'),k=f.querySelector('input'),s=w.querySelector('p');
   let lapis=null,raf=0;
-  const tutup=()=>{cancelAnimationFrame(raf);if(lapis)lapis.remove();lapis=null};
+  const tutup=()=>{window.berdua=false;cancelAnimationFrame(raf);if(lapis)lapis.remove();lapis=null};
   const u=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
   const halus=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
 
   function tampil(foto){
-    const asal=tempat.querySelector('canvas');
+    const asal=[...tempat.querySelectorAll('canvas')].filter(x=>x!==lapis).sort((a,b)=>b.offsetWidth*b.offsetHeight-a.offsetWidth*a.offsetHeight)[0];
     if(!asal){s.textContent='Layar jam belum ketemu.';return}
     tutup();
     lapis=document.createElement('canvas');
@@ -33,7 +33,9 @@ addEventListener('DOMContentLoaded',()=>{
       for(let y=0;y<data.h;y++)for(let x=0;x<data.w;x++){const i=(y*data.w+x)*4;if(px[i+3]<128)continue;const sudut=Math.random()*6.283;
         a.push({x,y,c:'rgb('+px[i]+','+px[i+1]+','+px[i+2]+')',ax:Math.cos(sudut),ay:Math.sin(sudut),tunda:(1-y/data.h)*900+Math.random()*350})}
       return{w:data.w,h:data.h,titik:a}};
-    const semuaDia=[foto,...(foto.lain||[])].map(buat),semuaAku=(foto.aku&&foto.aku.length?foto.aku:[IHSAN]).map(buat);
+    const semuaDia=[foto,...(foto.lain||[])].map(buat),asli=titikAsli();
+    const semuaAku=foto.aku&&foto.aku.length?foto.aku.map(buat):[asli?{w:asli.w,h:asli.h,titik:asli.titik.map(d=>({...d,r:Math.random(),ax:Math.cos(d.x*7+d.y),ay:Math.sin(d.x*7+d.y),tunda:(1-d.y/asli.h)*900+Math.random()*350}))}:buat(IHSAN)];
+    window.berdua=true;
     // potret Ihsan disimpan sendiri, tidak lagi diambil dari layar yang beranimasi
     const saya=u(IHSAN.p),titikI=[];
     for(let y=0;y<IHSAN.h;y++)for(let x=0;x<IHSAN.w;x++){
@@ -44,14 +46,8 @@ addEventListener('DOMContentLoaded',()=>{
     const gambar=kini=>{
       const t=kini-mulai,W=asal.width,H=asal.height;
       if(lapis.width!==W||lapis.height!==H){lapis.width=W;lapis.height=H}
-      Object.assign(lapis.style,{left:asal.offsetLeft+'px',top:asal.offsetTop+'px',width:asal.offsetWidth+'px',height:asal.offsetHeight+'px',borderRadius:getComputedStyle(asal).borderRadius});
+      Object.assign(lapis.style,{left:asal.offsetLeft+asal.clientLeft+'px',top:asal.offsetTop+asal.clientTop+'px',width:asal.clientWidth+'px',height:asal.clientHeight+'px',borderRadius:'10px'});
       g.clearRect(0,0,W,H);
-      // tutup seluruh sisi kiri layar, tepi kanannya dibuat memudar
-      const d0=baca.getImageData(W*.01|0,H*.93|0,1,1).data,rgb=d0[0]+','+d0[1]+','+d0[2];
-      const pudar=g.createLinearGradient(W*.455,0,W*.478,0);
-      pudar.addColorStop(0,'rgb('+rgb+')');pudar.addColorStop(1,'rgba('+rgb+',0)');
-      g.fillStyle=pudar;g.fillRect(0,0,W*.478,H);
-      // Ihsan (165 cm) lebih tinggi daripada Mentari (sekitar 154 cm)
       // efek bergantian: tiap efek masuk, tampil, lalu bubar
       const NAMA=['Drone Show','Susun Titik','Geser','Hujan Piksel','Plasma','Ledakan','Gelombang','Glitch','Pindai'];
       const jalan=diam?4000:Math.max(0,t-200),ef=diam?0:Math.floor(jalan/6200)%NAMA.length,fase=jalan%6200;
@@ -81,7 +77,7 @@ addEventListener('DOMContentLoaded',()=>{
           else if(ef===6){x+=Math.sin(ny*14+t/220)*sel*(2+s*14);y+=s*sel*20*Math.sin(nx*9)}
           else if(ef===7){const g1=Math.sin((d.y>>2)*91.7+(t/110|0)*13.1);if(Math.abs(g1)>.93){x+=g1*sel*7;warna=g1>0?'#0ff':'#f0f'}x+=s*g1*W*.25}
           else if(s>.02){warna='#fff';x+=s*sel*3}
-          g.globalAlpha=Math.min(1,m*2);g.fillStyle=warna;
+          g.globalAlpha=Math.min(1,m*2)*(d.al||1);g.fillStyle=warna;
           g.fillRect(x,y,uk,uk);
         }
       };
@@ -132,8 +128,19 @@ addEventListener('DOMContentLoaded',()=>{
       const X=x|0,Y=y|0;if(d[(Y*800+X)*4+3]>140)tambah(X,Y,halusnya*1.3,T[Y*800+X]*.2)}
     return hasil;
   }
+  function titikAsli(){
+    const a=(window.titikIhsan||[]).filter(d=>!(d.i%2||d.j%2));if(!a.length)return null;
+    const x0=Math.min(...a.map(d=>d.i)),x1=Math.max(...a.map(d=>d.i)),y0=Math.min(...a.map(d=>d.j));
+    return{w:(x1-x0)/2+1,h:(160-y0)/2,titik:a.map(d=>({x:(d.i-x0)/2,y:(d.j-y0)/2,c:d.c,l:d.a,al:.3+d.a*.7}))};
+  }
+  function gambarAsli(){
+    const p=titikAsli();if(!p)return kecilKeGambar(IHSAN);
+    const c=document.createElement('canvas');c.width=p.w*7;c.height=p.h*7;const q=c.getContext('2d');
+    for(const d of p.titik){q.globalAlpha=1;q.fillStyle='#000';q.fillRect(d.x*7,d.y*7,6.5,6.5);q.globalAlpha=.45+d.l*.55;q.fillStyle=d.c;q.fillRect(d.x*7,d.y*7,6.5,6.5)}
+    return c;
+  }
   async function pertunjukan(foto){
-    const asal=tempat.querySelector('canvas');
+    const asal=[...tempat.querySelectorAll('canvas')].filter(x=>x!==lapis).sort((a,b)=>b.offsetWidth*b.offsetHeight-a.offsetWidth*a.offsetHeight)[0];
     if(!asal){s.textContent='Layar jam belum ketemu.';return}
     tutup();
     const kanvas=lapis=document.createElement('canvas');kanvas.setAttribute('aria-label','Drone show untuk Mentari');
@@ -143,7 +150,7 @@ addEventListener('DOMContentLoaded',()=>{
     let dia,aku;
     try{
       dia=foto.f?await Promise.all([].concat(foto.f).map(muat)):[kecilKeGambar(foto)];
-      aku=foto.fs?await Promise.all([].concat(foto.fs).map(muat)):[kecilKeGambar(IHSAN)];
+      aku=foto.fs?await Promise.all([].concat(foto.fs).map(muat)):[gambarAsli()];
     }catch(e){s.textContent='Foto gagal dimuat.';return}
     if(lapis!==kanvas)return;
     const orang=(q,im,tinggi,cx,maks=520)=>{let w=tinggi*im.width/im.height;if(w>maks){tinggi*=maks/w;w=maks}q.filter='contrast(1.15) saturate(1.3)';q.drawImage(im,cx-w/2,430-tinggi,w,tinggi)};
@@ -187,10 +194,10 @@ addEventListener('DOMContentLoaded',()=>{
       q.globalAlpha=1;for(let x=0;x<800;x+=7){q.fillStyle='#ffc36b';q.fillRect(x,434,2,2)}}
     const diam=matchMedia('(prefers-reduced-motion: reduce)').matches,mulai=performance.now();
     const gambar=kini=>{
-      const t=kini-mulai,n=Math.floor(t/7000),f=t%7000,p=Math.min(3,devicePixelRatio||1);
+      const t=Math.max(0,kini-mulai),n=Math.floor(t/7000),f=t%7000,p=Math.min(3,devicePixelRatio||1);
       const W=Math.round(asal.offsetWidth*p),H=Math.round(asal.offsetHeight*p);
       if(kanvas.width!==W||kanvas.height!==H){kanvas.width=W;kanvas.height=H}
-      Object.assign(kanvas.style,{left:asal.offsetLeft+'px',top:asal.offsetTop+'px',width:asal.offsetWidth+'px',height:asal.offsetHeight+'px',borderRadius:getComputedStyle(asal).borderRadius});
+      Object.assign(kanvas.style,{left:asal.offsetLeft+asal.clientLeft+'px',top:asal.offsetTop+asal.clientTop+'px',width:asal.clientWidth+'px',height:asal.clientHeight+'px',borderRadius:'10px'});
       const g=kanvas.getContext('2d'),sx=W/800,sy=H/480;
       g.drawImage(kota,0,0,W,H);g.globalCompositeOperation='lighter';
       const ke=bentuk[n%bentuk.length],dari=n?bentuk[(n-1)%bentuk.length]:awal;
@@ -222,28 +229,32 @@ addEventListener('DOMContentLoaded',()=>{
     menu.style.userSelect='none';menu.style.webkitUserSelect='none';menu.style.webkitTouchCallout='none';
     menu.addEventListener('contextmenu',e=>e.preventDefault());
     let x0=0,y0=0;
-    const batal=()=>clearTimeout(waktu);
+    let aksi=null,sejak=0;
+    const batal=()=>{clearTimeout(waktu);aksi=null};
+    // kalau HP sedang sibuk dan timer telat, tahanan tetap dihitung saat jari diangkat
+    const lepas=e=>{if(aksi&&e.timeStamp-sejak>=1100)aksi();batal()};
     const mulaiTahan=(e,titik)=>{
       batal();tahan=false;
       const b=e.target.closest&&e.target.closest('button');if(!b||b.closest('#tema,#mentari'))return;
       const nama=b.textContent.replace(/\s+/g,' ').trim(),m=/drone/i.test(nama)?'drone':/^potret$/i.test(nama)?'mentari':'';
       if(!m)return;
       x0=titik.clientX;y0=titik.clientY;
-      waktu=setTimeout(()=>{
+      sejak=e.timeStamp;aksi=()=>{clearTimeout(waktu);aksi=null;
         const sudah=terbuka(m);
         if(!sudah&&m==='mentari')b.click();
         tahan=true;tekan(m);
         if(navigator.vibrate)navigator.vibrate(60);
         if(!sudah)w.scrollIntoView({block:'center',behavior:'smooth'});
-      },1200);
+      };
+      waktu=setTimeout(aksi,1200);
     };
     // dipasang di document supaya tidak terhalang skrip layar; batal hanya kalau jari diangkat atau bergeser jauh
     const geser=p=>{if(Math.hypot(p.clientX-x0,p.clientY-y0)>25)batal()};
     document.addEventListener('touchstart',e=>mulaiTahan(e,e.touches[0]),{capture:true,passive:true});
     document.addEventListener('touchmove',e=>geser(e.touches[0]),{capture:true,passive:true});
-    document.addEventListener('touchend',batal,true);
+    document.addEventListener('touchend',lepas,true);
     document.addEventListener('mousedown',e=>{if(!e.sourceCapabilities||!e.sourceCapabilities.firesTouchEvents)mulaiTahan(e,e)},true);
-    document.addEventListener('mouseup',e=>{if(!e.sourceCapabilities||!e.sourceCapabilities.firesTouchEvents)batal()},true);
+    document.addEventListener('mouseup',e=>{if(!e.sourceCapabilities||!e.sourceCapabilities.firesTouchEvents)lepas(e)},true);
     [...menu.children].forEach(b=>b.addEventListener('click',()=>{tutup();f.hidden=true;s.textContent=''}));
     menu.addEventListener('click',e=>{
       const b=e.target.closest('button');if(!b)return;
@@ -264,7 +275,10 @@ addEventListener('DOMContentLoaded',()=>{
       const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(k.value.trim().toLowerCase()),'PBKDF2',false,['deriveKey']);
       const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:u(D.s),iterations:600000},m,{name:'AES-GCM',length:256},false,['decrypt']);
       const foto=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u(D.v)},key,u(D.x))));
-      f.hidden=true;k.value='';s.textContent='';(mode==='drone'?pertunjukan:tampil)(foto);
-    }catch(err){s.textContent='Kata kuncinya belum tepat.'}
+      var isi=foto;
+    }catch(err){s.textContent='Kata kuncinya belum tepat.';return}
+    f.hidden=true;k.value='';s.textContent='Kata kunci benar.';
+    try{await (mode==='drone'?pertunjukan:tampil)(isi)}
+    catch(err){s.textContent='Gagal menampilkan: '+err.message}
   };
 });

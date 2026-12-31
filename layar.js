@@ -182,7 +182,7 @@ document.querySelectorAll('[data-layar]').forEach(wadah=>{
     c.globalCompositeOperation='source-over';kota()};
   const gambar=[
     ()=>{const{tgl}=info(),umur=(Date.now()-mulai)%14000;
-      potret();
+      window.titikIhsan=titik;if(!window.berdua)potret(); // disambung dengan mentari.js
       panel(385,78,400,212,'#ffc80588');angka(590,125,11.8);
       c.textAlign='left';teks('WAKTU SEKARANG',470,104,13,'#ffc805',0);bilahDetik(415,262,340);
       panel(420,310,330,52,'#ffc805');teks(tgl.toUpperCase(),585,343,19,'#fff6d5',14,'#ffc805');
