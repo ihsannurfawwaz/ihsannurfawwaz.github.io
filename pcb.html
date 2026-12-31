@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
+<script src="suara.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <title>Dunia PCB</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -3227,24 +3228,13 @@ function athensAtur() {
   return true;
 }
 setInterval(() => {
-  if (athensAtur()) return; // Atos memakai musik Athens, hero lain tetap lagu 8-bit
-  if (!audioKtx || musikMati || document.hidden || !gacha.hidden) return;
-  const t = audioKtx.currentTime, perang = musuh.length > 0;
-  if (perang !== tegang) { tegang = perang; ketuk = 0; }
-  if (jadwal < t) jadwal = t + .05;
-  const lagu = tegang ? LAGU.tempur : LAGU.santai, jeda = 30 / lagu.tempo;
-  while (jadwal < t + .3) {
-    const i = ketuk % 32, akar = lagu.bass[i >> 3], n = lagu.nada[i];
-    if (n) nada(HZ(n), jadwal, jeda * .9, .028, 'square');
-    if (tegang || i % 2 === 0) nada(HZ(akar + (i % 4 >= 2 ? 12 : 0)), jadwal, jeda * .85, .09, 'triangle');
-    if (i % 4 === 2) ketukDrum(jadwal, .035, .08);
-    else if (tegang) ketukDrum(jadwal, .012, .03);
-    if (tegang && i % 4 === 0) nada(150, jadwal, .1, .18, 'triangle', 45);
-    jadwal += jeda; ketuk++;
-  }
-}, 80);
+  const atos = athensAtur();
+  if (atos || !audioKtx || musikMati || document.hidden || !gacha.hidden) { Suara.berhenti(); return; }
+  const perang = musuh.length > 0, vd = pilihan.karakter === 'vader';
+  Suara.musik(vd ? (perang ? 'vaderSerang' : 'vader') : (perang ? 'tempur' : 'jelajah'));
+}, 200);
 const mulaiAudio = () => { audioKtx ||= new AudioContext(); audioKtx.resume(); };
-addEventListener('pointerdown', mulaiAudio); addEventListener('keydown', mulaiAudio);
+addEventListener('pointerdown', mulaiAudio); addEventListener('pointerdown', () => Suara.bangun()); addEventListener('keydown', mulaiAudio);
 const tombolMusik = document.createElement('button');
 tombolMusik.id = 'musik';
 const tulisMusik = () => tombolMusik.textContent = musikMati ? '♪ Musik mati' : '♪ Musik nyala';

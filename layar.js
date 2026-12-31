@@ -131,9 +131,11 @@ document.querySelectorAll('[data-layar]').forEach(wadah=>{
   const angka=(cx,y,p)=>{const k=JAM32.isi(),x=cx-31*p/2;
     for(let i=0;i<32;i++)for(let r=0;r<8;r++){c.fillStyle=((k[i]||0)>>r)&1?JAM32.warna(i,r):'#ffffff10';c.fillRect(x+i*p-p*.41,y+r*p-p*.41,p*.82,p*.82)}};
   const JALUR=[[[0,40],[90,40],[130,80],[260,80]],[[800,60],[700,60],[660,20],[520,20]],[[0,440],[120,440],[160,400],[300,400],[330,430],[420,430]],[[800,420],[720,420],[690,390],[560,390]],[[380,0],[380,30],[410,60],[410,100]],[[800,240],[770,240],[750,260],[750,340]]];
+  // saat animasi rahasia tampil, sisi kiri layar dikosongkan dari garis
+  const JALUR_KANAN=[[[800,60],[700,60],[660,20],[520,20]],[[800,450],[640,450],[610,465],[450,465]],[[800,240],[770,240],[750,260],[750,340]]];
   const latar=()=>{const t=Date.now()/1000,g=c.createRadialGradient(560,220,30,400,240,520);g.addColorStop(0,'#211b05');g.addColorStop(1,'#070602');c.fillStyle=g;c.fillRect(0,0,W,H);
     c.strokeStyle='#ffc80512';c.lineWidth=1;for(let x=0;x<W;x+=32)for(let y=(x/32%2)*16;y<H;y+=32){c.strokeRect(x,y,3,3)}
-    JALUR.forEach((p,n)=>{c.beginPath();p.forEach((q,i)=>c[i?'lineTo':'moveTo'](...q));c.strokeStyle='#ffc80533';c.lineWidth=3;c.stroke();
+    (window.berdua?JALUR_KANAN:JALUR).forEach((p,n)=>{c.beginPath();p.forEach((q,i)=>c[i?'lineTo':'moveTo'](...q));c.strokeStyle='#ffc80533';c.lineWidth=3;c.stroke();
       c.save();c.setLineDash([26,600]);c.lineDashOffset=-((t*140+n*110)%626);c.strokeStyle=n%2?'#ffc805':'#ffc805';c.shadowColor=c.strokeStyle;c.shadowBlur=12;c.stroke();c.restore();
       for(const q of[p[0],p[p.length-1]]){c.strokeStyle='#ffc80566';c.lineWidth=2;c.strokeRect(q[0]-5.5,q[1]-5.5,11,11)}})};
   const panel=(x,y,w,h,warna)=>{c.beginPath();[[x+18,y],[x+w,y],[x+w,y+h-18],[x+w-18,y+h],[x,y+h],[x,y+18]].forEach((q,i)=>c[i?'lineTo':'moveTo'](...q));c.closePath();c.fillStyle='#14110acc';c.fill();c.strokeStyle=warna;c.lineWidth=1.5;c.shadowColor=warna;c.shadowBlur=10;c.stroke();c.shadowBlur=0};
@@ -176,10 +178,7 @@ document.querySelectorAll('[data-layar]').forEach(wadah=>{
     for(let y=0;y<H;y+=6)for(let x=0;x<W;x+=6){const o=(y*W+x)*4;if(p[o+3]>100)f.push([x,y,`rgb(${p[o]},${p[o+1]},${p[o+2]})`])}
     f.sort(()=>Math.random()-.5);drone.forEach((d,i)=>{const t=f[i%f.length];d.tx=t[0];d.ty=t[1];d.w=t[2]})};
   const kota=()=>{for(let i=0;i<26;i++){const x=i*31,t=30+(i*47%55);c.fillStyle='#0b0d1c';c.fillRect(x,H-t,28,t);c.fillStyle='#ffcf6b88';for(let y=H-t+6;y<H-4;y+=10)for(let k=4;k<26;k+=8)if((i*7+y+k)%3===0)c.fillRect(x+k,y,3,4)}};
-  const cerita=()=>{const now=Date.now();if(adegan<0||now-awal>3800){adegan=(adegan+1)%ADEGAN.length;awal=now;formasi(adegan)}
-    c.fillStyle='#04040f';c.fillRect(0,0,W,H);c.globalCompositeOperation='lighter';
-    for(const d of drone){d.x+=(d.tx-d.x)*d.k;d.y+=(d.ty-d.y)*d.k;c.fillStyle=d.w;c.globalAlpha=.25;c.fillRect(d.x-3,d.y-3,7,7);c.globalAlpha=1;c.fillRect(d.x-1,d.y-1,3,3)}
-    c.globalCompositeOperation='source-over';kota()};
+  const cerita=()=>window.Fungi&&Fungi.gambar(c);
   const gambar=[
     ()=>{const{tgl}=info(),umur=(Date.now()-mulai)%14000;
       window.titikIhsan=titik;if(!window.berdua)potret(); // disambung dengan mentari.js
