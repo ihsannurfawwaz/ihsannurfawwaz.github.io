@@ -118,7 +118,7 @@ const LAGU={};for(const k in DATA)LAGU[k]=[DATA[k].bpm,aransemen(DATA[k])];
 // pengali volume untuk suara yang perlu lebih keras (yang tidak ditulis = 1)
 const KUAT={kembali:2.2,main:1.8,rahasia:1.8,pilihWarna:2,geser:5,ketuk:5,coret:4.5,warna:1.8,porto:1.8,
  manisPotret:1.8,manisDrone:1.8,cintaPotret:1.8,cintaDrone:1.6,sulut:4,luncur:4,ledak:2.8,lompat:2.4,muncul:2};
-function berhenti(){if(!kini)return;clearInterval(kini);kini=0;nama='';const j=jalur;j.gain.setTargetAtTime(0,ac.currentTime,.12);setTimeout(()=>j.disconnect(),900)}
+function berhenti(){if(!kini)return;clearInterval(kini);kini=0;nama='';const j=jalur;j.gain.cancelScheduledValues(ac.currentTime);j.gain.setTargetAtTime(0,ac.currentTime,.12);setTimeout(()=>j.disconnect(),900)}
 function musik(k){mulai();if(k===nama)return;berhenti();nama=k;jalur=ac.createGain();jalur.gain.value=KUAT[k]||1;jalur.connect(utama);jalur.connect(gema);const[bpm,f]=LAGU[k],l=15/bpm;let i=0,t=ac.currentTime+.08;
  const isi=()=>{if(t<ac.currentTime)t=ac.currentTime;while(t<ac.currentTime+.25){f(i++,t,l);t+=l}};isi();kini=setInterval(isi,60)}
 function efek(k,p=0){mulai();const bus=ac.createGain();bus.gain.value=KUAT[k]||1;bus.connect(utama);const t=ac.currentTime+.01,x=(m,d,dur,v,o)=>n(m,t+d,dur,v,o,bus);

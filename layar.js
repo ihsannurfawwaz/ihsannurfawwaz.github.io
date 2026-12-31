@@ -178,7 +178,7 @@ document.querySelectorAll('[data-layar]').forEach(wadah=>{
     for(let y=0;y<H;y+=6)for(let x=0;x<W;x+=6){const o=(y*W+x)*4;if(p[o+3]>100)f.push([x,y,`rgb(${p[o]},${p[o+1]},${p[o+2]})`])}
     f.sort(()=>Math.random()-.5);drone.forEach((d,i)=>{const t=f[i%f.length];d.tx=t[0];d.ty=t[1];d.w=t[2]})};
   const kota=()=>{for(let i=0;i<26;i++){const x=i*31,t=30+(i*47%55);c.fillStyle='#0b0d1c';c.fillRect(x,H-t,28,t);c.fillStyle='#ffcf6b88';for(let y=H-t+6;y<H-4;y+=10)for(let k=4;k<26;k+=8)if((i*7+y+k)%3===0)c.fillRect(x+k,y,3,4)}};
-  const cerita=()=>window.Fungi&&Fungi.gambar(c);
+  const cerita=()=>!window.cinta&&window.Fungi&&Fungi.gambar(c); // jamur diam saat mode rahasia
   const gambar=[
     ()=>{const{tgl}=info(),umur=(Date.now()-mulai)%14000;
       window.titikIhsan=titik;if(!window.berdua)potret(); // disambung dengan mentari.js
@@ -200,7 +200,7 @@ document.querySelectorAll('[data-layar]').forEach(wadah=>{
     b.onclick=()=>{if(i===3&&pilih===3)k.clearRect(0,0,W,H);pilih=i;mulai=Date.now();adegan=-1;tandai()};menu.append(b)});
   wadah.append(v,menu);tandai();v.animate([{boxShadow:'0 0 0 3px var(--aksen,#ffc805),0 0 14px 2px var(--aksen,#ffc805)'},{boxShadow:'0 0 0 3px var(--aksen,#ffc805),0 0 28px 6px var(--aksen,#ffc805)'}],{duration:1400,iterations:Infinity,direction:'alternate'});
   const putar=()=>{const r=v.getBoundingClientRect();
-    if(r.bottom>-200&&r.top<(window.innerHeight||2000)+200){try{if(pilih<2)latar();else{c.fillStyle='#04040f';c.fillRect(0,0,W,H)}gambar[pilih]()}
+    if(!window.tertutup&&r.bottom>-200&&r.top<(window.innerHeight||2000)+200){try{if(pilih<2)latar();else{c.fillStyle='#04040f';c.fillRect(0,0,W,H)}gambar[pilih]()}
       catch(e){c.shadowBlur=0;c.globalAlpha=1;c.globalCompositeOperation='source-over';c.fillStyle='#ff6b6b';c.font='18px sans-serif';c.textAlign='left';c.fillText('Galat: '+e.message,14,30)}}
     requestAnimationFrame(putar)};
   putar();

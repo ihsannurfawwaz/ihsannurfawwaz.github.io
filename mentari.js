@@ -9,7 +9,7 @@ addEventListener('DOMContentLoaded',()=>{
   tempat.after(w);
   const tombol=w.querySelector('.buka'),f=w.querySelector('form'),k=f.querySelector('input'),s=w.querySelector('p');
   let lapis=null,raf=0;
-  const tutup=()=>{window.cinta='';window.berdua=false;cancelAnimationFrame(raf);if(lapis)lapis.remove();lapis=null};
+  const tutup=()=>{window.cinta='';window.berdua=false;window.tertutup=false;cancelAnimationFrame(raf);if(lapis)lapis.remove();lapis=null};
   const u=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
   const halus=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
 
@@ -254,6 +254,9 @@ addEventListener('DOMContentLoaded',()=>{
       if(kanvas.width!==W||kanvas.height!==H){kanvas.width=W;kanvas.height=H}
       Object.assign(kanvas.style,{left:asal.offsetLeft+asal.clientLeft+'px',top:asal.offsetTop+asal.clientTop+'px',width:asal.clientWidth+'px',height:asal.clientHeight+'px',borderRadius:'10px'});
       const g=kanvas.getContext('2d'),sx=W/800,sy=H/480;
+      window.tertutup=true;
+      const kotakLayar=kanvas.getBoundingClientRect();
+      if(kotakLayar.bottom<0||kotakLayar.top>innerHeight){raf=requestAnimationFrame(gambar);return} // di luar layar: hemat tenaga
       g.drawImage(kota,0,0,W,H);g.globalCompositeOperation='lighter';
       const ke=bentuk[n%bentuk.length],dari=n?bentuk[(n-1)%bentuk.length]:awal;
       for(let i=0;i<N;i++){
