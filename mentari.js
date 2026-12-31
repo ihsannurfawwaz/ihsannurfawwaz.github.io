@@ -221,20 +221,29 @@ addEventListener('DOMContentLoaded',()=>{
     const menu=contoh.parentNode;let waktu=0,tahan=false;
     menu.style.userSelect='none';menu.style.webkitUserSelect='none';menu.style.webkitTouchCallout='none';
     menu.addEventListener('contextmenu',e=>e.preventDefault());
+    let x0=0,y0=0;
     const batal=()=>clearTimeout(waktu);
-    ['pointerup','pointercancel','pointerleave'].forEach(n=>menu.addEventListener(n,batal));
-    menu.addEventListener('pointerdown',e=>{
+    const mulaiTahan=(e,titik)=>{
       batal();tahan=false;
-      const b=e.target.closest('button');if(!b)return;
-      const nama=b.textContent.trim(),m=/drone/i.test(nama)?'drone':nama==='Potret'?'mentari':'';
+      const b=e.target.closest&&e.target.closest('button');if(!b||b.closest('#tema,#mentari'))return;
+      const nama=b.textContent.replace(/\s+/g,' ').trim(),m=/drone/i.test(nama)?'drone':/^potret$/i.test(nama)?'mentari':'';
       if(!m)return;
+      x0=titik.clientX;y0=titik.clientY;
       waktu=setTimeout(()=>{
         const sudah=terbuka(m);
         if(!sudah&&m==='mentari')b.click();
         tahan=true;tekan(m);
-        if(!sudah)w.scrollIntoView({block:'nearest'});
-      },1500);
-    });
+        if(navigator.vibrate)navigator.vibrate(60);
+        if(!sudah)w.scrollIntoView({block:'center',behavior:'smooth'});
+      },1200);
+    };
+    // dipasang di document supaya tidak terhalang skrip layar; batal hanya kalau jari diangkat atau bergeser jauh
+    const geser=p=>{if(Math.hypot(p.clientX-x0,p.clientY-y0)>25)batal()};
+    document.addEventListener('touchstart',e=>mulaiTahan(e,e.touches[0]),{capture:true,passive:true});
+    document.addEventListener('touchmove',e=>geser(e.touches[0]),{capture:true,passive:true});
+    document.addEventListener('touchend',batal,true);
+    document.addEventListener('mousedown',e=>{if(!e.sourceCapabilities||!e.sourceCapabilities.firesTouchEvents)mulaiTahan(e,e)},true);
+    document.addEventListener('mouseup',e=>{if(!e.sourceCapabilities||!e.sourceCapabilities.firesTouchEvents)batal()},true);
     [...menu.children].forEach(b=>b.addEventListener('click',()=>{tutup();f.hidden=true;s.textContent=''}));
     menu.addEventListener('click',e=>{
       const b=e.target.closest('button');if(!b)return;
