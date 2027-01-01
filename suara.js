@@ -116,14 +116,14 @@ function aransemen(d){
 }
 const LAGU={};for(const k in DATA)LAGU[k]=[DATA[k].bpm,aransemen(DATA[k])];
 // pengali volume untuk suara yang perlu lebih keras (yang tidak ditulis = 1)
-const KUAT={kembali:2.2,main:1.8,rahasia:1.8,pilihWarna:2,geser:5,ketuk:5,coret:4.5,warna:1.8,porto:1.8,
+const KUAT={mesin:1.6,gores:2.6,las:2.2,cetak:1.8,hapus:2.2,sinar:1.6,kembali:2.2,main:1.8,rahasia:1.8,pilihWarna:2,geser:5,ketuk:5,coret:4.5,warna:1.8,porto:1.8,
  manisPotret:1.8,manisDrone:1.8,cintaPotret:1.8,cintaDrone:1.6,sulut:4,luncur:4,ledak:2.8,lompat:2.4,muncul:2};
 function berhenti(){if(!kini)return;clearInterval(kini);kini=0;nama='';const j=jalur;j.gain.cancelScheduledValues(ac.currentTime);j.gain.setTargetAtTime(0,ac.currentTime,.12);setTimeout(()=>j.disconnect(),900)}
 function musik(k){mulai();if(k===nama)return;berhenti();nama=k;jalur=ac.createGain();jalur.gain.value=KUAT[k]||1;jalur.connect(utama);jalur.connect(gema);const[bpm,f]=LAGU[k],l=15/bpm;let i=0,t=ac.currentTime+.08;
  const isi=()=>{if(t<ac.currentTime)t=ac.currentTime;while(t<ac.currentTime+.25){f(i++,t,l);t+=l}};isi();kini=setInterval(isi,60)}
 function efek(k,p=0){mulai();const bus=ac.createGain();bus.gain.value=KUAT[k]||1;bus.connect(utama);const t=ac.currentTime+.01,x=(m,d,dur,v,o)=>n(m,t+d,dur,v,o,bus);
  // musik mengalah sebentar saat kembang api berbunyi
- if(kini&&/^(sulut|luncur|ledak)$/.test(k)){const g=jalur.gain,asli=KUAT[nama]||1;g.cancelScheduledValues(t);g.setTargetAtTime(asli*.4,t,.05);g.setTargetAtTime(asli,t+1.4,.35)}
+ if(kini&&/^(sulut|luncur|ledak|sambut|buka|rakit)$/.test(k)){const g=jalur.gain,asli=KUAT[nama]||1;g.cancelScheduledValues(t);g.setTargetAtTime(asli*.4,t,.05);g.setTargetAtTime(asli,t+1.4,.35)}
  ({tombol:()=>{x(101,0,.05,.22);desis(t,.025,.18,2770,'bandpass',bus);n(33,t,.05,.2,{},bus)},
  kembali:()=>{x(79,0,.1,.16,{j:'triangle'});x(72,.08,.16,.16,{j:'triangle'})},
  main:()=>[60,67,72,76,84].forEach((m,i)=>x(m,i*.07,i===4?.5:.14,.09,{j:'square',f:2500})),
@@ -140,6 +140,19 @@ function efek(k,p=0){mulai();const bus=ac.createGain();bus.gain.value=KUAT[k]||1
  luncur:()=>{n(72,t,1.15,.06,{g:2.8,a:.15},bus);desis(t,1.1,.06,2500,'bandpass',bus)},
  ledak:()=>{n(50,t,.6,.4,{g:.35},bus);desis(t,.7,.35,900,'lowpass',bus);desis(t,.25,.18,1800,'bandpass',bus);
   for(let i=0;i<28;i++)desis(t+.15+Math.random()*1.1,.03,.03+Math.random()*.08,3000+Math.random()*3000,'highpass',bus)},
+ // suara mesin piksel: nada rakit diacak supaya tidak monoton
+ sambut:()=>{[62,66,69,74,78,81].forEach((m,i)=>{x(m,i*.1,.9,.07,{j:'triangle'});x(m+12,i*.1,.3,.02)});desis(t,.9,.05,4000,'highpass',bus);x(38,0,.7,.18,{g:.7})},
+ rakit:()=>{const s=[74,76,78,81,83,86,88,90],a=Math.random()*4|0,d=Math.random()<.5?1:-1;for(let i=0;i<5;i++)x(s[(a+(d>0?i:4-i))%8],i*.055,.12,.035,{j:Math.random()<.5?'square':'triangle',f:3200});desis(t,.28,.025,2500+Math.random()*3000,'bandpass',bus)},
+ mesin:()=>{n(34,t,1.5,.13,{j:'sawtooth',g:2.6,a:.08,f:700},bus);n(34.2,t,1.5,.09,{j:'square',g:2.6,a:.08,f:500},bus);desis(t+.9,.7,.06,1200,'bandpass',bus)},
+gores:()=>{for(let i=0;i<14;i++)desis(t+i*.11+Math.random()*.03,.07,.05+Math.random()*.05,3000+Math.random()*2500,'bandpass',bus)},
+las:()=>{for(let i=0;i<26;i++)desis(t+i*.06+Math.random()*.04,.025,.04+Math.random()*.08,4500+Math.random()*3500,'highpass',bus);desis(t,1.5,.02,5000,'highpass',bus)},
+cetak:()=>{for(let i=0;i<14;i++)x([64,71,67,74,69][i%5],i*.11,.09,.035,{j:'square',f:1800,g:i%2?1.25:.8})},
+hapus:()=>{for(let i=0;i<4;i++)desis(t+i*.19,.16,.09,i%2?1400:2200,'bandpass',bus)},
+sinar:()=>{x(74,0,.75,.06,{g:2,a:.08});x(86,.08,.6,.035,{g:1.5});desis(t,.7,.03,5000,'highpass',bus)},
+gembok:()=>{x(45,0,.12,.22,{j:'square',f:900});x(88,.02,.09,.06,{j:'square'});x(83,.11,.12,.05,{j:'square'});desis(t,.07,.12,3000,'bandpass',bus)},
+ buka:()=>{desis(t,.06,.18,2500,'bandpass',bus);x(50,0,.2,.16,{g:.6});[74,78,81,86,90].forEach((m,i)=>x(m,.1+i*.075,.7,.07,{j:'triangle'}))},
+ mewah:()=>{[50,57,62,66,69,74,78].forEach((m,i)=>x(m,i*.07,1.4,.05,{j:'triangle'}));desis(t,1.1,.035,6000,'highpass',bus)},
+ layar:()=>[81,88].forEach((m,i)=>x(m,i*.12,.35,.08)),
  tebas:()=>{desis(t,.2,.35,2500,'bandpass',bus);x(62,0,.15,.12,{j:'sawtooth',g:.3,f:1500})}})[k]()}
 // rekam satu lagu penuh (dipakai untuk membuat pratinjau)
 async function rekam(k){const[bpm,f]=LAGU[k],l=15/bpm;ac=new OfflineAudioContext(2,Math.ceil((f.total*l+3)*44100),44100);
@@ -167,11 +180,13 @@ if(!/pcb\.html/.test(location.pathname))addEventListener('DOMContentLoaded',()=>
   gerbang.style.cssText='position:fixed;inset:0;width:100%;z-index:100001;border:0;background:#07070c;color:#ffc805;font:800 22px system-ui;cursor:pointer';
   gerbang.onclick=()=>{try{sessionStorage.setItem('masuk','1')}catch(e){}disentuh=true;Suara.bangun();atur();gerbang.remove()};
   document.body.append(gerbang)};
- if(utama&&!sudah)pasangGerbang();
+ const buka=()=>{try{sessionStorage.setItem('masuk','1')}catch(e){}disentuh=true;Suara.bangun();atur()};
+ const gerbangUtama=()=>window.Gerbang?window.Gerbang(buka):pasangGerbang();
+ if(utama&&!sudah)gerbangUtama();
  else if(!mati){Suara.bangun();setTimeout(()=>{if(Suara.hidup){disentuh=true;atur();return}
   // saat refresh: minta ketukan hanya kalau layar pilih warna tampil
   const segar=performance.getEntriesByType('navigation')[0]?.type==='reload';
-  if(utama&&segar&&!disentuh&&document.getElementById('tema')?.getClientRects().length)pasangGerbang()},300)}
+  if(utama&&segar&&!disentuh&&document.getElementById('tema')?.getClientRects().length)gerbangUtama()},300)}
  setInterval(atur,400);document.addEventListener('visibilitychange',atur);
  addEventListener('pointerdown',e=>{disentuh=true;Suara.bangun();atur();},true);
  // suara geser, coret, dan ketuk di area selain tombol

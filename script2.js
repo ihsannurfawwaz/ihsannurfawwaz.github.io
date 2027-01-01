@@ -58,11 +58,11 @@ document.addEventListener('fullscreenchange',()=>t.textContent=document.fullscre
 (()=>{
   const ul=document.querySelector('#proyek .t'); if(!ul) return;
   ul.insertAdjacentHTML('afterend',`<div class="lab"><h3>Coba lampu sensorku</h3>
-  <p>Geser cahayanya. Buat ruangan gelap, lalu terangkan pelan-pelan.</p>
-  <svg viewBox="0 0 100 120" aria-hidden="true"><circle cx="50" cy="48" r="34"/><path d="M36 76h28v16H36zM40 98h20M44 106h12"/></svg>
+  <div class="foto"><img src="img/maket-lampu-mati.jpg" alt="Maket dengan lampu mati"><img class="terang" src="img/maket-proyek-lampu-otomatis-sensor-cahaya.jpg" alt="Maket dengan lampu menyala"><b></b></div>
+  <div class="isi-lab"><label>Geser cahaya ruangan<input type="range" min="0" max="100" value="80"></label>
+  <p class="skala"><span>Nyala di bawah 35%</span><span>Mati di atas 55%</span></p>
   <output aria-live="polite"></output>
-  <label>Cahaya ruangan: <b></b><input type="range" min="0" max="100" value="80"></label>
-  <small>Simulasi: menyala di bawah 35%, mati di atas 55%.</small></div>`);
+  <p class="alur">Alurnya: LDR membaca cahaya, ESP8266 memutuskan, relay menyalakan lampu.</p></div></div>`);
   const lab=ul.nextElementSibling, geser=lab.querySelector('input');
   let nyala=false, audio;
   const klik=()=>{ try{

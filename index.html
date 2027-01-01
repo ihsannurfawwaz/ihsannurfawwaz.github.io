@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="id"><head>
-<script src="tema.js"></script>
+<script src="tema.js?v=2"></script>
 
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ihsan Nur Fawwaz | Website Resmi, Portofolio Elektronika &amp; Otomasi</title>
@@ -524,13 +524,27 @@ main>section:nth-child(even) .t li::after{background:#f4be00}
 @media(prefers-reduced-motion:reduce){.jalur .arus{display:none}}
 
 /* ===== Simulasi lampu ===== */
-.lab{margin-top:24px;padding:22px;text-align:center;border:3px solid #ffc805;color:#fff6d5;background:hsl(45 30% calc(4% + var(--terang,.8) * 24%))}
-.lab svg{display:block;width:120px;margin:12px auto;fill:none;stroke:#fff6d5;stroke-width:3}
-.lab circle{transition:fill .2s,filter .2s}
-.lab.nyala circle{fill:#ffc805;filter:drop-shadow(0 0 14px #ffc805)}
-.lab output{display:block;font-weight:800;margin-bottom:12px}
-.lab input{display:block;width:100%;height:40px;accent-color:#ffc805}
-.lab small{opacity:.8}
+.lab{margin-top:32px;background:#0b0b0b;color:#fff6d5;border-bottom:10px solid #ffc805}
+.lab h3{background:#ffc805;color:#0b0b0b;padding:14px 16px;font:400 2rem/1.1 Anton,Impact,sans-serif;text-transform:uppercase;clip-path:polygon(0 0,100% 0,calc(100% - 34px) 100%,0 100%)}
+.lab .foto{position:relative;margin-top:6px}
+.lab .foto img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;filter:brightness(calc(.15 + var(--terang,.8)))}
+.lab .foto img.terang{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .25s}
+.lab.nyala .foto img.terang{opacity:1}
+.lab .foto b{position:absolute;z-index:1;right:0;bottom:0;padding:6px 14px 4px 30px;background:#0b0b0b;color:#ffc805;font:400 2.4rem/1.1 Anton,Impact,sans-serif;clip-path:polygon(22px 0,100% 0,100% 100%,0 100%)}
+.lab .isi-lab{padding:16px}
+.lab label{display:block;font-weight:800}
+.lab input{display:block;width:100%;height:28px;margin:8px 0;accent-color:#ffc805}
+.lab .skala{display:flex;justify-content:space-between;font-size:.75rem}
+.lab output{display:block;margin:16px 0;padding:10px 28px;font:400 1.5rem Anton,Impact,sans-serif;text-transform:uppercase;border-left:8px solid #6b6658}
+.lab.nyala output{background:#ffc805;color:#0b0b0b;border-color:#fff6d5;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%)}
+.lab .alur{font-size:.85rem;line-height:1.6}
+
+/* ===== Rencana proyek ===== */
+#rencana details{border-top:3px solid currentColor;padding:6px 0}
+#rencana summary{cursor:pointer;padding:10px 0;font:400 1.6rem Anton,Impact,sans-serif;text-transform:uppercase}
+#rencana li{padding:12px 0 12px 14px;border-left:3px solid currentColor;margin-bottom:12px}
+#rencana li small{display:block;font-weight:800;opacity:.8}
+#rencana .btn{margin-top:18px}
 
 /* ===== Simulasi Smart Jam ===== */
 .jam{margin-top:24px;padding:22px;text-align:center;border:3px solid #ffc805;background:#17150d;color:#fff6d5}
@@ -591,7 +605,7 @@ input[type=range]{-webkit-appearance:none;appearance:none;height:6px;background:
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border:0;border-radius:0;background:#ffc805;cursor:pointer}
 input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:0;background:#ffc805}
 </style>
-</head><body>
+<style>html,body{overscroll-behavior:none}</style></head><body>
 <nav><a href="pcb.html">Dunia PCB 3D</a><a href="#tentang">Tentang</a><a href="#prestasi">Prestasi</a><a href="#proyek">Proyek</a><a href="https://wa.me/6285139513310">Kontak</a></nav>
 <header class="hero">
 <div class="slides">
@@ -658,6 +672,77 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
 <figure style="margin-top:20px">
 <img loading="lazy" src="img/maket-proyek-lampu-otomatis-sensor-cahaya.jpg" alt="Maket proyek lampu otomatis sensor cahaya" style="width:100%;display:block">
 <figcaption>Maket proyek lampu otomatis sensor cahaya.</figcaption></figure></section>
+<section id="rencana">
+<h2>Rencana Proyek</h2>
+<p>Ide otomasi yang ingin saya wujudkan. Statusnya <b>on going jika didanai</b>: ini rencana, belum dibuat.</p>
+<details open><summary>Drone &amp; robot</summary><ul>
+<li><h3>Drone pemantau lahan</h3><p>Memotret kondisi tanaman dari udara.</p><small>Kamera + GPS → flight controller → peta</small></li>
+<li><h3>Lengan robot pemilah</h3><p>Memindahkan barang sesuai jenisnya.</p><small>Sensor warna → STM32 → servo</small></li>
+<li><h3>Robot line follower</h3><p>Mengantar barang mengikuti garis.</p><small>Sensor IR → PID → motor</small></li>
+<li><h3>AGV gudang mini</h3><p>Troli otomatis dengan penghindar halangan.</p><small>Ultrasonik → ESP32 → motor</small></li>
+<li><h3>Drone penyemprot pupuk</h3><p>Menyemprot lahan mengikuti jalur.</p><small>GPS → flight controller → pompa</small></li>
+<li><h3>Drone antar paket</h3><p>Mengirim barang kecil ke titik tujuan.</p><small>GPS → flight controller → pengait</small></li>
+<li><h3>Robot pembersih lantai</h3><p>Menyapu sambil menghindari perabot.</p><small>Sensor jarak → ESP32 → motor</small></li>
+<li><h3>Robot pemadam api</h3><p>Mencari sumber api lalu memadamkan.</p><small>Flame sensor → Arduino → kipas</small></li>
+<li><h3>Robot lengan las</h3><p>Mengelas mengikuti pola.</p><small>Program → PLC → servo</small></li>
+<li><h3>Humanoid mini</h3><p>Berjalan dan menyapa pengunjung.</p><small>IMU → STM32 → servo</small></li>
+<li><h3>Kapal pemungut sampah</h3><p>Mengumpulkan sampah di permukaan air.</p><small>Remote → ESP32 → motor</small></li>
+</ul></details>
+<details><summary>Industri</summary><ul>
+<li><h3>Konveyor sortir otomatis</h3><p>Menghitung dan menyortir produk.</p><small>Proximity → PLC → pneumatik</small></li>
+<li><h3>Panel PLC dan HMI</h3><p>Mengendalikan proses lewat layar sentuh.</p><small>Tombol → PLC → kontaktor</small></li>
+<li><h3>Dashboard SCADA</h3><p>Memantau mesin dari satu layar.</p><small>Sensor → Modbus → komputer</small></li>
+<li><h3>Inspeksi visual kamera</h3><p>Mendeteksi produk cacat.</p><small>Kamera → pengolahan citra → reject</small></li>
+<li><h3>Kendali kecepatan motor</h3><p>Mengatur putaran motor sesuai beban.</p><small>Encoder → PID → driver</small></li>
+<li><h3>Mesin pengisi botol</h3><p>Mengisi cairan dengan volume tetap.</p><small>Proximity → PLC → solenoid valve</small></li>
+<li><h3>Mesin pengemas otomatis</h3><p>Membungkus dan menyegel produk.</p><small>Sensor → PLC → heater</small></li>
+<li><h3>Gudang otomatis (AS/RS)</h3><p>Menyimpan dan mengambil barang.</p><small>Barcode → PLC → aktuator</small></li>
+<li><h3>Mesin CNC mini</h3><p>Mengukir PCB dan akrilik.</p><small>G-code → kontroler → stepper</small></li>
+<li><h3>Predictive maintenance</h3><p>Mendeteksi kerusakan mesin lebih awal.</p><small>Getaran → ESP32 → analisis</small></li>
+<li><h3>Timbangan sortir</h3><p>Memisahkan produk berdasarkan berat.</p><small>Load cell → mikrokontroler → servo</small></li>
+<li><h3>Kontrol suhu oven industri</h3><p>Menjaga suhu proses tetap stabil.</p><small>Thermocouple → PID → SSR</small></li>
+</ul></details>
+<details><summary>Sensor &amp; IoT</summary><ul>
+<li><h3>Monitor suhu dan kelembapan</h3><p>Memberi peringatan saat ruangan terlalu panas.</p><small>DHT22 → ESP8266 → ponsel</small></li>
+<li><h3>Detektor gas dan api</h3><p>Alarm dini kebocoran dan kebakaran.</p><small>MQ-2 + flame → ESP32 → sirene</small></li>
+<li><h3>Level air otomatis</h3><p>Pompa mati sendiri saat tandon penuh.</p><small>Ultrasonik → relay → pompa</small></li>
+<li><h3>Monitor pemakaian listrik</h3><p>Mencatat daya dan perkiraan biaya.</p><small>PZEM-004T → ESP32 → grafik</small></li>
+<li><h3>Stasiun cuaca</h3><p>Merekam suhu, tekanan, dan hujan.</p><small>Sensor → ESP32 → web</small></li>
+<li><h3>Sensor detak jantung IoT</h3><p>Menampilkan denyut di ponsel (alat belajar).</p><small>Pulse sensor → ESP32 → aplikasi</small></li>
+<li><h3>Monitor kualitas udara</h3><p>Mengukur debu dan gas.</p><small>PM2.5 → ESP32 → web</small></li>
+<li><h3>Monitor kualitas air</h3><p>Memantau pH dan kekeruhan.</p><small>pH + turbidity → ESP32 → web</small></li>
+<li><h3>Peringatan dini banjir</h3><p>Sirene saat air sungai naik.</p><small>Ultrasonik → LoRa → sirene</small></li>
+<li><h3>Detektor gempa sederhana</h3><p>Alarm saat ada guncangan.</p><small>Akselerometer → ESP32 → buzzer</small></li>
+<li><h3>GPS tracker kendaraan</h3><p>Melacak posisi motor.</p><small>GPS → GSM → peta</small></li>
+<li><h3>Absensi wajah</h3><p>Mencatat kehadiran otomatis.</p><small>Kamera → pengolahan citra → database</small></li>
+</ul></details>
+<details><summary>Energi, tani &amp; rumah</summary><ul>
+<li><h3>Irigasi pintar</h3><p>Menyiram hanya saat tanah kering.</p><small>Soil moisture → ESP8266 → pompa</small></li>
+<li><h3>Pelacak panel surya</h3><p>Panel mengikuti arah matahari.</p><small>LDR → mikrokontroler → servo</small></li>
+<li><h3>Pintu RFID</h3><p>Membuka pintu untuk kartu terdaftar.</p><small>RFID → ESP32 → solenoid</small></li>
+<li><h3>Parkir otomatis</h3><p>Palang dan hitung slot kosong.</p><small>IR → Arduino → servo</small></li>
+<li><h3>Rumah pintar</h3><p>Lampu dan stopkontak dari ponsel.</p><small>Ponsel → Wi-Fi → relay</small></li>
+<li><h3>Greenhouse otomatis</h3><p>Mengatur suhu, air, dan lampu tanaman.</p><small>Sensor → ESP32 → kipas + pompa</small></li>
+<li><h3>Pemberi pakan ikan</h3><p>Memberi makan sesuai jadwal.</p><small>RTC → Arduino → servo</small></li>
+<li><h3>Kandang ayam pintar</h3><p>Mengatur suhu dan pakan.</p><small>DHT22 → ESP32 → lampu + motor</small></li>
+<li><h3>Hidroponik otomatis</h3><p>Menjaga nutrisi tanaman.</p><small>TDS → ESP32 → pompa dosis</small></li>
+<li><h3>Panel surya rumah</h3><p>Mengisi aki dan memantau daya.</p><small>Panel → charge controller → inverter</small></li>
+<li><h3>Jemuran otomatis</h3><p>Menarik jemuran saat hujan.</p><small>Sensor hujan → Arduino → motor</small></li>
+<li><h3>Tirai otomatis</h3><p>Buka tutup mengikuti cahaya.</p><small>LDR → ESP8266 → motor</small></li>
+</ul></details>
+<details><summary>Transportasi &amp; kota</summary><ul>
+<li><h3>Lampu lalu lintas adaptif</h3><p>Lampu hijau mengikuti kepadatan.</p><small>Kamera → kontroler → lampu</small></li>
+<li><h3>Penerangan jalan pintar</h3><p>Terang hanya saat diperlukan.</p><small>LDR + PIR → ESP32 → relay</small></li>
+<li><h3>Palang kereta otomatis</h3><p>Menutup saat kereta mendekat.</p><small>Sensor → PLC → motor</small></li>
+<li><h3>Tempat sampah pintar</h3><p>Terbuka sendiri dan lapor saat penuh.</p><small>Ultrasonik → ESP32 → servo</small></li>
+</ul></details>
+<details><summary>Kesehatan &amp; bantu sesama</summary><ul>
+<li><h3>Tongkat tunanetra</h3><p>Bergetar saat ada halangan.</p><small>Ultrasonik → Arduino → motor getar</small></li>
+<li><h3>Hand sanitizer otomatis</h3><p>Keluar tanpa disentuh.</p><small>IR → relay → pompa</small></li>
+<li><h3>Kursi roda kendali joystick</h3><p>Membantu bergerak mandiri (prototipe).</p><small>Joystick → mikrokontroler → motor</small></li>
+<li><h3>Pengingat minum obat</h3><p>Alarm sesuai jadwal.</p><small>RTC → ESP32 → buzzer</small></li>
+</ul></details>
+<a class="btn" href="https://wa.me/6285139513310">Dukung atau ajak kerja sama</a></section>
 <section id="kampus">
 <h2>Kehidupan Kampus</h2>
 <figure>
@@ -706,8 +791,9 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
 <div class="bar"></div><button id="penuh" type="button" hidden>⛶ Layar penuh</button>
 
 
-<script src="script2.js"></script>
-<script src="suara.js?v=15"></script><script src="fungi.js?v=10"></script><script src="layar.js?v=9"></script>
+<script src="script2.js?v=4"></script>
+<script src="piksel.js?v=14"></script>
+<script src="suara.js?v=18"></script><script src="fungi.js?v=10"></script><script src="layar.js?v=9"></script>
 <script src="kembang.js?v=1"></script>
 <script src="mentari.js?v=11"></script>
 </body></html>
