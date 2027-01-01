@@ -80,6 +80,9 @@ main>section:nth-child(even) .t li::after{background:var(--d)}
 #tema .komb,#tema>div>h3{color:#fff}#tema .komb h3{margin:14px 0 8px}
 #tema .loncat{margin-top:12px;justify-content:center;display:flex;flex-wrap:wrap;gap:6px}#tema .loncat button{background:#fff;color:#000;padding:10px 12px;font-size:.82rem}
 #tema .daftar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#tema .tenar{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}#tema .tenar details[open]{flex-basis:100%}
+#tema .tenar summary{list-style:none;cursor:pointer;background:#fff;color:#000;padding:10px 12px;font:800 .82rem Archivo,system-ui,sans-serif;text-align:center;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+#tema .tenar summary::-webkit-details-marker{display:none}#tema .tenar .daftar{margin-top:8px}
 #tema .daftar button{height:52px;color:#fff;text-shadow:0 0 4px #000,0 0 4px #000}`;
   document.head.append(g);
   const l=document.createElement('div');l.id='tema';l.innerHTML='<div><h2>Pilih warna duniamu</h2><div class="isi"></div></div>';
@@ -87,7 +90,78 @@ main>section:nth-child(even) .t li::after{background:var(--d)}
   const cat=()=>{};
   const kotak=l.querySelector('.isi');
   let putar=0;
-  const pakai=(nama,a,daftar)=>{
+  // ---- motif khas: susunan bendera dan senja GTA VI ----
+  const M='#ff1f3d',P='#ffffff',K='#ffc805',B='#1d6fe0',J='#16a34a',O='#ff7a00',X='#111111';
+  const svg=(w,h,isi,par='')=>'url("data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" ${par}>${isi}</svg>`)+'")';
+  const bintang=(x,y,r,c)=>'<path fill="'+c+'" d="M'+Array.from({length:10},(_,i)=>{const a=i*Math.PI/5-Math.PI/2,j=i%2?r*.4:r;return(x+j*Math.cos(a)).toFixed(1)+' '+(y+j*Math.sin(a)).toFixed(1)}).join('L')+'Z"/>';
+  const bulat=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+  const sabit=(c,latar)=>bulat(46,50,26,c)+bulat(55,50,21,latar)+bintang(72,50,11,c);
+  // lambang digambar di kanvas 100x100
+  const LAMBANG={
+    bulat:c=>bulat(50,50,36,c),
+    daun:c=>`<path fill="${c}" d="M50 4 59 22 69 17 65 43 78 30 81 39 95 36 90 53 96 57 72 75 75 85 52 81 53 98H47L48 81 25 85 28 75 4 57 10 53 5 36 19 39 22 30 35 43 31 17 41 22Z"/>`,
+    cina:c=>bintang(34,32,22,c)+[[66,12],[78,28],[78,50],[66,66]].map(a=>bintang(a[0],a[1],7,c)).join(''),
+    vietnam:c=>bintang(24,24,20,c)+bintang(70,14,8,c)+bintang(58,52,12,c)+bintang(20,72,9,c)+bintang(80,82,16,c),
+    bintang2:c=>bintang(30,28,16,c)+bintang(68,48,10,c)+bintang(38,74,12,c),
+    turki:c=>sabit(c,M),pakistan:c=>sabit(c,J),
+    sabitKecil:c=>sabit(c,M).replace(/^/,'<g transform="scale(.7)">')+'</g>',
+    roda:c=>`<g stroke="${c}" stroke-width="3" fill="none"><circle cx="50" cy="50" r="30"/><path d="M50 20V80M20 50H80M29 29 71 71M71 29 29 71M39 22 61 78M61 22 39 78M22 39 78 61M78 39 22 61"/></g>`
+  };
+  // [arah, warna pita (angka di belakang = lebar), lambang, warna lambang, posisi]
+  const BDR={
+    'Indonesia':['v',[P,M]],'Polandia':['v',[M,P]],'Singapura':['h',[M,P],'sabitKecil',P,'left top'],
+    'Jepang':['v',[P],'bulat',M,'center'],'Bangladesh':['v',[J],'bulat',M,'center'],
+    'Kanada':['v',[M,P+2,M],'daun',M,'center'],'Tiongkok':['v',[M],'cina',K,'left top'],'Vietnam':['v',[M],'vietnam',K,'right center'],
+    'Turki':['v',[M],'turki',P,'left center'],'Pakistan':['v',[P,J+3],'pakistan',P,'right center'],'India':['h',[O,P,J],'roda',B,'center'],
+    'Malaysia':['h',[M,P,M,P,M,P],'sabitKecil',K,'left top'],'Amerika Serikat':['h',[M,P,M,P,M,P,M],'bintang2',B,'left top'],
+    'Brasil':['v',[J],'bulat',K,'center'],'Thailand':['h',[M,P,B+2,P,M]],'Filipina':['h',[B,M],'bintang2',K,'left center'],
+    'Korea Selatan':['v',[P],'bulat',B,'center'],'Prancis':['v',[B,P,M]],'Italia':['v',[J,P,M]],'Meksiko':['v',[J,P,M],'bulat','#8b5a2b','center'],
+    'Belgia':['v',[X,K,M]],'Nigeria':['v',[J,P,J]],'Jerman':['h',[X,M,K]],'Belanda':['h',[M,P,B]],'Rusia':['h',[P,B,M]],'Ukraina':['h',[B,K]],'Mesir':['h',[M,P,X],'bulat',K,'center'],
+    'Spanyol':['h',[M,K+2,M]],'Portugal':['v',[J+2,M+3],'bulat',K,'40% center'],'Maroko':['v',[M],'bintang2',J,'center']
+  };
+  const SILANG={'Swiss':[M,P],'Yunani':[B,P],'Inggris Raya':[B,P,M],'Swedia':[B,K],'Norwegia':[M,P,B]};
+  // bendera dengan bentuk khusus, digambar penuh di bidang 180x52
+  const bidang=(c,y=0,h=52)=>`<rect y="${y}" width="180" height="${h}" fill="${c}"/>`,bentuk=(d,c)=>`<path d="${d}" fill="${c}"/>`;
+  const inggris='<path fill="#1d3f9a" d="M0 0h72v26H0z"/><path stroke="#fff" stroke-width="6" d="M0 0 72 26M72 0 0 26M36 0v26M0 13h72"/><path stroke="#ff1f3d" stroke-width="3" d="M36 0v26M0 13h72"/>';
+  const PENUH={
+    'Brunei':bidang(K)+bentuk('M0 6 180 30V44L0 20Z',P)+bentuk('M0 20 180 44V50L0 28Z',X)+bulat(90,26,11,M),
+    'Timor Leste':bidang(M)+bentuk('M0 0 100 26 0 52Z',K)+bentuk('M0 0 68 26 0 52Z',X)+bintang(22,26,11,P),
+    'Palestina':bidang(X,0,18)+bidang(P,17,18)+bidang(J,34,18)+bentuk('M0 0 64 26 0 52Z',M),
+    'Afrika Selatan':bidang(M,0,26)+bidang(B,26,26)+`<path d="M0 0 62 26H180M0 52 62 26" fill="none" stroke="${P}" stroke-width="20"/><path d="M0 0 62 26H180M0 52 62 26" fill="none" stroke="${J}" stroke-width="12"/>`+bentuk('M0 8 40 26 0 44Z',X),
+    'Brasil':bidang(J)+bentuk('M90 3 170 26 90 49 10 26Z',K)+bulat(90,26,13,'#1d3f9a'),
+    'Arab Saudi':bidang(J)+bentuk('M45 36h80l10 3-10 3H45zM53 31h4v16h-4z',P),
+    'Australia':bidang('#1d3f9a')+inggris+bintang(36,40,8,P)+bintang(140,9,5,P)+bintang(122,25,5,P)+bintang(160,22,5,P)+bintang(142,43,6,P),
+    'Selandia Baru':bidang('#1d3f9a')+inggris+[[140,9],[122,25],[160,22],[142,43]].map(a=>bintang(a[0],a[1],7,P)+bintang(a[0],a[1],4.5,M)).join('')
+  };
+  Object.assign(BDR,{'Argentina':['h',['#6cc0ff',P,'#6cc0ff'],'bulat',K,'center'],'Kolombia':['h',[K+2,B,M]]});
+  const pita=(arah,w)=>{const d=w.map(c=>[c.slice(0,7),+c.slice(7)||1]),n=d.reduce((a,x)=>a+x[1],0);let p=0;
+    return d.map(([c,l])=>[c,p/n*100,(p+=l)/n*100])};
+  const silang=(c,lebar)=>{const[l,s,d]=c,x=c.length>1&&l===B&&d===M?90:60;return `<rect width="180" height="52" fill="${l}"/><path stroke="${s}" stroke-width="${lebar}" d="M${x} 0V52M0 26H180"/>`+(d?`<path stroke="${d}" stroke-width="${lebar/2}" d="M${x} 0V52M0 26H180"/>`:'')};
+  const tombolMotif=n=>{
+    const m=BDR[n];if(PENUH[n])return svg(180,52,PENUH[n],'preserveAspectRatio="none"');if(SILANG[n])return svg(180,52,silang(SILANG[n],12),'preserveAspectRatio="none"');if(!m)return '';
+    const[arah,w,lb,wl,pos='center']=m;
+    let isi=pita(arah,w).map(([c,a,b])=>arah==='v'?`<rect x="${a*1.8}" width="${(b-a)*1.8+.5}" height="52" fill="${c}"/>`:`<rect y="${a*.52}" height="${(b-a)*.52+.5}" width="180" fill="${c}"/>`).join('');
+    if(lb){const x=pos.startsWith('left')?2:pos.startsWith('right')?128:pos.startsWith('40')?47:65;isi+=`<g transform="translate(${x} 1) scale(.5)">${LAMBANG[lb](wl)}</g>`}
+    return svg(180,52,isi,'preserveAspectRatio="none"');
+  };
+  const gayaMotif=document.createElement('style');document.head.append(gayaMotif);
+  const motif=n=>{
+    const m=BDR[n];let lapis='';
+    if(n==='GTA VI'){
+      const senja='linear-gradient(180deg,#1210a0 0%,#8a10c0 24%,#ff1aa8 44%,#ff7a8a 56%,#ffb86b 66%,#3a1a78 67%,#190a4a 100%) center/100% 100%';
+      const surya=svg(320,150,'<defs><clipPath id="a"><circle cx="160" cy="150" r="150"/></clipPath></defs><g clip-path="url(#a)" fill="#ffc36b">'+Array.from({length:11},(_,i)=>`<rect y="${i*14}" width="320" height="${4+i*.8}"/>`).join('')+'</g>');
+      lapis=surya+' center 66%/min(90vw,420px) auto no-repeat,'+senja;
+    }else if(PENUH[n])lapis=svg(180,52,PENUH[n],'preserveAspectRatio="none"')+' center/100% 100%';
+    else if(SILANG[n])lapis=svg(180,52,silang(SILANG[n],9),'preserveAspectRatio="xMidYMid slice"')+' center/cover';
+    else if(m){
+      const[arah,w,lb,wl,pos='center']=m;
+      if(lb)lapis=svg(100,100,LAMBANG[lb](wl))+` ${pos}/min(56vw,260px) no-repeat,`;
+      lapis+=`linear-gradient(${arah==='v'?90:180}deg,${pita(arah,w).map(([c,a,b])=>`${c} ${a}% ${b}%`)})`;
+    }
+    const tirai=c=>`linear-gradient(${c},${c}),`;
+    gayaMotif.textContent=lapis?`.gradasi main>section:nth-child(odd){background:${tirai('#0008')}${lapis}}.gradasi main>section:nth-child(even){background:${tirai('#fff9')}${lapis}}`:'';
+  };
+  const pakai=(nama,a,daftar)=>{motif(null);
     clearInterval(putar);
     if(a==='#ffc805'&&!daftar)t=0;
     else{t=1;T[1]=[nama,a,gelap(a)];}
@@ -171,16 +245,18 @@ main>section:nth-child(even) .t li::after{background:var(--d)}
   });
   // tema dari hal terkenal
   const tenar=document.createElement('div');tenar.className='komb';
-  [["GTA", [["Grove Street", ["#16a34a", "#2bff4f"]], ["Ballas", ["#8b2fc9", "#ffffff"]], ["Vagos", ["#ffc805", "#8a8a8a"]], ["Aztecas", ["#19c3c9", "#ffffff"]], ["Rifa", ["#1d6fe0", "#19c3c9"]], ["Vice City", ["#ff2d95", "#19c3c9"]], ["GTA VI senja", ["#ff2d95", "#ff7a00", "#8b2fc9"]], ["Michael", ["#1d6fe0", "#ffffff"]], ["Franklin", ["#16a34a", "#8a8a8a"]], ["Trevor", ["#ff7a00", "#8a8a8a"]]]], ["Bendera", [["Indonesia", ["#ff1f3d", "#ffffff"]], ["Malaysia", ["#ff1f3d", "#ffffff", "#1d6fe0", "#ffc805"]], ["Singapura", ["#ff1f3d", "#ffffff"]], ["Thailand", ["#ff1f3d", "#ffffff", "#1d6fe0"]], ["Vietnam", ["#ff1f3d", "#ffc805"]], ["Filipina", ["#1d6fe0", "#ff1f3d", "#ffffff", "#ffc805"]], ["Brunei", ["#ffc805", "#ffffff", "#8a8a8a"]], ["Timor Leste", ["#ff1f3d", "#ffc805", "#8a8a8a"]], ["Jepang", ["#ff1f3d", "#ffffff"]], ["Korea Selatan", ["#1d6fe0", "#ff1f3d", "#ffffff", "#8a8a8a"]], ["Tiongkok", ["#ff1f3d", "#ffc805"]], ["India", ["#ff7a00", "#ffffff", "#16a34a"]], ["Pakistan", ["#16a34a", "#ffffff"]], ["Bangladesh", ["#16a34a", "#ff1f3d"]], ["Arab Saudi", ["#16a34a", "#ffffff"]], ["Palestina", ["#ff1f3d", "#8a8a8a", "#ffffff", "#16a34a"]], ["Turki", ["#ff1f3d", "#ffffff"]], ["Mesir", ["#ff1f3d", "#ffffff", "#8a8a8a"]], ["Maroko", ["#ff1f3d", "#16a34a"]], ["Nigeria", ["#16a34a", "#ffffff"]], ["Afrika Selatan", ["#16a34a", "#ffc805", "#ff1f3d", "#1d6fe0"]], ["Inggris Raya", ["#1d6fe0", "#ff1f3d", "#ffffff"]], ["Prancis", ["#1d6fe0", "#ffffff", "#ff1f3d"]], ["Jerman", ["#ff1f3d", "#ffc805", "#8a8a8a"]], ["Italia", ["#16a34a", "#ffffff", "#ff1f3d"]], ["Spanyol", ["#ff1f3d", "#ffc805"]], ["Portugal", ["#16a34a", "#ff1f3d", "#ffc805"]], ["Belanda", ["#ff1f3d", "#ffffff", "#1d6fe0"]], ["Belgia", ["#ffc805", "#ff1f3d", "#8a8a8a"]], ["Swiss", ["#ff1f3d", "#ffffff"]], ["Polandia", ["#ff1f3d", "#ffffff"]], ["Swedia", ["#1d6fe0", "#ffc805"]], ["Norwegia", ["#ff1f3d", "#ffffff", "#1d6fe0"]], ["Ukraina", ["#1d6fe0", "#ffc805"]], ["Rusia", ["#1d6fe0", "#ff1f3d", "#ffffff"]], ["Yunani", ["#1d6fe0", "#ffffff"]], ["Amerika Serikat", ["#1d6fe0", "#ff1f3d", "#ffffff"]], ["Kanada", ["#ff1f3d", "#ffffff"]], ["Meksiko", ["#16a34a", "#ffffff", "#ff1f3d"]], ["Brasil", ["#16a34a", "#ffc805", "#1d6fe0"]], ["Argentina", ["#19c3c9", "#ffffff", "#ffc805"]], ["Kolombia", ["#ffc805", "#1d6fe0", "#ff1f3d"]], ["Australia", ["#1d6fe0", "#ffffff", "#ff1f3d"]], ["Selandia Baru", ["#1d6fe0", "#ff1f3d", "#ffffff"]]]], ["Kreator (nuansa tafsiran)", [["MiawAug", ["#ff7a00", "#ffffff", "#8a8a8a"]], ["Windah Basudara", ["#ff1f3d", "#8a8a8a", "#ffffff"]], ["Jess No Limit", ["#1d6fe0", "#ffffff"]], ["Jerome Polin", ["#19c3c9", "#ffc805"]]]], ["Klub bola", [["Persija", ["#ff7a00", "#ff1f3d"]], ["Persib", ["#1d6fe0", "#ffffff"]], ["Arema", ["#1d6fe0", "#ff1f3d"]], ["Persebaya", ["#16a34a", "#ffffff"]], ["Real Madrid", ["#ffc805", "#ffffff", "#8b2fc9"]], ["Barcelona", ["#1d6fe0", "#ff1f3d", "#ffc805"]]]]].forEach(([g,isi])=>{
+  [["GTA", [["Grove Street", ["#16a34a", "#2bff4f"]], ["Ballas", ["#8b2fc9", "#ffffff"]], ["Vagos", ["#ffc805", "#8a8a8a"]], ["Aztecas", ["#19c3c9", "#ffffff"]], ["Rifa", ["#1d6fe0", "#19c3c9"]], ["Vice City", ["#ff2d95", "#19c3c9"]], ["GTA VI", ["#ff1aa8", "#ffb86b", "#19c3d9", "#8a10c0", "#1210a0"]], ["Michael", ["#1d6fe0", "#ffffff"]], ["Franklin", ["#16a34a", "#8a8a8a"]], ["Trevor", ["#ff7a00", "#8a8a8a"]]]], ["Bendera", [["Indonesia", ["#ff1f3d", "#ffffff"]], ["Malaysia", ["#ff1f3d", "#ffffff", "#1d6fe0", "#ffc805"]], ["Singapura", ["#ff1f3d", "#ffffff"]], ["Thailand", ["#ff1f3d", "#ffffff", "#1d6fe0"]], ["Vietnam", ["#ff1f3d", "#ffc805"]], ["Filipina", ["#1d6fe0", "#ff1f3d", "#ffffff", "#ffc805"]], ["Brunei", ["#ffc805", "#ffffff", "#8a8a8a"]], ["Timor Leste", ["#ff1f3d", "#ffc805", "#8a8a8a"]], ["Jepang", ["#ff1f3d", "#ffffff"]], ["Korea Selatan", ["#1d6fe0", "#ff1f3d", "#ffffff", "#8a8a8a"]], ["Tiongkok", ["#ff1f3d", "#ffc805"]], ["India", ["#ff7a00", "#ffffff", "#16a34a"]], ["Pakistan", ["#16a34a", "#ffffff"]], ["Bangladesh", ["#16a34a", "#ff1f3d"]], ["Arab Saudi", ["#16a34a", "#ffffff"]], ["Palestina", ["#ff1f3d", "#8a8a8a", "#ffffff", "#16a34a"]], ["Turki", ["#ff1f3d", "#ffffff"]], ["Mesir", ["#ff1f3d", "#ffffff", "#8a8a8a"]], ["Maroko", ["#ff1f3d", "#16a34a"]], ["Nigeria", ["#16a34a", "#ffffff"]], ["Afrika Selatan", ["#16a34a", "#ffc805", "#ff1f3d", "#1d6fe0"]], ["Inggris Raya", ["#1d6fe0", "#ff1f3d", "#ffffff"]], ["Prancis", ["#1d6fe0", "#ffffff", "#ff1f3d"]], ["Jerman", ["#ff1f3d", "#ffc805", "#8a8a8a"]], ["Italia", ["#16a34a", "#ffffff", "#ff1f3d"]], ["Spanyol", ["#ff1f3d", "#ffc805"]], ["Portugal", ["#16a34a", "#ff1f3d", "#ffc805"]], ["Belanda", ["#ff1f3d", "#ffffff", "#1d6fe0"]], ["Belgia", ["#ffc805", "#ff1f3d", "#8a8a8a"]], ["Swiss", ["#ff1f3d", "#ffffff"]], ["Polandia", ["#ff1f3d", "#ffffff"]], ["Swedia", ["#1d6fe0", "#ffc805"]], ["Norwegia", ["#ff1f3d", "#ffffff", "#1d6fe0"]], ["Ukraina", ["#1d6fe0", "#ffc805"]], ["Rusia", ["#1d6fe0", "#ff1f3d", "#ffffff"]], ["Yunani", ["#1d6fe0", "#ffffff"]], ["Amerika Serikat", ["#1d6fe0", "#ff1f3d", "#ffffff"]], ["Kanada", ["#ff1f3d", "#ffffff"]], ["Meksiko", ["#16a34a", "#ffffff", "#ff1f3d"]], ["Brasil", ["#16a34a", "#ffc805", "#1d6fe0"]], ["Argentina", ["#19c3c9", "#ffffff", "#ffc805"]], ["Kolombia", ["#ffc805", "#1d6fe0", "#ff1f3d"]], ["Australia", ["#1d6fe0", "#ffffff", "#ff1f3d"]], ["Selandia Baru", ["#1d6fe0", "#ff1f3d", "#ffffff"]]]], ["Kreator (nuansa tafsiran)", [["MiawAug", ["#ff7a00", "#ffffff", "#8a8a8a"]], ["Windah Basudara", ["#ff1f3d", "#8a8a8a", "#ffffff"]], ["Jess No Limit", ["#1d6fe0", "#ffffff"]], ["Jerome Polin", ["#19c3c9", "#ffc805"]]]], ["Klub bola", [["Persija", ["#ff7a00", "#ff1f3d"]], ["Persib", ["#1d6fe0", "#ffffff"]], ["Arema", ["#1d6fe0", "#ff1f3d"]], ["Persebaya", ["#16a34a", "#ffffff"]], ["Real Madrid", ["#ffc805", "#ffffff", "#8b2fc9"]], ["Barcelona", ["#1d6fe0", "#ff1f3d", "#ffc805"]]]]].forEach(([g,isi])=>{
     const d=document.createElement('details'),s=document.createElement('summary'),w=document.createElement('div');
-    s.textContent=g;s.style.cssText='cursor:pointer;padding:12px 0;font-weight:800';w.className='daftar';d.append(s,w);
+    s.textContent=g;w.className='daftar';d.append(s,w);
     isi.forEach(([n,c])=>{const b=document.createElement('button');b.type='button';b.textContent=n;
       b.style.cssText='min-height:52px;padding:8px;font-weight:800;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;background:linear-gradient(90deg,'+c.map((x,i)=>x+' '+i*100/c.length+'% '+(i+1)*100/c.length+'%')+')';
-      b.onclick=()=>pakai(n,c[0],c);w.append(b)});
+      const gbr=tombolMotif(n);if(gbr)b.style.background=gbr+' center/100% 100%';
+      else if(n==='GTA VI')b.style.background='linear-gradient(180deg,#1210a0,#8a10c0,#ff1aa8,#ffb86b)';
+      b.onclick=()=>{pakai(n,c[0],c);motif(n)};w.append(b)});
     tenar.append(d);
   });
   const jt=document.createElement('h3');jt.textContent='Tema terkenal';
-  loncat.before(jt,tenar);
+  tenar.classList.add('tenar');loncat.after(jt,tenar);
   cat();document.body.append(l,u);
 });
 })();
